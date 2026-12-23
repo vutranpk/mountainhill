@@ -1,0 +1,23 @@
+# Secrets & local credentials
+token.html
+.env
+.env.*
+*.local
+
+# Dependencies & build output
+node_modules/
+dist/
+tsconfig.tsbuildinfo
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Unreferenced raw backup images (production uses optimized .webp assets)
+images/about.png
+images/bien may.png
+images/hero-2.png
+images/hero1.png
+images/vuon-caphe.jpg

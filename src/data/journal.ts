@@ -1,0 +1,325 @@
+import type { BookingPrefill, Locale } from './types';
+import { PHOTOS } from './mountainhill';
+import blossomPhoto from '../../images/CF075637_compressed.webp';
+import cloudPhoto from '../../images/hero-2.webp';
+import coffeeHillPhoto from '../../images/vuon-caphe.webp';
+
+export interface ArticleSection {
+  heading: Record<Locale, string>;
+  paragraphs: Record<Locale, string[]>;
+}
+
+export interface JournalArticle {
+  id: string;
+  slug: string;
+  index: string;
+  category: Record<Locale, string>;
+  readTime: Record<Locale, string>;
+  title: Record<Locale, string>;
+  summary: Record<Locale, string>;
+  photo: string;
+  photoAlt: Record<Locale, string>;
+  sections: ArticleSection[];
+  cta?: {
+    label: Record<Locale, string>;
+    href?: string;
+    prefill?: BookingPrefill;
+  };
+}
+
+/**
+ * Single source of truth for Homepage "Ghi chú trước hành trình",
+ * Explore index (#/kham-pha), and Article Detail pages (#/kham-pha/:slug).
+ */
+export const JOURNAL_ARTICLES: JournalArticle[] = [
+  {
+    id: 'coffee-blossoms',
+    slug: 'mua-hoa-ca-phe-mai-son',
+    index: '01',
+    category: { vi: 'MÙA VỤ · THÁNG 3–5', en: 'SEASON · MAR–MAY' },
+    readTime: { vi: '3 phút đọc', en: '3 min read' },
+    title: {
+      vi: 'Mùa hoa cà phê trắng nở quanh đồi Mai Sơn',
+      en: 'White coffee blossoms across Mai Son ridges',
+    },
+    summary: {
+      vi: 'Từ tháng 3 đến tháng 5, sườn đồi 11 ha phủ sắc trắng dịu cùng hương hoa thoảng nhẹ mỗi sáng sớm.',
+      en: 'From March to May, the 11-hectare hills turn snow-white with delicate blossoms in crisp morning air.',
+    },
+    photo: blossomPhoto,
+    photoAlt: {
+      vi: 'Hoa cà phê trắng nở trên sườn đồi Mai Sơn',
+      en: 'White Arabica coffee blossoms on Mai Son hills',
+    },
+    sections: [
+      {
+        heading: {
+          vi: 'Khoảnh khắc trắng dịu đầu năm trên đồi cao',
+          en: 'A quiet white season across the hills',
+        },
+        paragraphs: {
+          vi: [
+            'Mỗi năm khi tiết xuân vừa ấm lên, 11 ha đồi cà phê Arabica quanh Phúc Sinh Mountain Hill đồng loạt bước vào mùa nở hoa. Không rực rỡ như hoa đào hay mận, hoa cà phê mang sắc trắng tinh khôi và mùi hương dịu nhẹ lan theo gió sớm.',
+            'Khoảng thời gian đẹp nhất để dạo đồi là từ 06:30 đến 08:30 sáng, khi lớp sương mỏng vẫn còn đọng trên tán lá và ánh nắng đầu ngày vừa chạm sườn núi Chiềng Mung.',
+          ],
+          en: [
+            'Each spring as the highland air warms, the 11-hectare Arabica hills surrounding Phuc Sinh Mountain Hill bloom together. Quiet and understated, coffee blossoms carry a delicate floral fragrance through the morning breeze.',
+            'The calmest window to walk the paths is between 06:30 and 08:30, when soft mist still rests on the leaves and early sunlight crosses the Chieng Mung valley.',
+          ],
+        },
+      },
+      {
+        heading: {
+          vi: 'Gợi ý lịch trình nhẹ nhàng cho 2 ngày cuối tuần',
+          en: 'Suggestions for a slow weekend stay',
+        },
+        paragraphs: {
+          vi: [
+            'Bạn có thể bắt đầu buổi sáng bằng ly cà phê Blue Sơn La hoặc trà Cascara nóng tại K Coffee Lounge, sau đó tản bộ theo lối nhỏ vòng quanh đồi hoa.',
+            'Chiều xuống là lúc thích hợp trở về ban công phòng hướng núi, nghỉ ngơi trong không gian tĩnh lặng và thưởng thức bữa tối ấm nóng mang hương vị Tây Bắc tại nhà hàng.',
+          ],
+          en: [
+            'Start slowly with a cup of Blue Son La coffee or warm Cascara tea at K Coffee Lounge before following the gentle hillside trail through the blossoms.',
+            'Late afternoon is ideal for returning to your mountain-view balcony, unwinding in quiet air, and closing the evening with comforting Northwest dishes at the restaurant.',
+          ],
+        },
+      },
+    ],
+    cta: {
+      label: { vi: 'Đặt phòng mùa hoa', en: 'Reserve a blossom stay' },
+      prefill: { mode: 'room', roomTierId: 'mountain-double' },
+    },
+  },
+  {
+    id: 'cloud-sea-guide',
+    slug: 'mua-nao-son-la-dep-nhat',
+    index: '02',
+    category: { vi: 'THỜI TIẾT · CẨM NANG', en: 'WEATHER · GUIDE' },
+    readTime: { vi: '4 phút đọc', en: '4 min read' },
+    title: {
+      vi: 'Mùa nào ở Sơn La đẹp nhất để lên đồi nghỉ dưỡng?',
+      en: 'The best seasons to visit the Son La highlands',
+    },
+    summary: {
+      vi: 'Từ mùa mây sớm, hoa cà phê trắng tháng 3–5 đến tiết trời se lạnh cuối năm, mỗi mùa một nhịp rất riêng.',
+      en: 'From crisp dawn cloud seas and March–May coffee blossoms to cool year-end retreats, every season has its rhythm.',
+    },
+    photo: cloudPhoto,
+    photoAlt: {
+      vi: 'Biển mây sớm nhìn từ ban công phòng Mountain Hill',
+      en: 'Sea of clouds at sunrise from the Mountain Hill balcony',
+    },
+    sections: [
+      {
+        heading: {
+          vi: 'Tháng 10 – Tháng 2: Mùa săn mây và thu hoạch chín đỏ',
+          en: 'October – February: Cloud seas and red harvest',
+        },
+        paragraphs: {
+          vi: [
+            'Đây là mùa được nhiều du khách yêu thích nhất nhờ tiết trời khô ráo, se lạnh dễ chịu vào sáng sớm và ban đêm. Biển mây thường phủ dày dưới thung lũng từ 06:00 đến 07:15.',
+            'Cùng thời điểm này, đồi cà phê bước vào vụ thu hoạch quả chín đỏ. Khách lưu trú có thể kết hợp dạo vườn, tìm hiểu quy trình sơ chế và thưởng thức mẻ cà phê mới.',
+          ],
+          en: [
+            'This is the favorite stretch for travelers seeking crisp, dry highland air. Clouds frequently pool across the valley between 06:00 and 07:15.',
+            'It also overlaps with the ripe crimson harvest, making it easy to combine a quiet stay with walking the orchard and learning how the beans are processed.',
+          ],
+        },
+      },
+      {
+        heading: {
+          vi: 'Tháng 3 – Tháng 5 & Mùa hè xanh mát',
+          en: 'March – May & green summer escapes',
+        },
+        paragraphs: {
+          vi: [
+            'Tháng 3 đến tháng 5 là mùa hoa cà phê trắng nở rộ quanh đồi. Sang mùa hè (tháng 6 – tháng 9), cả thung lũng khoác màu xanh mướt, nhiệt độ ban tối tại độ cao 1.050m luôn dịu hơn rõ rệt so với đồng bằng.',
+            'Bạn nên mang theo một chiếc áo khoác mỏng cho sáng sớm và buổi tối, cùng đôi giày đế bám tốt nếu dự định dạo bộ quanh sườn đồi.',
+          ],
+          en: [
+            'March through May brings the white blossom season across the hills. Through summer (June – September), the slopes turn lush green and evenings at 1,050m stay noticeably cooler than the lowlands.',
+            'Pack a light jacket for early mornings and evenings, plus comfortable walking shoes for the hillside trails.',
+          ],
+        },
+      },
+    ],
+    cta: {
+      label: { vi: 'Xem hạng phòng phù hợp', en: 'View rooms' },
+      href: '#/luu-tru',
+    },
+  },
+  {
+    id: 'farm-to-cup',
+    slug: 'hanh-trinh-farm-to-cup',
+    index: '03',
+    category: { vi: 'TRẢI NGHIỆM · CÀ PHÊ', en: 'EXPERIENCE · COFFEE' },
+    readTime: { vi: '4 phút đọc', en: '4 min read' },
+    title: {
+      vi: 'Hành trình Farm to Cup tại đồi 11 ha Phúc Sinh',
+      en: 'The 3D2N Farm-to-Cup journey across 11 hectares',
+    },
+    summary: {
+      vi: 'Tham quan nhà máy sơ chế, hái quả chín theo mùa, rang thử và thưởng thức trà Cascara Sơn La.',
+      en: 'Visit the processing facility, hand-pick ripe cherries in season, roast, and taste Son La Cascara tea.',
+    },
+    photo: coffeeHillPhoto,
+    photoAlt: {
+      vi: 'Đồi cà phê Arabica 11 ha quanh Phúc Sinh Mountain Hill',
+      en: 'The 11-hectare Phuc Sinh Arabica coffee estate',
+    },
+    sections: [
+      {
+        heading: {
+          vi: 'Từ sườn đồi 1.050m tới tách cà phê nóng trên bàn',
+          en: 'From 1,050m slopes to the morning cup',
+        },
+        paragraphs: {
+          vi: [
+            'Không chỉ là một chuyến nghỉ dưỡng giữa núi đồi, gói trải nghiệm 3N2Đ tại Mountain Hill mở ra góc nhìn trọn vẹn về cách hạt Arabica Sơn La được chăm sóc, thu hái và sơ chế theo tiêu chuẩn xuất khẩu.',
+            'Bạn sẽ trực tiếp dạo bước giữa đồi cà phê, quan sát khu vực sơ chế tại Phúc Sinh Sơn La và hiểu vì sao độ cao cùng biên độ nhiệt ngày đêm tạo nên vị chua thanh đặc trưng.',
+          ],
+          en: [
+            'More than a mountain stay, the 3D2N program offers a close look at how Son La Arabica is grown, picked, and carefully processed for specialty export.',
+            'Guests walk the estate, tour the Phuc Sinh processing facility, and learn how altitude and cool nights shape the bright acidity in every cup.',
+          ],
+        },
+      },
+      {
+        heading: {
+          vi: 'Thưởng thức trà Cascara & cà phê rang tươi',
+          en: 'Cascara tea & freshly roasted tastings',
+        },
+        paragraphs: {
+          vi: [
+            'Sau buổi tham quan, bạn quay về K Coffee Lounge để thưởng thức ly cà phê Blue Sơn La hoặc tách trà Cascara ủ từ vỏ quả cà phê chín sấy khô với hương mật ong dịu nhẹ.',
+            'Chương trình phù hợp cho cặp đôi yêu cà phê, gia đình có con nhỏ thích trải nghiệm thiên nhiên, hoặc đoàn doanh nghiệp tổ chức chuyến đi gắn kết.',
+          ],
+          en: [
+            'Back at K Coffee Lounge, slow down with freshly brewed Blue Son La coffee or fragrant Cascara tea steeped from sun-dried coffee cherry husks.',
+            'The itinerary suits coffee-loving couples, curious families, and corporate teams looking for a grounded retreat.',
+          ],
+        },
+      },
+    ],
+    cta: {
+      label: { vi: 'Đặt gói Tour 3N2Đ', en: 'Request 3D2N package' },
+      prefill: { mode: 'package', packageId: 'tour-3d2n' },
+    },
+  },
+  {
+    id: 'road-ql6',
+    slug: 'cung-duong-ha-noi-moc-chau-mai-son',
+    index: '04',
+    category: { vi: 'DI CHUYỂN · HƯỚNG DẪN', en: 'TRAVEL · GUIDE' },
+    readTime: { vi: '3 phút đọc', en: '3 min read' },
+    title: {
+      vi: 'Cung đường Hà Nội – Mộc Châu – Mai Sơn',
+      en: 'Driving Hanoi to Moc Chau and Mai Son',
+    },
+    summary: {
+      vi: 'Cách Hà Nội 260–280 km (5–6 giờ ô tô) và cách Mộc Châu 95–100 km (2 giờ), có hỗ trợ đưa đón.',
+      en: '260–280 km from Hanoi (5–6 hrs) and 95–100 km from Moc Chau (2 hrs). Private transfers on request.',
+    },
+    photo: PHOTOS.heroHighlands.src,
+    photoAlt: {
+      vi: 'Cung đường đồi núi xanh dẫn lên Mai Sơn, Sơn La',
+      en: 'Green mountain route toward Mai Son, Son La',
+    },
+    sections: [
+      {
+        heading: {
+          vi: 'Di chuyển thuận tiện theo Quốc lộ 6',
+          en: 'Straightforward access along Highway 6',
+        },
+        paragraphs: {
+          vi: [
+            'Từ trung tâm Hà Nội, bạn đi theo Quốc lộ 6 hướng Hòa Bình – Mộc Châu – Sơn La. Toàn tuyến khoảng 260–280 km, đường nhựa rộng rãi thuận tiện cho cả xe sedan, SUV lẫn xe đoàn du lịch.',
+            'Nếu xuất phát từ Mộc Châu, quãng đường đến khách sạn chỉ khoảng 95–100 km (tương đương 2 giờ chạy xe), rất phù hợp để kết hợp hành trình hai điểm trong cùng một chuyến đi.',
+          ],
+          en: [
+            'From Hanoi, follow Highway 6 through Hoa Binh and Moc Chau toward Son La. The 260–280 km paved route comfortably accommodates sedans, SUVs, and group vans.',
+            'From Moc Chau, the drive takes roughly 2 hours (95–100 km), making it easy to pair both destinations in a single highland trip.',
+          ],
+        },
+      },
+      {
+        heading: {
+          vi: 'Lưu ý giờ khởi hành & bãi đỗ xe',
+          en: 'Departure timing & parking',
+        },
+        paragraphs: {
+          vi: [
+            'Nên xuất phát buổi sáng khoảng 07:00 để lên tới Mai Sơn vào đầu giờ chiều, kịp nhận phòng (14:00) và đón ánh hoàng hôn trên triền đồi. Nếu đi đoạn đèo trong mùa mây, nên giữ tốc độ vừa phải.',
+            'Khuôn viên Phúc Sinh Mountain Hill có bãi đỗ xe riêng rộng rãi miễn phí cho khách lưu trú. Lễ tân hỗ trợ đặt xe đưa đón riêng khi bạn gửi yêu cầu trước.',
+          ],
+          en: [
+            'Leaving Hanoi around 07:00 brings you to Mai Son in early afternoon—right in time for 14:00 check-in and golden hour over the slopes.',
+            'Complimentary on-site parking is available for all guests, and our desk arranges private transfers on advance request.',
+          ],
+        },
+      },
+    ],
+    cta: {
+      label: { vi: 'Xem bản đồ & liên hệ', en: 'Directions & contact' },
+      href: '#/lien-he',
+    },
+  },
+  {
+    id: 'thai-culture',
+    slug: 'nhip-song-ban-thai-lua-trai',
+    index: '05',
+    category: { vi: 'VĂN HÓA · ĐỊA PHƯƠNG', en: 'CULTURE · LOCAL' },
+    readTime: { vi: '3 phút đọc', en: '3 min read' },
+    title: {
+      vi: 'Nhịp sống bản Thái & đêm lửa trại vùng cao',
+      en: 'Thai village traditions and evening firepits',
+    },
+    summary: {
+      vi: 'Trải nghiệm ẩm thực địa phương, giao lưu văn hóa đồng bào Thái và khoảng trời sao se lạnh ban đêm.',
+      en: 'Enjoy local dishes, Thai ethnic hospitality, and crisp highland evenings around a warm firepit.',
+    },
+    photo: PHOTOS.sapaRidge.src,
+    photoAlt: {
+      vi: 'Khung cảnh núi non Tây Bắc lúc chiều muộn',
+      en: 'Northwest highland ridges at dusk',
+    },
+    sections: [
+      {
+        heading: {
+          vi: 'Bữa cơm nóng hổi mang hương vị bản địa',
+          en: 'Warm dinners rooted in the highlands',
+        },
+        paragraphs: {
+          vi: [
+            'Khi màn đêm buông xuống và không khí trên đồi hạ nhiệt, nhà hàng tại Mountain Hill lên đèn với những món ăn nóng hổi kết hợp gia vị đặc trưng vùng cao Tây Bắc.',
+            'Từ các món nướng thơm lừng, rau rừng theo mùa đến thực đơn gia đình dễ ăn cho trẻ nhỏ, mọi bữa ăn đều được chuẩn bị tươi mới mỗi ngày.',
+          ],
+          en: [
+            'As dusk settles and the ridge cools, the restaurant serves warming highland dishes seasoned with classic Northwest herbs and spices.',
+            'From smoky grilled dishes and seasonal greens to balanced family meals, everything is prepared fresh for the evening.',
+          ],
+        },
+      },
+      {
+        heading: {
+          vi: 'Đêm lửa trại & giao lưu văn hóa cho nhóm bạn, gia đình',
+          en: 'Evening firepits & cultural gatherings',
+        },
+        paragraphs: {
+          vi: [
+            'Với các đoàn gia đình đông người hoặc công ty bao trọn 15 phòng, khách sạn có thể sắp xếp sân tiệc ngoài trời, đốt lửa trại và chương trình giao lưu văn hóa đồng bào Thái bản địa.',
+            'Chỉ cần báo trước ngày dự kiến và số lượng khách, lễ tân sẽ tư vấn phương án phù hợp với thời tiết từng mùa.',
+          ],
+          en: [
+            'For larger families or corporate groups reserving the estate, we can organize outdoor dinners, an evening firepit, and local Thai cultural exchanges.',
+            'Share your preferred dates and group size ahead of time so our team can tailor the evening around the season.',
+          ],
+        },
+      },
+    ],
+    cta: {
+      label: { vi: 'Liên hệ đặt tiệc đoàn', en: 'Inquire for groups' },
+      prefill: { mode: 'package', packageId: 'group-buyout' },
+    },
+  },
+];
