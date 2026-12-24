@@ -65,7 +65,7 @@ export function SiteFooter({ locale, prefill }: SiteFooterProps) {
               ? 'Khu nghỉ dưỡng trên đồi tại Chiềng Mung, Sơn La, trực thuộc Công ty CP Phúc Sinh Sơn La.'
               : 'Hillside sanctuary hotel in Chieng Mung, Son La, operated by Phuc Sinh Son La Corp.'}
           </p>
-          <p className="mt-3 font-sans text-[10px] uppercase tracking-[0.14em] text-alabaster/55 sm:mt-4">
+          <p className="mt-4 hidden font-sans text-[10px] uppercase tracking-[0.14em] text-alabaster/55 lg:block">
             © {new Date().getFullYear()} Mountain Hill. All rights reserved.
           </p>
         </div>
@@ -129,6 +129,10 @@ export function SiteFooter({ locale, prefill }: SiteFooterProps) {
             </ul>
           </div>
         </div>
+
+        <p className="border-t border-alabaster/12 pt-5 font-sans text-[10px] uppercase tracking-[0.14em] text-alabaster/55 lg:hidden">
+          © {new Date().getFullYear()} Mountain Hill. All rights reserved.
+        </p>
       </div>
     </footer>
   );
