@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Facebook, Link2, Mail, MessageCircle } from 'lucide-react';
 import { JOURNAL_ARTICLES } from '../data/journal';
 import type { BookingPrefill, Locale } from '../data/types';
+import { ArticleRichBlocks } from '../components/article/ArticleRichBlocks';
 import { SiteFooter } from '../components/layout/SiteFooter';
 import { UnchartedButton } from '../components/ui/UnchartedButton';
 
@@ -232,17 +233,23 @@ export function ArticleDetailPage({
                 <h2 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-[1.24] tracking-[-0.02em] text-arabica">
                   {section.heading[locale]}
                 </h2>
-                <div className="space-y-4 font-sans text-[15.5px] leading-[1.78] text-arabica/90">
-                  {section.paragraphs[locale].map((paragraph, pIdx) => (
-                    <p key={pIdx}>{paragraph}</p>
-                  ))}
-                </div>
+                {section.blocks ? (
+                  <ArticleRichBlocks blocks={section.blocks} locale={locale} />
+                ) : (
+                  <>
+                    <div className="space-y-4 font-sans text-[15.5px] leading-[1.78] text-arabica/90">
+                      {section.paragraphs[locale].map((paragraph, pIdx) => (
+                        <p key={pIdx}>{paragraph}</p>
+                      ))}
+                    </div>
 
-                {/* Editorial pull quote after the opening section for visual rhythm */}
-                {idx === 0 && (
-                  <blockquote className="my-8 border-l-2 border-brand-red pl-6 font-display text-[clamp(1.25rem,2vw,1.6rem)] font-medium leading-[1.4] tracking-[-0.015em] text-arabica">
-                    {article.summary[locale]}
-                  </blockquote>
+                    {/* Editorial pull quote after the opening section for visual rhythm */}
+                    {idx === 0 && (
+                      <blockquote className="my-8 border-l-2 border-brand-red pl-6 font-display text-[clamp(1.25rem,2vw,1.6rem)] font-medium leading-[1.4] tracking-[-0.015em] text-arabica">
+                        {article.summary[locale]}
+                      </blockquote>
+                    )}
+                  </>
                 )}
               </section>
             ))}

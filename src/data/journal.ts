@@ -1,5 +1,7 @@
 import type { BookingPrefill, Locale } from './types';
+import type { ArticleBlock } from '../components/article/ArticleRichBlocks';
 import { PHOTOS } from './mountainhill';
+import aboutPhoto from '../../images/about.webp';
 import blossomPhoto from '../../images/CF075637_compressed.webp';
 import cloudPhoto from '../../images/hero-2.webp';
 import coffeeHillPhoto from '../../images/vuon-caphe.webp';
@@ -7,6 +9,7 @@ import coffeeHillPhoto from '../../images/vuon-caphe.webp';
 export interface ArticleSection {
   heading: Record<Locale, string>;
   paragraphs: Record<Locale, string[]>;
+  blocks?: ArticleBlock[];
 }
 
 export interface JournalArticle {
@@ -321,5 +324,227 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       label: { vi: 'Liên hệ đặt tiệc đoàn', en: 'Inquire for groups' },
       prefill: { mode: 'package', packageId: 'group-buyout' },
     },
+  },
+  {
+    id: 'editorial-style-guide',
+    slug: 'mau-bai-viet',
+    index: '07',
+    category: { vi: 'HỆ THỐNG · MẪU NỘI DUNG', en: 'GUIDE · EDITORIAL' },
+    readTime: { vi: 'Tham khảo', en: 'Reference' },
+    title: {
+      vi: 'Mẫu trình bày bài viết chuẩn Mountain Hill',
+      en: 'Editorial Style Guide for Future Notes',
+    },
+    summary: {
+      vi: 'Tổng hợp đầy đủ các thành phần chữ, tiêu đề H2/H3/H4, trích dẫn, ghi chú, danh sách, bảng thông số và bố cục hình ảnh để biên tập viên sử dụng đồng bộ.',
+      en: 'Complete reference of headings (H2/H3/H4), inline text styles, quotes, callouts, lists, facts, and photo layouts ready for future writers.',
+    },
+    photo: cloudPhoto,
+    photoAlt: {
+      vi: 'Ban công đón biển mây sớm tại Phúc Sinh Mountain Hill',
+      en: 'Morning sea of clouds from a balcony at Phuc Sinh Mountain Hill',
+    },
+    sections: [
+      {
+        heading: { vi: '1. Phân cấp chữ & Định dạng nội tuyến', en: '1. Typography & Inline Styles' },
+        paragraphs: { vi: [], en: [] },
+        blocks: [
+          {
+            type: 'lead',
+            text: {
+              vi: 'Đây là đoạn mở đầu (Lead paragraph) cỡ lớn 18.5px, dùng ngay dưới tiêu đề H2 để dẫn dắt cảm xúc và tóm tắt ý chính của phần nội dung.',
+              en: 'This is a larger 18.5px lead paragraph, ideal right beneath an H2 to introduce the rhythm and key takeaway of a section.',
+            },
+          },
+          {
+            type: 'p',
+            text: {
+              vi: 'Đoạn văn chuẩn (Body paragraph) rộng tối đa `66ch`, cỡ `15.5px` với giãn dòng `1.78`. Hỗ trợ **chữ in đậm**, *chữ in nghiêng*, `mã ngắn / ghi chú kỹ thuật` và [đường dẫn nội bộ](#/luu-tru) tự động đổi màu đỏ khi rê chuột.',
+              en: 'Standard body text is capped at `66ch`, sized `15.5px` with `1.78` line-height. It supports **bold emphasis**, *italic accent*, `inline code / tags`, and [internal links](#/luu-tru) that highlight in brand red on hover.',
+            },
+          },
+          {
+            type: 'h3',
+            text: { vi: 'Tiêu đề H3 cho ý phụ quan trọng', en: 'H3 Heading for Major Subsections' },
+          },
+          {
+            type: 'p',
+            text: {
+              vi: 'Dùng **H3** khi chia một mục lớn thành 2 hoặc 3 phần dễ đọc lướt trên cả điện thoại lẫn máy tính.',
+              en: 'Use **H3** to break a long section into scannable sub-parts across mobile and desktop.',
+            },
+          },
+          {
+            type: 'h4',
+            text: { vi: 'Tiêu đề H4 kiểu nhãn nhỏ viết hoa', en: 'H4 Micro-Label Heading' },
+          },
+          {
+            type: 'p',
+            text: {
+              vi: 'Dùng **H4** cho nhãn mốc thời gian, mẹo nhỏ hoặc phân nhóm thông tin chi tiết.',
+              en: 'Use **H4** for time stamps, quick notes, or fine-grained labels.',
+            },
+          },
+        ],
+      },
+      {
+        heading: { vi: '2. Trích dẫn & Hộp ghi chú', en: '2. Quotes & Callout Notes' },
+        paragraphs: { vi: [], en: [] },
+        blocks: [
+          {
+            type: 'quote',
+            text: {
+              vi: 'Mỗi buổi sáng tại Chiềng Mung đều bắt đầu chậm rãi cùng sương núi và ly Arabica vừa pha từ sườn đồi.',
+              en: 'Every morning in Chieng Mung starts slowly with mountain mist and fresh Arabica grown steps below.',
+            },
+            author: {
+              vi: 'Ban biên tập Mountain Hill',
+              en: 'Mountain Hill Editorial',
+            },
+          },
+          {
+            type: 'callout',
+            label: { vi: 'Lưu ý cho du khách', en: 'Guest tip' },
+            text: {
+              vi: 'Hộp ghi chú nền `#EFF2F6` kèm viền dọc đậm dùng cho **khuyến nghị mùa vụ**, **giờ đón mây**, hoặc lưu ý chuẩn bị trang phục khi tham quan vườn cà phê.',
+              en: 'Use this subtle `#EFF2F6` callout box for **seasonal tips**, **cloud-watching hours**, or packing advice before visiting the farm.',
+            },
+          },
+        ],
+      },
+      {
+        heading: { vi: '3. Danh sách & Bảng thông số', en: '3. Lists & Key Facts' },
+        paragraphs: { vi: [], en: [] },
+        blocks: [
+          {
+            type: 'h4',
+            text: { vi: 'Danh sách chấm tròn (Unordered)', en: 'Bullet List (Unordered)' },
+          },
+          {
+            type: 'ul',
+            items: {
+              vi: [
+                'Mang giày thể thao hoặc giày bệt khi đi dạo vườn cà phê.',
+                'Khung giờ **05:45 – 07:00** là lúc biển mây đẹp nhất trong thung lũng.',
+                'Đăng ký trước nếu muốn kết hợp tiệc BBQ và lửa trại buổi tối.',
+              ],
+              en: [
+                'Wear sneakers or flat shoes when walking the coffee hills.',
+                '**05:45 – 07:00** is the best window for valley clouds.',
+                'Register in advance for evening BBQ and campfire setups.',
+              ],
+            },
+          },
+          {
+            type: 'h4',
+            text: { vi: 'Danh sách đánh số (Ordered)', en: 'Numbered Steps (Ordered)' },
+          },
+          {
+            type: 'ol',
+            items: {
+              vi: [
+                'Chọn ngày lưu trú và hạng phòng Standard phù hợp.',
+                'Tham quan nhà máy chế biến ướt cùng hướng dẫn viên.',
+                'Thưởng thức Coffee Show và chọn cà phê quà tặng tại K Coffee Mountain Hill.',
+              ],
+              en: [
+                'Choose your dates and preferred Standard room type.',
+                'Tour the wet-processing mill with a local guide.',
+                'Enjoy the Coffee Show and take home gifts from K Coffee Mountain Hill.',
+              ],
+            },
+          },
+          {
+            type: 'h4',
+            text: { vi: 'Bảng thông tin nhanh (Key Facts)', en: 'Key Facts Strip' },
+          },
+          {
+            type: 'facts',
+            rows: [
+              {
+                label: { vi: 'Độ cao', en: 'Elevation' },
+                value: { vi: '1.050 m so với mực nước biển', en: '1,050 m ASL' },
+              },
+              {
+                label: { vi: 'Thời gian nhận / trả phòng', en: 'Check-in / Check-out' },
+                value: { vi: '14:00 / 12:00', en: '14:00 / 12:00' },
+              },
+              {
+                label: { vi: 'Địa điểm', en: 'Location' },
+                value: {
+                  vi: 'Bản Mạt, xã Chiềng Mung, tỉnh Sơn La',
+                  en: 'Mat Hamlet, Chieng Mung Commune, Son La Province',
+                },
+              },
+            ],
+          },
+          { type: 'divider' },
+        ],
+      },
+      {
+        heading: { vi: '4. Bố cục hình ảnh chuẩn (vuông góc 0px)', en: '4. Image Layouts (0px Sharp)' },
+        paragraphs: { vi: [], en: [] },
+        blocks: [
+          {
+            type: 'p',
+            text: {
+              vi: 'Tất cả hình ảnh trong bài viết luôn giữ góc vuông `0px`, không đổ bóng, không bo tròn và luôn đi kèm chú thích ngắn gọn phía dưới.',
+              en: 'All editorial photography uses crisp `0px` corners with zero shadows and concise captions directly below.',
+            },
+          },
+          {
+            type: 'image',
+            src: coffeeHillPhoto,
+            alt: {
+              vi: 'Đồi cà phê Arabica Organic xanh mướt vào sáng sớm',
+              en: 'Lush Organic Arabica coffee hills in the morning',
+            },
+            caption: {
+              vi: 'Ảnh đơn chuẩn 16:10: Phù hợp cho ảnh minh họa chính giữa mạch bài viết.',
+              en: 'Single 16:10 image: Balanced frame for inline storytelling.',
+            },
+          },
+          {
+            type: 'imageGrid',
+            images: [
+              {
+                src: aboutPhoto,
+                alt: {
+                  vi: 'Khuôn viên khách sạn Phúc Sinh Mountain Hill',
+                  en: 'Phuc Sinh Mountain Hill hotel facade',
+                },
+                caption: {
+                  vi: 'Lưới 2 ảnh 4:3 (trái): Kiến trúc khu nghỉ dưỡng.',
+                  en: '2-up 4:3 grid (left): Hotel courtyard.',
+                },
+              },
+              {
+                src: blossomPhoto,
+                alt: {
+                  vi: 'Hoa cà phê trắng mùa xuân tại Chiềng Mung',
+                  en: 'White coffee blossoms in spring',
+                },
+                caption: {
+                  vi: 'Lưới 2 ảnh 4:3 (phải): Chi tiết hoa cà phê.',
+                  en: '2-up 4:3 grid (right): Blossom detail.',
+                },
+              },
+            ],
+          },
+          {
+            type: 'imageWide',
+            src: PHOTOS.sunriseHills.src,
+            alt: {
+              vi: 'Bình minh vàng trên thung lũng Sơn La',
+              en: 'Golden sunrise over the Son La valley',
+            },
+            caption: {
+              vi: 'Ảnh tràn rộng 21:9 (Breakout): Tạo điểm nhấn thị giác lớn ở cuối hoặc giữa bài dài.',
+              en: 'Wide 21:9 breakout image: Visual anchor for long-form essays.',
+            },
+          },
+        ],
+      },
+    ],
   },
 ];
