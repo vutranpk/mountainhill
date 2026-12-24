@@ -105,7 +105,7 @@ export function JournalIndexSection({ locale }: JournalIndexSectionProps) {
           {/* Right: 5-Item Balanced Index with Compact Thumbnails */}
           <div
             data-parallax-sub=""
-            className="flex flex-col justify-between divide-y divide-arabica/10 border-y border-arabica/10 lg:col-span-6"
+            className="flex flex-col justify-between divide-y divide-arabica/10 lg:col-span-6"
           >
             {JOURNAL_ARTICLES.map((article) => {
               const isActive = article.id === activeArticle.id;
