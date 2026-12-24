@@ -547,4 +547,140 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       },
     ],
   },
+  {
+    id: 'chieng-mung-clouds',
+    slug: 'san-bien-may-chieng-mung',
+    index: '07',
+    category: { vi: 'MÙA VỤ · THÁNG 9–12', en: 'SEASON · SEP–DEC' },
+    readTime: { vi: '3 phút đọc', en: '3 min read' },
+    title: {
+      vi: 'Săn biển mây sớm tại Chiềng Mung',
+      en: 'Chasing morning clouds over Chieng Mung',
+    },
+    summary: {
+      vi: 'Từ tháng 9 đến tháng 12, thung lũng dưới hiên Mountain Hill thường đón biển mây dày và ánh nắng đầu ngày rất dịu.',
+      en: 'From September to December, the valley below Mountain Hill often wakes beneath a calm sea of clouds.',
+    },
+    photo: PHOTOS.cloudSea.src,
+    photoAlt: {
+      vi: 'Biển mây sớm trải dài qua thung lũng Chiềng Mung',
+      en: 'Morning cloud sea drifting across Chieng Mung valley',
+    },
+    sections: [
+      {
+        heading: { vi: 'Khung giờ đẹp nhất', en: 'Best viewing window' },
+        paragraphs: {
+          vi: [
+            'Những ngày sau cơn mưa chiều hoặc khi nhiệt độ đêm xuống thấp, hơi ẩm tích tụ dưới thung lũng tạo thành lớp mây trắng bồng bềnh từ khoảng 05:45 đến 07:00 sáng.',
+            'Bạn không cần di chuyển xa: chỉ cần mở cửa ban công phòng nghỉ hoặc ra sân K Coffee Mountain Hill là đã thấy trọn dải mây trôi ngang sườn đồi.',
+          ],
+          en: [
+            'After cool evenings or late-afternoon rain, moisture settles across the valley floor and lifts into a soft blanket of clouds between 05:45 and 07:00.',
+            'No long drive needed: step onto your room balcony or out to K Coffee Mountain Hill to watch the mist move past the slopes.',
+          ],
+        },
+      },
+      {
+        heading: { vi: 'Gợi ý chuẩn bị', en: 'What to pack' },
+        paragraphs: {
+          vi: [
+            'Nhiệt độ sáng sớm thường se lạnh, bạn nên mang theo áo khoác gió mỏng, giày đế bằng và một tách cà phê nóng để tận hưởng trọn khoảnh khắc yên tĩnh.',
+          ],
+          en: [
+            'Early mornings feel crisp and cool, so bring a light jacket, comfortable shoes, and enjoy the quiet with a freshly brewed cup.',
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'k-coffee-v60',
+    slug: 'buoi-sang-v60-k-coffee-mountain-hill',
+    index: '08',
+    category: { vi: 'TRẢI NGHIỆM · CÀ PHÊ', en: 'EXPERIENCE · COFFEE' },
+    readTime: { vi: '3 phút đọc', en: '3 min read' },
+    title: {
+      vi: 'Buổi sáng V60 tại K Coffee Mountain Hill',
+      en: 'Pour-over mornings at K Coffee Mountain Hill',
+    },
+    summary: {
+      vi: 'Thưởng thức dòng Arabica Blue Sơn La pha thủ công pour-over (V60), thử nếm hương vị bản địa và chọn quà mang về.',
+      en: 'Taste handcrafted Arabica Blue Son La pour-over (V60), explore local flavor notes, and pick coffee gifts to take home.',
+    },
+    photo: PHOTOS.pourOverCraft.src,
+    photoAlt: {
+      vi: 'Pha chế cà phê pour-over V60 tại K Coffee Mountain Hill',
+      en: 'Handcrafted V60 pour-over brewing at K Coffee Mountain Hill',
+    },
+    sections: [
+      {
+        heading: { vi: 'Hương vị Arabica Sơn La', en: 'Son La Arabica character' },
+        paragraphs: {
+          vi: [
+            'Không gian K Coffee Mountain Hill mở cửa từ 07:00 đến 22:00 cho cả khách lưu trú lẫn khách ghé chơi trong ngày.',
+            'Pha chế bằng phương pháp pour-over (V60) giúp giữ trọn vị chua thanh, hậu ngọt dịu và hương thơm đặc trưng của hạt Arabica trồng tại vùng cao Sơn La.',
+          ],
+          en: [
+            'K Coffee Mountain Hill welcomes both staying guests and walk-in visitors daily from 07:00 to 22:00.',
+            'Manual V60 pour-over highlights the clean acidity, gentle sweetness, and aromatic balance of highland Son La Arabica.',
+          ],
+        },
+      },
+      {
+        heading: { vi: 'Thử nếm & quà mang về', en: 'Tasting & gifts' },
+        paragraphs: {
+          vi: [
+            'Ngoài thưởng thức tại chỗ, du khách có thể tìm hiểu thêm các dòng sản phẩm K-Coffee và chọn những túi cà phê rang mới làm quà sau chuyến đi Tây Bắc.',
+          ],
+          en: [
+            'Beyond the brew bar, guests can explore the K-Coffee range and bring freshly roasted Son La coffee gifts home.',
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'local-dining-bbq',
+    slug: 'am-thuc-son-la-va-bbq-san-vuon',
+    index: '09',
+    category: { vi: 'VĂN HÓA · ẨM THỰC', en: 'CULTURE · DINING' },
+    readTime: { vi: '3 phút đọc', en: '3 min read' },
+    title: {
+      vi: 'Ẩm thực bản địa Sơn La và tiệc BBQ sân vườn',
+      en: 'Son La dining and evening garden BBQ',
+    },
+    summary: {
+      vi: 'Từ bữa sáng ấm áp đến bữa tối đậm vị vùng cao và không gian BBQ ngoài trời trang bị đầy đủ, hỗ trợ cả khách tự túc.',
+      en: 'From quiet breakfasts to regional Son La dinners and an equipped evening garden BBQ open to self-catering guests.',
+    },
+    photo: PHOTOS.sunriseHills.src,
+    photoAlt: {
+      vi: 'Không gian đồi núi thoáng đãng quanh sân vườn Mountain Hill',
+      en: 'Open hillside garden atmosphere at Mountain Hill',
+    },
+    sections: [
+      {
+        heading: { vi: 'Bữa ăn bản địa mỗi ngày', en: 'Everyday regional meals' },
+        paragraphs: {
+          vi: [
+            'Khu ẩm thực phục vụ bữa sáng đã bao gồm trong giá phòng (tối đa 02 khách/phòng) và các bữa ăn bản địa Sơn La theo nhu cầu của khách lẻ lẫn khách đoàn.',
+          ],
+          en: [
+            'Our dining space serves complimentary breakfast for up to 2 guests per room alongside authentic Son La dishes for solo travelers and groups.',
+          ],
+        },
+      },
+      {
+        heading: { vi: 'BBQ & lửa trại buổi tối', en: 'Evening BBQ & campfire' },
+        paragraphs: {
+          vi: [
+            'Khu sân vườn thoáng đãng buổi tối có sẵn bếp nướng, bàn ghế, loa, dụng cụ và than nướng, chào đón cả đoàn đặt tiệc trọn gói lẫn nhóm khách muốn tự túc.',
+          ],
+          en: [
+            'The open garden is equipped with grills, tables, speakers, utensils, and charcoal, welcoming both catered evenings and self-catering groups.',
+          ],
+        },
+      },
+    ],
+  },
 ];

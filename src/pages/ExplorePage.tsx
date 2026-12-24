@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PageShell } from '../components/layout/PageShell';
 import { UnchartedButton } from '../components/ui/UnchartedButton';
 import { JOURNAL_ARTICLES, type JournalArticle } from '../data/journal';
@@ -25,10 +25,15 @@ const FILTER_TABS: Array<{ id: TopicFilter; label: Record<Locale, string> }> = [
 const ARTICLE_TOPIC: Record<string, TopicFilter> = {
   'coffee-blossoms': 'season',
   'cloud-sea-guide': 'season',
+  'chieng-mung-clouds': 'season',
   'farm-to-cup': 'coffee',
+  'k-coffee-v60': 'coffee',
   'road-ql6': 'guide',
   'thai-culture': 'culture',
+  'local-dining-bbq': 'culture',
 };
+
+const PAGE_SIZE = 4;
 
 function StoryCard({ story, locale }: { story: JournalArticle; locale: Locale }) {
   return (
@@ -49,7 +54,7 @@ function StoryCard({ story, locale }: { story: JournalArticle; locale: Locale })
           {story.category[locale]}
         </p>
         <h3 className="flex items-start justify-between gap-3 font-display text-[clamp(1.4rem,2.2vw,1.85rem)] font-bold leading-[1.24] tracking-[-0.02em] text-arabica transition-colors group-hover:text-brand-red">
-          <span>{story.title[locale]}</span>
+          <span className="text-balance">{story.title[locale]}</span>
           <ArrowUpRight className="mt-1.5 h-4 w-4 shrink-0" strokeWidth={1.6} aria-hidden="true" />
         </h3>
         <p className="max-w-[54ch] text-[14.5px] leading-[1.68] text-umber">
@@ -62,15 +67,31 @@ function StoryCard({ story, locale }: { story: JournalArticle; locale: Locale })
 
 export function ExplorePage({ locale, bookingPrefill, onOpenBooking }: ExplorePageProps) {
   const [filter, setFilter] = useState<TopicFilter>('all');
+  const [page, setPage] = useState(1);
+  const gridTopRef = useRef<HTMLDivElement>(null);
 
   const filtered =
     filter === 'all'
       ? JOURNAL_ARTICLES
       : JOURNAL_ARTICLES.filter((a) => ARTICLE_TOPIC[a.id] === filter);
 
-  const isDefaultAll = filter === 'all' && filtered.length >= 3;
-  const featured = isDefaultAll ? filtered[0] : null;
-  const gridStories = isDefaultAll ? filtered.slice(1) : filtered;
+  const hasFeatured = filter === 'all' && filtered.length >= 3;
+  const featured = hasFeatured ? filtered[0] : null;
+  const listPool = hasFeatured ? filtered.slice(1) : filtered;
+  const totalPages = Math.max(1, Math.ceil(listPool.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const gridStories = listPool.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+
+  const handleFilterChange = (next: TopicFilter) => {
+    setFilter(next);
+    setPage(1);
+  };
+
+  const handlePageChange = (nextPage: number) => {
+    if (nextPage < 1 || nextPage > totalPages || nextPage === safePage) return;
+    setPage(nextPage);
+    gridTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <PageShell
@@ -90,9 +111,10 @@ export function ExplorePage({ locale, bookingPrefill, onOpenBooking }: ExplorePa
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         {/* Clean Topic Filter Tabs sitting tightly under the page header */}
         <div
+          ref={gridTopRef}
           role="tablist"
           aria-label={locale === 'vi' ? 'Lọc chủ đề bài viết' : 'Filter journal topics'}
-          className="mb-8 flex items-center gap-6 overflow-x-auto pb-1 sm:mb-10 sm:gap-8"
+          className="mb-8 flex scroll-mt-24 items-center gap-6 overflow-x-auto pb-1 sm:mb-10 sm:gap-8"
         >
           {FILTER_TABS.map((tab) => {
             const isActive = filter === tab.id;
@@ -102,7 +124,7 @@ export function ExplorePage({ locale, bookingPrefill, onOpenBooking }: ExplorePa
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setFilter(tab.id)}
+                onClick={() => handleFilterChange(tab.id)}
                 className={`min-h-10 shrink-0 border-b-[2px] font-sans text-[12.5px] font-semibold tracking-[0.02em] transition-colors cursor-pointer ${
                   isActive
                     ? 'border-brand-red text-arabica'
@@ -115,8 +137,8 @@ export function ExplorePage({ locale, bookingPrefill, onOpenBooking }: ExplorePa
           })}
         </div>
 
-        {/* Featured Lead Story (7/5 Magazine Split) when viewing All */}
-        {featured && (
+        {/* Featured Lead Story (7/5 Magazine Split) when viewing All, Page 1 */}
+        {featured && safePage === 1 && (
           <section className="mb-16 lg:mb-24">
             <a
               href={`#/kham-pha/${featured.slug}`}
@@ -164,6 +186,55 @@ export function ExplorePage({ locale, bookingPrefill, onOpenBooking }: ExplorePa
             <StoryCard key={story.id} story={story} locale={locale} />
           ))}
         </section>
+
+        {/* Minimal Editorial Pagination */}
+        {totalPages > 1 && (
+          <nav
+            aria-label={locale === 'vi' ? 'Phân trang bài viết' : 'Articles pagination'}
+            className="mt-14 flex items-center justify-between gap-4 border-t border-arabica/10 pt-8 sm:mt-16"
+          >
+            <button
+              type="button"
+              onClick={() => handlePageChange(safePage - 1)}
+              disabled={safePage === 1}
+              className="inline-flex min-h-11 items-center gap-2 font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-arabica transition-colors hover:text-brand-red disabled:pointer-events-none disabled:opacity-30 cursor-pointer"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <span>{locale === 'vi' ? 'Trước' : 'Previous'}</span>
+            </button>
+
+            <div className="flex items-center gap-2 sm:gap-3">
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => {
+                const isCurrent = num === safePage;
+                return (
+                  <button
+                    key={num}
+                    type="button"
+                    aria-current={isCurrent ? 'page' : undefined}
+                    onClick={() => handlePageChange(num)}
+                    className={`inline-flex h-11 min-w-10 items-center justify-center border-b-2 font-display text-[14px] font-semibold tabular-nums transition-colors cursor-pointer ${
+                      isCurrent
+                        ? 'border-brand-red text-arabica'
+                        : 'border-transparent text-umber hover:text-arabica'
+                    }`}
+                  >
+                    {String(num).padStart(2, '0')}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handlePageChange(safePage + 1)}
+              disabled={safePage === totalPages}
+              className="inline-flex min-h-11 items-center gap-2 font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-arabica transition-colors hover:text-brand-red disabled:pointer-events-none disabled:opacity-30 cursor-pointer"
+            >
+              <span>{locale === 'vi' ? 'Sau' : 'Next'}</span>
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            </button>
+          </nav>
+        )}
 
         {/* Four Seasons Planning Guide */}
         <section className="mt-20 space-y-10 lg:mt-28">
