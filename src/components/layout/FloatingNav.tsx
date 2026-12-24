@@ -66,12 +66,25 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
       }
 
       if (!coveredByLight) {
-        const darkSections = document.querySelectorAll<HTMLElement>('[data-header-theme="dark"]');
-        for (const el of darkSections) {
+        // Check foreground dark sections FIRST (footer `#contact-section`, `#facilities`)
+        // because sticky `#top` Hero always reports `rect.top === 0` throughout the entire page!
+        const foregroundDark = document.querySelectorAll<HTMLElement>(
+          '[data-header-theme="dark"]:not(#top)'
+        );
+        let matchedDark = false;
+        for (const el of foregroundDark) {
           const rect = el.getBoundingClientRect();
           if (rect.top <= probeY && rect.bottom > probeY) {
-            nextSurface = el.id === 'top' || el.id === 'facilities' ? 'hero-top' : 'dark';
+            nextSurface = el.id === 'facilities' ? 'hero-top' : 'dark';
+            matchedDark = true;
             break;
+          }
+        }
+
+        if (!matchedDark) {
+          const heroEl = document.getElementById('top');
+          if (heroEl && window.scrollY < window.innerHeight * 0.85) {
+            nextSurface = 'hero-top';
           }
         }
       }
