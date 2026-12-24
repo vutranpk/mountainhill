@@ -129,26 +129,27 @@ export function ContactPage({ locale, bookingPrefill, onOpenBooking }: ContactPa
             </div>
           </div>
 
-          {/* Right: Editorial-styled sharp 0px Embedded Google Map with clear place label */}
+          {/* Right: Sharp 0px Embedded Google Map with non-overlapping place footer */}
           <div className="lg:col-span-7">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-none border border-arabica/12 bg-sand">
-              <iframe
-                title={
-                  locale === 'vi'
-                    ? 'Bản đồ K COFFEE Mountain Hill Sơn La'
-                    : 'K COFFEE Mountain Hill Son La Map'
-                }
-                src={`${MAPS_EMBED_BASE}&hl=${locale}`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-full w-full border-0 grayscale-[0.25] contrast-[1.03] transition-[filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:grayscale-0 focus:grayscale-0"
-              />
-              <div className="absolute left-3 top-3 z-10 flex flex-wrap items-center gap-x-4 gap-y-1.5 border border-arabica/10 bg-alabaster/95 px-4 py-2.5 backdrop-blur-sm sm:left-4 sm:top-4">
+            <div className="overflow-hidden rounded-none border border-arabica/12 bg-sand">
+              <div className="relative aspect-[4/3] w-full">
+                <iframe
+                  title={
+                    locale === 'vi'
+                      ? 'Bản đồ K COFFEE Mountain Hill Sơn La'
+                      : 'K COFFEE Mountain Hill Son La Map'
+                  }
+                  src={`${MAPS_EMBED_BASE}&hl=${locale}`}
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0 block h-full w-full border-0 grayscale-[0.22] contrast-[1.03] transition-[filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:grayscale-0 focus:grayscale-0"
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-arabica/10 bg-alabaster px-4 py-3 sm:px-5 sm:py-3.5">
                 <div>
-                  <p className="font-display text-[13.5px] font-bold leading-tight text-arabica">
+                  <p className="font-display text-[14px] font-bold leading-tight text-arabica">
                     K COFFEE Mountain Hill
                   </p>
-                  <p className="font-sans text-[11px] text-umber">
+                  <p className="mt-0.5 font-sans text-[11.5px] text-umber">
                     {locale === 'vi' ? 'Bản Mạt, Chiềng Mung, Sơn La' : 'Mat Hamlet, Chieng Mung, Son La'}
                   </p>
                 </div>
