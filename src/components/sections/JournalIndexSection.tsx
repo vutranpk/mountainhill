@@ -17,9 +17,10 @@ interface JournalIndexSectionProps {
  * - Mobile (`< 1024px` — 3B): Horizontal swipe slider showing 1 full story + ~40% peek of the next card.
  */
 export function JournalIndexSection({ locale }: JournalIndexSectionProps) {
-  const [activeId, setActiveId] = useState<string>(JOURNAL_ARTICLES[0].id);
+  const homeArticles = JOURNAL_ARTICLES.slice(0, 5);
+  const [activeId, setActiveId] = useState<string>(homeArticles[0].id);
   const activeArticle =
-    JOURNAL_ARTICLES.find((article) => article.id === activeId) ?? JOURNAL_ARTICLES[0];
+    homeArticles.find((article) => article.id === activeId) ?? homeArticles[0];
 
   return (
     <section
@@ -58,7 +59,7 @@ export function JournalIndexSection({ locale }: JournalIndexSectionProps) {
           <article data-parallax-item="" className="flex flex-col lg:col-span-6">
             <a href={`#/kham-pha/${activeArticle.slug}`} className="group flex h-full flex-col justify-between gap-5">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-none bg-sand">
-                {JOURNAL_ARTICLES.map((article) => {
+                {homeArticles.map((article) => {
                   const isShown = article.id === activeArticle.id;
                   return (
                     <img
@@ -107,7 +108,7 @@ export function JournalIndexSection({ locale }: JournalIndexSectionProps) {
             data-parallax-sub=""
             className="flex flex-col justify-between divide-y divide-arabica/10 lg:col-span-6"
           >
-            {JOURNAL_ARTICLES.map((article) => {
+            {homeArticles.map((article) => {
               const isActive = article.id === activeArticle.id;
               return (
                 <a
@@ -163,7 +164,7 @@ export function JournalIndexSection({ locale }: JournalIndexSectionProps) {
         className="relative z-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 pt-1 sm:scroll-px-8 sm:px-8 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         aria-label={locale === 'vi' ? 'Danh sách khám phá' : 'Explore stories carousel'}
       >
-        {JOURNAL_ARTICLES.map((article) => (
+        {homeArticles.map((article) => (
           <a
             key={article.id}
             href={`#/kham-pha/${article.slug}`}
