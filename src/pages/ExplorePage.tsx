@@ -46,7 +46,7 @@ function StoryCard({ story, locale }: { story: JournalArticle; locale: Locale })
           />
         </div>
         <p className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-umber">
-          {story.category[locale]} · {story.readTime[locale]}
+          {story.category[locale]}
         </p>
         <h3 className="flex items-start justify-between gap-3 font-display text-[clamp(1.4rem,2.2vw,1.85rem)] font-bold leading-[1.24] tracking-[-0.02em] text-arabica transition-colors group-hover:text-brand-red">
           <span>{story.title[locale]}</span>
@@ -142,9 +142,6 @@ export function ExplorePage({ locale, bookingPrefill, onOpenBooking }: ExplorePa
                 </h2>
                 <p className="max-w-[44ch] font-sans text-[15px] leading-[1.68] text-umber">
                   {featured.summary[locale]}
-                </p>
-                <p className="font-sans text-[12px] font-medium text-umber">
-                  {featured.readTime[locale]}
                 </p>
                 <div className="pt-1">
                   <span className="inline-flex items-center gap-1.5 border-b border-arabica pb-0.5 font-sans text-[13px] font-semibold tracking-[0.01em] text-arabica transition-colors duration-200 group-hover:border-brand-red group-hover:text-brand-red">

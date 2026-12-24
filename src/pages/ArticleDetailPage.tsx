@@ -22,7 +22,6 @@ export function ArticleDetailPage({
   slug,
   locale,
   bookingPrefill,
-  onOpenBooking,
 }: ArticleDetailPageProps) {
   const articleRef = useRef<HTMLElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -120,17 +119,7 @@ export function ArticleDetailPage({
             {article.summary[locale]}
           </p>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <p className="font-sans text-[12px] text-umber">
-              <span className="font-medium text-arabica">
-                {locale === 'vi' ? 'Ban biên tập Mountain Hill' : 'Mountain Hill Editorial'}
-              </span>
-              {' · '}
-              {article.category[locale]}
-              {' · '}
-              {article.readTime[locale]}
-            </p>
-
+          <div className="flex flex-wrap items-center justify-end gap-4 pt-1">
             <button
               type="button"
               onClick={handleCopyLink}
@@ -216,46 +205,36 @@ export function ArticleDetailPage({
               </section>
             ))}
 
-            {/* Topic Tags derived from article category */}
-            <div className="flex flex-wrap items-center gap-2 pt-2">
-              {article.category[locale]
-                .split('·')
-                .map((tag) => tag.trim())
-                .filter(Boolean)
-                .map((tag) => (
-                  <a
-                    key={tag}
-                    href="#/kham-pha"
-                    className="inline-flex items-center rounded-md bg-sand px-3 py-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-arabica transition-colors hover:bg-arabica hover:text-alabaster"
-                  >
-                    {tag}
-                  </a>
+            {/* Plain editorial hashtags (`#text, #text, ...`) + article meta underneath */}
+            <div className="space-y-2.5 border-t border-arabica/10 pt-6">
+              <p className="font-sans text-[13.5px] leading-[1.6] text-umber">
+                {[
+                  ...article.category[locale]
+                    .split('·')
+                    .map((tag) => tag.trim())
+                    .filter(Boolean),
+                  locale === 'vi' ? 'Sơn La' : 'Son La',
+                ].map((tag, idx, arr) => (
+                  <span key={tag}>
+                    <a
+                      href="#/kham-pha"
+                      className="transition-colors hover:text-brand-red"
+                    >
+                      #{tag}
+                    </a>
+                    {idx < arr.length - 1 ? ', ' : ''}
+                  </span>
                 ))}
-              <a
-                href="#/kham-pha"
-                className="inline-flex items-center rounded-md bg-sand px-3 py-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-arabica transition-colors hover:bg-arabica hover:text-alabaster"
-              >
-                {locale === 'vi' ? 'Sơn La' : 'Son La'}
-              </a>
-            </div>
+              </p>
 
-            {article.cta && (
-              <div className="pt-4">
-                {article.cta.href ? (
-                  <UnchartedButton variant="dark" size="md" href={article.cta.href}>
-                    {article.cta.label[locale]}
-                  </UnchartedButton>
-                ) : (
-                  <UnchartedButton
-                    variant="dark"
-                    size="md"
-                    onClick={() => onOpenBooking(article.cta?.prefill)}
-                  >
-                    {article.cta.label[locale]}
-                  </UnchartedButton>
-                )}
-              </div>
-            )}
+              <p className="font-sans text-[12px] text-umber">
+                <span className="font-medium text-arabica">
+                  {locale === 'vi' ? 'Ban biên tập Mountain Hill' : 'Mountain Hill Editorial'}
+                </span>
+                {' · '}
+                {article.category[locale]}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -290,7 +269,7 @@ export function ArticleDetailPage({
                   />
                 </div>
                 <p className="font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-umber">
-                  {item.category[locale]} · {item.readTime[locale]}
+                  {item.category[locale]}
                 </p>
                 <h3 className="flex items-start justify-between gap-2 font-display text-[1.25rem] font-bold leading-[1.28] tracking-[-0.015em] text-arabica transition-colors group-hover:text-brand-red">
                   <span>{item.title[locale]}</span>

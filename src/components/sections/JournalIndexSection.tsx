@@ -80,7 +80,7 @@ export function JournalIndexSection({ locale }: JournalIndexSectionProps) {
 
               <div className="space-y-2.5">
                 <p className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-brand-red">
-                  {activeArticle.category[locale]} · {activeArticle.readTime[locale]}
+                  {activeArticle.category[locale]}
                 </p>
                 <h3 className="max-w-[24ch] font-display text-[clamp(1.65rem,2.2vw,2.05rem)] font-bold leading-[1.2] tracking-[-0.02em] text-arabica transition-colors group-hover:text-brand-red">
                   {activeArticle.title[locale]}
