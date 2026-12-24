@@ -102,12 +102,52 @@ export function CustomCursor() {
       }
     };
 
+    // Promote cursor into the browser Top Layer so it stays visible above modal <dialog> overlays (Menu, Room modal, etc.)
+    const promoteToTopLayer = () => {
+      const el = cursorRef.current as (HTMLDivElement & {
+        matches: (s: string) => boolean;
+        showPopover?: () => void;
+        hidePopover?: () => void;
+      }) | null;
+      if (!el || typeof el.showPopover !== 'function') return;
+      try {
+        if (el.matches(':popover-open')) {
+          el.hidePopover?.();
+        }
+        el.showPopover();
+      } catch {
+        // Fallback silently on browsers without Popover API
+      }
+    };
+
+    promoteToTopLayer();
+
+    const dialogObserver = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (
+          m.type === 'attributes' &&
+          m.target instanceof HTMLDialogElement &&
+          m.target.open
+        ) {
+          // Re-promote after the newly opened dialog enters the Top Layer
+          window.requestAnimationFrame(promoteToTopLayer);
+          break;
+        }
+      }
+    });
+    dialogObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ['open'],
+      subtree: true,
+    });
+
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('pointerleave', onLeaveWindow);
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       if (scrollCheckRaf) window.cancelAnimationFrame(scrollCheckRaf);
+      dialogObserver.disconnect();
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('scroll', onScroll);
       document.removeEventListener('pointerleave', onLeaveWindow);
@@ -119,8 +159,9 @@ export function CustomCursor() {
   return createPortal(
     <div
       ref={cursorRef}
+      popover="manual"
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-[90] hidden will-change-transform lg:block"
+      className="pointer-events-none fixed inset-auto top-0 left-0 z-[90] m-0 hidden overflow-visible border-0 bg-transparent p-0 will-change-transform lg:block"
     >
       <div
         className={`flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-red whitespace-nowrap font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-alabaster transition-[scale,opacity] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
