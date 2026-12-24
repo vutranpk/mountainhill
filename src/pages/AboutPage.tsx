@@ -10,46 +10,6 @@ interface AboutPageProps {
   onOpenBooking: (prefill?: BookingPrefill) => void;
 }
 
-const MILESTONES: Array<{
-  year: Record<Locale, string>;
-  title: Record<Locale, string>;
-  detail: Record<Locale, string>;
-}> = [
-  {
-    year: { vi: '2001', en: '2001' },
-    title: {
-      vi: 'Nền tảng từ Phúc Sinh Group',
-      en: 'Roots in Phuc Sinh Group',
-    },
-    detail: {
-      vi: 'Hành trình bắt đầu từ một doanh nghiệp Việt theo đuổi nông sản bền vững và tình yêu với cà phê đặc sản.',
-      en: 'Our story began with a Vietnamese family company committed to sustainable agriculture and specialty coffee.',
-    },
-  },
-  {
-    year: { vi: '2018', en: '2018' },
-    title: {
-      vi: 'Gắn bó với sườn đồi Chiềng Mung',
-      en: 'Putting down roots in Chieng Mung',
-    },
-    detail: {
-      vi: 'Phúc Sinh Sơn La chọn Mai Sơn làm nơi phát triển dòng Arabica Blue Son La cùng cộng đồng nông dân bản địa.',
-      en: 'Phuc Sinh Son La made Mai Son home, partnering with local growers to nurture Blue Son La Arabica.',
-    },
-  },
-  {
-    year: { vi: '2024–Nay', en: '2024–Now' },
-    title: {
-      vi: 'Mountain Hill mở cửa đón khách',
-      en: 'Mountain Hill welcomes guests',
-    },
-    detail: {
-      vi: 'Khách sạn nghỉ dưỡng trên đồi đi vào hoạt động với 15 phòng nghỉ, nhà hàng Tây Bắc, K Coffee Lounge và hành trình Farm to Cup.',
-      en: 'Our hillside hotel opened with 15 quiet keys, Northwest dining, K Coffee Lounge, and immersive Farm-to-Cup stays.',
-    },
-  },
-];
-
 export function AboutPage({ locale, bookingPrefill, onOpenBooking }: AboutPageProps) {
   return (
     <PageShell
@@ -170,33 +130,7 @@ export function AboutPage({ locale, bookingPrefill, onOpenBooking }: AboutPagePr
           </div>
         </section>
 
-        {/* 3. Concise Timeline (Hotel as the centerpiece) */}
-        <section className="space-y-10">
-          <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-[-0.02em] text-arabica">
-            {locale === 'vi' ? 'Hành trình đến hôm nay' : 'Our journey'}
-          </h2>
-
-          <ol className="divide-y divide-arabica/8">
-            {MILESTONES.map((item) => (
-              <li
-                key={item.year.en}
-                className="grid grid-cols-1 gap-3 py-8 sm:grid-cols-12 sm:items-baseline sm:gap-8"
-              >
-                <span className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-none text-brand-red tabular-nums sm:col-span-3">
-                  {item.year[locale]}
-                </span>
-                <h3 className="font-display text-[1.35rem] font-semibold tracking-[-0.015em] text-arabica sm:col-span-4">
-                  {item.title[locale]}
-                </h3>
-                <p className="max-w-[54ch] font-sans text-[14.5px] leading-[1.68] text-umber sm:col-span-5">
-                  {item.detail[locale]}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* 4. Estate Highlight */}
+        {/* 3. Estate Highlight */}
         <section className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-5 lg:col-span-5">
             <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.2] tracking-[-0.02em] text-arabica">
