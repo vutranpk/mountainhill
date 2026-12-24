@@ -166,8 +166,8 @@ export function ContactPage({ locale, bookingPrefill, onOpenBooking }: ContactPa
           </div>
         </div>
 
-        {/* Clean Arrival Photograph */}
-        <figure className="aspect-[16/9] w-full overflow-hidden rounded-none bg-sand sm:aspect-[21/9]">
+        {/* Clean Arrival Photograph (Desktop only to keep Mobile contact concise) */}
+        <figure className="hidden aspect-[21/9] w-full overflow-hidden rounded-none bg-sand lg:block">
           <img
             src={dawnBalconyPhoto}
             alt={
