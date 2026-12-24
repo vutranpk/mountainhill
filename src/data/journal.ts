@@ -160,7 +160,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     readTime: { vi: '4 phút đọc', en: '4 min read' },
     title: {
       vi: 'Hành trình Farm to Cup tại đồi Organic Phúc Sinh',
-      en: 'The 3D2N Farm-to-Cup journey across 11 hectares',
+      en: 'The 3D2N Farm-to-Cup journey across the hills',
     },
     summary: {
       vi: 'Tham quan nhà máy sơ chế, hái quả chín theo mùa, rang thử và thưởng thức trà Cascara Sơn La.',
