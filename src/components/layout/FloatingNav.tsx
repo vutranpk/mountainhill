@@ -268,7 +268,7 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
           e.preventDefault();
           handleClose();
         }}
-        className={`relative m-0 h-dvh w-screen max-w-none overflow-hidden bg-arabica-deep p-0 text-alabaster transition-[clip-path,opacity] will-change-[clip-path,opacity] open:flex open:flex-col motion-reduce:transition-none ${
+        className={`fixed inset-0 m-0 h-dvh w-screen max-w-none overflow-hidden bg-arabica-deep p-0 text-alabaster transition-[clip-path,opacity] will-change-[clip-path,opacity] open:flex open:flex-col motion-reduce:transition-none ${
           menuVisible
             ? '[clip-path:inset(0_0_0%_0)] opacity-100 duration-[520ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
             : '[clip-path:inset(0_0_100%_0)] opacity-0 duration-[360ms] ease-[cubic-bezier(0.7,0,0.3,1)]'
