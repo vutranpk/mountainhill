@@ -4,6 +4,7 @@ import { JOURNAL_ARTICLES } from '../data/journal';
 import type { BookingPrefill, Locale } from '../data/types';
 import { ArticleRichBlocks } from '../components/article/ArticleRichBlocks';
 import { SiteFooter } from '../components/layout/SiteFooter';
+import { TopographicPattern } from '../components/ui/TopographicPattern';
 import { UnchartedButton } from '../components/ui/UnchartedButton';
 
 interface ArticleDetailPageProps {
@@ -75,7 +76,8 @@ export function ArticleDetailPage({
   const encodedTitle = encodeURIComponent(article.title[locale]);
 
   return (
-    <div className="min-h-screen bg-parchment text-arabica">
+    <div className="relative min-h-screen overflow-x-clip bg-parchment text-arabica">
+      <TopographicPattern variant="east" placement="header" parallaxY={36} className="top-0" />
       {/* 2px GPU Reading Progress Bar */}
       <div
         aria-hidden="true"
@@ -90,7 +92,7 @@ export function ArticleDetailPage({
 
       <article
         ref={articleRef}
-        className="mx-auto max-w-[1400px] px-5 pt-28 pb-20 sm:px-8 sm:pt-36 lg:px-10"
+        className="relative z-10 mx-auto max-w-[1400px] px-5 pt-28 pb-20 sm:px-8 sm:pt-36 lg:px-10"
       >
         {/* Consistent Editorial Breadcrumb */}
         <nav
@@ -202,7 +204,7 @@ export function ArticleDetailPage({
           <aside className="hidden lg:col-span-3 lg:block">
             <div className="sticky top-28 space-y-4">
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-umber">
-                {locale === 'vi' ? 'Trong bài này' : 'In this note'}
+                {locale === 'vi' ? 'Trong bài này' : 'On this page'}
               </p>
               <nav aria-label={locale === 'vi' ? 'Mục lục bài viết' : 'Article sections'}>
                 <ul className="space-y-2.5">
@@ -291,10 +293,10 @@ export function ArticleDetailPage({
         <section className="mt-24 pt-4 sm:mt-28">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold tracking-[-0.02em] text-arabica">
-              {locale === 'vi' ? 'Đọc tiếp' : 'More notes'}
+              {locale === 'vi' ? 'Đọc tiếp' : 'More to explore'}
             </h2>
             <UnchartedButton variant="link" href="#/kham-pha">
-              {locale === 'vi' ? 'Tất cả bài viết' : 'All notes'}
+              {locale === 'vi' ? 'Xem tất cả' : 'Explore all'}
             </UnchartedButton>
           </div>
 
@@ -321,7 +323,7 @@ export function ArticleDetailPage({
                   {item.category[locale]}
                 </p>
                 <h3 className="flex items-start justify-between gap-2 font-display text-[1.25rem] font-bold leading-[1.28] tracking-[-0.015em] text-arabica transition-colors group-hover:text-brand-red">
-                  <span>{item.title[locale]}</span>
+                  <span className="text-balance">{item.title[locale]}</span>
                   <ArrowUpRight className="mt-1 h-4 w-4 shrink-0" strokeWidth={1.6} aria-hidden="true" />
                 </h3>
               </a>

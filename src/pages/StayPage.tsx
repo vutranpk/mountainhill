@@ -136,40 +136,40 @@ export function StayPage({ locale, bookingPrefill, onOpenBooking }: StayPageProp
             <table className="w-full min-w-[540px] border-collapse text-left font-sans text-[14px]">
               <thead>
                 <tr className="border-b border-arabica/18 text-[11px] uppercase tracking-[0.14em] text-umber">
-                  <th className="py-3.5 pr-4 font-semibold">{locale === 'vi' ? 'Gói giá' : 'Rate tier'}</th>
-                  <th className="py-3.5 pr-4 font-semibold">{locale === 'vi' ? 'Mã' : 'Code'}</th>
-                  <th className="py-3.5 pr-4 font-semibold">{locale === 'vi' ? 'Mức giá / đêm' : 'Rate / night'}</th>
-                  <th className="py-3.5 font-semibold">{locale === 'vi' ? 'Ghi chú' : 'Notes'}</th>
+                  <th className="py-3.5 pl-4 pr-4 font-semibold">{locale === 'vi' ? 'Gói giá' : 'Rate tier'}</th>
+                  <th className="py-3.5 px-4 font-semibold">{locale === 'vi' ? 'Mã' : 'Code'}</th>
+                  <th className="py-3.5 px-4 font-semibold">{locale === 'vi' ? 'Mức giá / đêm' : 'Rate / night'}</th>
+                  <th className="py-3.5 pl-4 pr-4 font-semibold">{locale === 'vi' ? 'Ghi chú' : 'Notes'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-arabica/10 text-arabica">
                 <tr>
-                  <td className="py-4 pr-4 font-medium">{locale === 'vi' ? 'Giá công bố (Rack Rate)' : 'Rack Rate'}</td>
-                  <td className="py-4 pr-4 text-umber">RA</td>
-                  <td className="py-4 pr-4 font-display text-[1.15rem] font-bold tabular-nums">999.000₫</td>
-                  <td className="py-4 text-umber">{locale === 'vi' ? 'Sgl / Dbl / Twn' : 'Sgl / Dbl / Twn'}</td>
+                  <td className="py-4 pl-4 pr-4 font-medium">{locale === 'vi' ? 'Giá công bố (Rack Rate)' : 'Rack Rate'}</td>
+                  <td className="py-4 px-4 text-umber">RA</td>
+                  <td className="py-4 px-4 font-display text-[1.15rem] font-bold tabular-nums">999.000₫</td>
+                  <td className="py-4 pl-4 pr-4 text-umber">{locale === 'vi' ? 'Sgl / Dbl / Twn' : 'Sgl / Dbl / Twn'}</td>
                 </tr>
                 <tr>
-                  <td className="py-4 pr-4 font-medium">{locale === 'vi' ? 'Khách vãng lai (Walk-in)' : 'Walk-in'}</td>
-                  <td className="py-4 pr-4 text-umber">WI</td>
-                  <td className="py-4 pr-4 font-display text-[1.15rem] font-bold tabular-nums">900.000₫</td>
-                  <td className="py-4 text-umber">—</td>
+                  <td className="py-4 pl-4 pr-4 font-medium">{locale === 'vi' ? 'Khách vãng lai (Walk-in)' : 'Walk-in'}</td>
+                  <td className="py-4 px-4 text-umber">WI</td>
+                  <td className="py-4 px-4 font-display text-[1.15rem] font-bold tabular-nums">900.000₫</td>
+                  <td className="py-4 pl-4 pr-4 text-umber">—</td>
                 </tr>
                 <tr className="bg-cherry-tint/55">
-                  <td className="py-4 pr-4 font-semibold text-arabica">
+                  <td className="py-4 pl-4 pr-4 font-semibold text-arabica">
                     {locale === 'vi' ? 'Đặt trực tiếp (Direct Booking)' : 'Direct Booking'}
                   </td>
-                  <td className="py-4 pr-4 font-medium text-brand-red">DB</td>
-                  <td className="py-4 pr-4 font-display text-[1.2rem] font-bold text-brand-red tabular-nums">850.000₫</td>
-                  <td className="py-4 text-arabica/85">
+                  <td className="py-4 px-4 font-medium text-brand-red">DB</td>
+                  <td className="py-4 px-4 font-display text-[1.2rem] font-bold text-brand-red tabular-nums">850.000₫</td>
+                  <td className="py-4 pl-4 pr-4 text-arabica/85">
                     {locale === 'vi' ? 'Qua điện thoại, Zalo, website' : 'Via phone, Zalo, or website'}
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-4 pr-4 font-medium">{locale === 'vi' ? 'Lưu trú dài (Longstay ≥5 đêm)' : 'Longstay (5+ nights)'}</td>
-                  <td className="py-4 pr-4 text-umber">LS</td>
-                  <td className="py-4 pr-4 font-display text-[1.15rem] font-bold tabular-nums">550.000₫</td>
-                  <td className="py-4 text-umber">
+                  <td className="py-4 pl-4 pr-4 font-medium">{locale === 'vi' ? 'Lưu trú dài (Longstay ≥5 đêm)' : 'Longstay (5+ nights)'}</td>
+                  <td className="py-4 px-4 text-umber">LS</td>
+                  <td className="py-4 px-4 font-display text-[1.15rem] font-bold tabular-nums">550.000₫</td>
+                  <td className="py-4 pl-4 pr-4 text-umber">
                     {locale === 'vi' ? 'Áp dụng từ 5 đêm liên tiếp' : 'Applies to 5+ consecutive nights'}
                   </td>
                 </tr>

@@ -244,10 +244,8 @@ export function RoomDetailDialog({ room, locale, onClose, onReserve }: RoomDetai
             </p>
           </div>
 
-          {/* Shared Architectural 4-Column Spec Grid */}
-          <div className="border-y border-arabica/10 py-4 sm:py-5">
-            <RoomSpecs room={renderedRoom} locale={locale} tone="light" />
-          </div>
+          {/* Shared Architectural 4-Column Spec Grid (includes single top/bottom hairline) */}
+          <RoomSpecs room={renderedRoom} locale={locale} tone="light" />
 
           {/* Balanced 2-Column Amenities List on BOTH Mobile & Desktop (zero empty half, zero scroll!) */}
           <div>

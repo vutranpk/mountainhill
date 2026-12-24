@@ -34,10 +34,10 @@ export function JournalIndexSection({ locale }: JournalIndexSectionProps) {
         >
           <div data-parallax-title="">
             <SectionEyebrow className="mb-3.5">
-              {locale === 'vi' ? 'Cẩm nang & mùa vụ' : 'Field notes'}
+              {locale === 'vi' ? 'Khám phá' : 'Explore'}
             </SectionEyebrow>
             <h2 className="max-w-[14ch] font-display text-[clamp(2rem,3.5vw,3.25rem)] font-bold leading-[1.18] tracking-[-0.02em] text-arabica">
-              {locale === 'vi' ? 'Ghi Chú Trước Hành Trình' : 'Notes Before Your Journey'}
+              {locale === 'vi' ? 'Cẩm Nang & Mùa Vụ' : 'Stories to Explore'}
             </h2>
           </div>
           <div data-parallax-sub="" className="flex flex-col items-start gap-2 sm:items-end">
@@ -161,7 +161,7 @@ export function JournalIndexSection({ locale }: JournalIndexSectionProps) {
       {/* MOBILE / TABLET (< 1024px) — 3B: 1 Full Card + ~40% Peek Horizontal Slider */}
       <div
         className="relative z-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 pt-1 sm:scroll-px-8 sm:px-8 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        aria-label={locale === 'vi' ? 'Danh sách ghi chú' : 'Field notes carousel'}
+        aria-label={locale === 'vi' ? 'Danh sách khám phá' : 'Explore stories carousel'}
       >
         {JOURNAL_ARTICLES.map((article) => (
           <a
