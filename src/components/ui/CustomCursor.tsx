@@ -120,10 +120,10 @@ export function CustomCursor() {
       <div
         className={`flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full whitespace-nowrap font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-alabaster transition-[scale,opacity,background-color] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           !active
-            ? 'scale-[0.22] bg-brand-red opacity-0'
+            ? 'scale-[0.34] bg-brand-red opacity-0'
             : label
               ? 'scale-100 bg-arabica-deep/55 backdrop-blur-md opacity-100'
-              : 'scale-[0.22] bg-brand-red opacity-100'
+              : 'scale-[0.34] bg-brand-red opacity-100'
         }`}
       >
         {label ?? ''}
