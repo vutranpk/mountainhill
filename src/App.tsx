@@ -46,6 +46,11 @@ export function App() {
   const [showIntro, setShowIntro] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+    const path = base && window.location.pathname.startsWith(base)
+      ? window.location.pathname.slice(base.length) || '/'
+      : window.location.pathname || '/';
+    if (path !== '/' && path !== '') return false;
     if (window.location.hash && window.location.hash !== '#/' && window.location.hash !== '#') {
       return false;
     }
