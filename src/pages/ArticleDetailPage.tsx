@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Link2, Mail, Share2 } from 'lucide-react';
+import { ArrowUpRight, Check, Facebook, Link2, Mail, MessageCircle } from 'lucide-react';
 import { JOURNAL_ARTICLES } from '../data/journal';
 import type { BookingPrefill, Locale } from '../data/types';
 import { SiteFooter } from '../components/layout/SiteFooter';
@@ -25,30 +25,10 @@ export function ArticleDetailPage({
 }: ArticleDetailPageProps) {
   const articleRef = useRef<HTMLElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
-  const shareMenuRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
-  const [shareOpen, setShareOpen] = useState(false);
 
   const article = JOURNAL_ARTICLES.find((a) => a.slug === slug) ?? JOURNAL_ARTICLES[0];
   const related = JOURNAL_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
-
-  useEffect(() => {
-    if (!shareOpen) return;
-    const onPointerDown = (e: PointerEvent) => {
-      if (!shareMenuRef.current?.contains(e.target as Node)) {
-        setShareOpen(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setShareOpen(false);
-    };
-    document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [shareOpen]);
 
   // GPU-only reading progress indicator (`transform: scaleX(...)`)
   useEffect(() => {
@@ -84,28 +64,10 @@ export function ArticleDetailPage({
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
-      window.setTimeout(() => {
-        setCopied(false);
-        setShareOpen(false);
-      }, 1600);
+      window.setTimeout(() => setCopied(false), 1800);
     } catch {
       // Silently ignore if clipboard permission is unavailable
     }
-  };
-
-  const handleShareClick = async () => {
-    const shareUrl = window.location.href;
-    const shareTitle = article.title[locale];
-    const isCoarsePointer = window.matchMedia?.('(pointer: coarse)').matches;
-    if (isCoarsePointer && typeof navigator.share === 'function') {
-      try {
-        await navigator.share({ title: shareTitle, text: article.summary[locale], url: shareUrl });
-        return;
-      } catch {
-        // User cancelled or native share unavailable; fall back to popover
-      }
-    }
-    setShareOpen((prev) => !prev);
   };
 
   const encodedUrl = typeof window !== 'undefined' ? encodeURIComponent(window.location.href) : '';
@@ -160,79 +122,64 @@ export function ArticleDetailPage({
             {article.summary[locale]}
           </p>
 
-          <div className="flex flex-wrap items-center justify-end gap-4 pt-1">
-            <div ref={shareMenuRef} className="relative">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <span className="font-sans text-[12px] font-medium text-umber">
+              {locale === 'vi' ? 'Chia sẻ:' : 'Share:'}
+            </span>
+            <div className="flex items-center gap-1.5">
+              <a
+                href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={locale === 'vi' ? 'Chia sẻ Facebook' : 'Share on Facebook'}
+                title="Facebook"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-arabica/75 transition-colors hover:bg-sand hover:text-arabica"
+              >
+                <Facebook className="h-4 w-4" strokeWidth={1.65} aria-hidden="true" />
+              </a>
+              <a
+                href={`https://zalo.me/share?url=${encodedUrl}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={locale === 'vi' ? 'Chia sẻ Zalo' : 'Share on Zalo'}
+                title="Zalo"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-arabica/75 transition-colors hover:bg-sand hover:text-arabica"
+              >
+                <MessageCircle className="h-4 w-4" strokeWidth={1.65} aria-hidden="true" />
+              </a>
+              <a
+                href={`mailto:?subject=${encodedTitle}&body=${encodedUrl}`}
+                aria-label={locale === 'vi' ? 'Chia sẻ qua Email' : 'Share via Email'}
+                title="Email"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-arabica/75 transition-colors hover:bg-sand hover:text-arabica"
+              >
+                <Mail className="h-4 w-4" strokeWidth={1.65} aria-hidden="true" />
+              </a>
               <button
                 type="button"
-                aria-expanded={shareOpen}
-                aria-haspopup="menu"
-                onClick={handleShareClick}
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-arabica/14 px-3.5 font-sans text-[12px] font-medium text-arabica transition-colors hover:border-arabica hover:bg-arabica hover:text-alabaster cursor-pointer"
+                onClick={handleCopyLink}
+                aria-label={
+                  copied
+                    ? locale === 'vi'
+                      ? 'Đã sao chép liên kết'
+                      : 'Link copied'
+                    : locale === 'vi'
+                      ? 'Sao chép liên kết'
+                      : 'Copy link'
+                }
+                title={copied ? (locale === 'vi' ? 'Đã sao chép' : 'Copied') : locale === 'vi' ? 'Sao chép link' : 'Copy link'}
+                className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer ${
+                  copied
+                    ? 'bg-sand text-brand-red'
+                    : 'text-arabica/75 hover:bg-sand hover:text-arabica'
+                }`}
               >
-                <Share2 className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden="true" />
-                <span>{locale === 'vi' ? 'Chia sẻ' : 'Share'}</span>
+                {copied ? (
+                  <Check className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                ) : (
+                  <Link2 className="h-4 w-4" strokeWidth={1.65} aria-hidden="true" />
+                )}
               </button>
-
-              {shareOpen && (
-                <div
-                  role="menu"
-                  aria-label={locale === 'vi' ? 'Tùy chọn chia sẻ' : 'Share options'}
-                  className="absolute right-0 top-[calc(100%+8px)] z-30 w-52 rounded-xl border border-arabica/10 bg-alabaster p-1.5 shadow-[0_14px_36px_rgba(7,14,26,0.14)]"
-                >
-                  <a
-                    role="menuitem"
-                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => setShareOpen(false)}
-                    className="flex min-h-10 items-center justify-between rounded-lg px-3 font-sans text-[13px] font-medium text-arabica transition-colors hover:bg-sand"
-                  >
-                    <span>Facebook</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-umber" strokeWidth={1.6} aria-hidden="true" />
-                  </a>
-                  <a
-                    role="menuitem"
-                    href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => setShareOpen(false)}
-                    className="flex min-h-10 items-center justify-between rounded-lg px-3 font-sans text-[13px] font-medium text-arabica transition-colors hover:bg-sand"
-                  >
-                    <span>X (Twitter)</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-umber" strokeWidth={1.6} aria-hidden="true" />
-                  </a>
-                  <a
-                    role="menuitem"
-                    href={`mailto:?subject=${encodedTitle}&body=${encodedUrl}`}
-                    onClick={() => setShareOpen(false)}
-                    className="flex min-h-10 items-center justify-between rounded-lg px-3 font-sans text-[13px] font-medium text-arabica transition-colors hover:bg-sand"
-                  >
-                    <span>Email</span>
-                    <Mail className="h-3.5 w-3.5 text-umber" strokeWidth={1.6} aria-hidden="true" />
-                  </a>
-                  <div aria-hidden="true" className="my-1 border-t border-arabica/8" />
-                  <button
-                    role="menuitem"
-                    type="button"
-                    onClick={handleCopyLink}
-                    className="flex min-h-10 w-full items-center justify-between rounded-lg px-3 font-sans text-[13px] font-medium text-arabica transition-colors hover:bg-sand cursor-pointer"
-                  >
-                    {copied ? (
-                      <>
-                        <span className="text-brand-red">
-                          {locale === 'vi' ? 'Đã sao chép link' : 'Link copied'}
-                        </span>
-                        <Check className="h-3.5 w-3.5 text-brand-red" strokeWidth={2} aria-hidden="true" />
-                      </>
-                    ) : (
-                      <>
-                        <span>{locale === 'vi' ? 'Sao chép liên kết' : 'Copy link'}</span>
-                        <Link2 className="h-3.5 w-3.5 text-umber" strokeWidth={1.6} aria-hidden="true" />
-                      </>
-                    )}
-                  </button>
-                </div>
-              )}
             </div>
           </div>
         </header>
@@ -300,20 +247,20 @@ export function ArticleDetailPage({
               </section>
             ))}
 
-            {/* Plain editorial hashtags (`#text, #text, ...`) + article meta underneath */}
-            <div className="space-y-2.5 border-t border-arabica/10 pt-6">
+            {/* Lowercase editorial hashtags + quiet author metadata */}
+            <div className="space-y-3 border-t border-arabica/10 pt-6">
               <p className="font-sans text-[13.5px] leading-[1.6] text-umber">
                 {[
                   ...article.category[locale]
                     .split('·')
-                    .map((tag) => tag.trim())
+                    .map((tag) => tag.trim().toLowerCase())
                     .filter(Boolean),
-                  locale === 'vi' ? 'Sơn La' : 'Son La',
+                  locale === 'vi' ? 'sơn la' : 'son la',
                 ].map((tag, idx, arr) => (
                   <span key={tag}>
                     <a
                       href="#/kham-pha"
-                      className="transition-colors hover:text-brand-red"
+                      className="transition-colors hover:text-arabica"
                     >
                       #{tag}
                     </a>
@@ -322,7 +269,7 @@ export function ArticleDetailPage({
                 ))}
               </p>
 
-              <p className="font-sans text-[12px] text-umber">
+              <p className="font-sans text-[12px] tracking-[0.02em] text-umber/85">
                 <span className="font-medium text-arabica">
                   {locale === 'vi' ? 'Ban biên tập Mountain Hill' : 'Mountain Hill Editorial'}
                 </span>
