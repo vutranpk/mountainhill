@@ -115,7 +115,7 @@ export function CustomSelect({
           <ul
             role="listbox"
             aria-label={ariaLabel}
-            className={`absolute left-0 right-0 z-50 hidden max-h-72 overflow-y-auto rounded-xl border border-arabica/10 bg-alabaster p-1.5 text-arabica shadow-[0_14px_40px_rgba(7,14,26,0.22)] transition-[transform,opacity] will-change-[transform,opacity] motion-reduce:transition-none sm:block ${menuPosition} ${
+            className={`absolute left-0 right-0 z-50 hidden max-h-[420px] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-xl border border-arabica/10 bg-alabaster p-1.5 text-arabica shadow-[0_14px_40px_rgba(7,14,26,0.22)] transition-[transform,opacity] will-change-[transform,opacity] motion-reduce:transition-none sm:block ${menuPosition} ${
               visible
                 ? 'translate-y-0 opacity-100 duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
                 : 'translate-y-2.5 opacity-0 duration-[200ms] ease-[cubic-bezier(0.7,0,0.3,1)]'

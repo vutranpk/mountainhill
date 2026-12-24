@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Globe, MapPin, Menu, Phone, X } from 'lucide-react';
-import { NAV_ITEMS, PHOTOS, SITE_META, UI_STRINGS } from '../../data/mountainhill';
+import { ArrowUpRight, Globe, Menu, X } from 'lucide-react';
+import { NAV_ITEMS, PHOTOS, UI_STRINGS } from '../../data/mountainhill';
 import type { BookingPrefill, Locale } from '../../data/types';
 import type { AppRoute } from '../../hooks/useRoute';
 import { BrandLogo } from '../ui/BrandLogo';
+import { TOPO_RIDGE_EAST } from '../ui/topoPaths';
 import { UnchartedButton } from '../ui/UnchartedButton';
 
 interface FloatingNavProps {
@@ -259,7 +260,7 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
         </div>
       </header>
 
-      {/* FULL-SCREEN FLAT ZERO-SCROLL MENU OVERLAY (`100dvh`, Curtain Wipe + Stagger) */}
+      {/* FULL-SCREEN TOPOGRAPHIC CONTOUR MENU (`100dvh`, Zero Scroll, Matches Hero Intro) */}
       <dialog
         ref={dialogRef}
         aria-labelledby="luxury-menu-title"
@@ -267,14 +268,34 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
           e.preventDefault();
           handleClose();
         }}
-        className={`m-0 h-dvh w-screen max-w-none overflow-hidden bg-arabica-deep p-0 text-alabaster transition-[clip-path,opacity] will-change-[clip-path,opacity] open:flex open:flex-col motion-reduce:transition-none ${
+        className={`relative m-0 h-dvh w-screen max-w-none overflow-hidden bg-arabica-deep p-0 text-alabaster transition-[clip-path,opacity] will-change-[clip-path,opacity] open:flex open:flex-col motion-reduce:transition-none ${
           menuVisible
             ? '[clip-path:inset(0_0_0%_0)] opacity-100 duration-[520ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
             : '[clip-path:inset(0_0_100%_0)] opacity-0 duration-[360ms] ease-[cubic-bezier(0.7,0,0.3,1)]'
         }`}
       >
+        {/* Subtle Organic Topographic Contour Backdrop (coherent with HeroElevationIntro) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 760"
+          preserveAspectRatio="xMidYMid slice"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
+          {TOPO_RIDGE_EAST.map((path, idx) => (
+            <path
+              key={idx}
+              d={path.d}
+              fill="none"
+              stroke="#FAFAFA"
+              strokeOpacity={path.index ? 0.1 : 0.05}
+              strokeWidth={path.index ? 1.05 : 0.75}
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </svg>
+
         {/* Top Bar: Mobile [× + Logo] --- [VI] | Desktop 3-anchor symmetry */}
-        <div className="mx-auto flex h-[60px] w-full max-w-[1440px] shrink-0 items-center justify-between px-4 sm:px-6 lg:grid lg:h-[68px] lg:grid-cols-3 lg:px-10">
+        <div className="relative z-10 mx-auto flex h-[60px] w-full max-w-[1440px] shrink-0 items-center justify-between px-4 sm:px-6 lg:grid lg:h-[68px] lg:grid-cols-3 lg:px-10">
           <div className="flex items-center justify-start gap-1.5">
             <button
               type="button"
@@ -309,78 +330,68 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
           </div>
         </div>
 
-        {/* Single-Screen Body — ZERO scrollbars, ZERO submenus */}
-        <div className="mx-auto grid w-full max-w-[1440px] flex-1 items-center gap-8 overflow-hidden px-5 pb-8 pt-2 sm:px-8 lg:grid-cols-12 lg:items-stretch lg:gap-16 lg:px-10 lg:pb-12">
-          <div className="flex h-full flex-col justify-between lg:col-span-7">
-            <nav aria-label={locale === 'vi' ? 'Danh mục trang' : 'Site navigation'} className="my-auto w-full">
-              <ul className="divide-y divide-alabaster/10 border-y border-alabaster/10">
-                <li
-                  style={{
-                    transitionDelay: menuVisible ? '80ms' : '0ms',
-                  }}
-                  className={`transition-[transform,opacity] duration-[460ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
-                    menuVisible ? 'translate-y-0 opacity-100' : 'translate-y-7 opacity-0'
-                  }`}
-                >
-                  <a
-                    href="#/"
-                    aria-current={route === '/' ? 'page' : undefined}
-                    onClick={(e) => handleNavClick(e, '#/')}
-                    className="group flex min-h-14 items-center justify-between py-3.5 sm:py-4 lg:py-4.5"
-                  >
-                    <span
-                      className={`font-display text-[clamp(1.5rem,2.4vw,2.2rem)] font-semibold leading-[1.2] tracking-[-0.02em] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 ${
-                        route === '/' ? 'text-brand-red' : 'text-alabaster/80 group-hover:text-alabaster'
-                      }`}
-                    >
-                      {locale === 'vi' ? 'Trang chủ' : 'Home'}
-                    </span>
-                    {route === '/' ? (
-                      <span className="h-2 w-2 rounded-full bg-brand-red" aria-hidden="true" />
-                    ) : (
-                      <ArrowUpRight
-                        className="h-4 w-4 text-alabaster/45 transition-[transform,color] duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-red"
-                        strokeWidth={1.6}
-                        aria-hidden="true"
-                      />
-                    )}
-                  </a>
-                </li>
-
-                {NAV_ITEMS.map((item, idx) => {
-                  const targetRoute = item.href.replace(/^#/, '');
-                  const isCurrent = route === targetRoute;
+        {/* Single-Screen Body — Ultra-minimal borderless stack + small 16:10 preview card */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[1080px] flex-1 items-center overflow-hidden px-5 pb-12 pt-4 sm:px-8 lg:px-10">
+          <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <nav
+              aria-label={locale === 'vi' ? 'Danh mục trang' : 'Site navigation'}
+              className="lg:col-span-6"
+            >
+              <ul className="group/menu flex flex-col gap-1 sm:gap-1.5">
+                {[
+                  { id: 'home', href: '#/', targetRoute: '/', label: locale === 'vi' ? 'Trang chủ' : 'Home' },
+                  ...NAV_ITEMS.map((item) => ({
+                    id: item.id,
+                    href: item.href,
+                    targetRoute: item.href.replace(/^#/, ''),
+                    label: item.label[locale],
+                  })),
+                ].map((entry, idx) => {
+                  const isCurrent = route === entry.targetRoute;
                   return (
                     <li
-                      key={item.id}
+                      key={entry.id}
                       onMouseEnter={() =>
-                        setPreviewPhotoId(NAV_PREVIEW_PHOTO[item.id] ?? 'villaForest')
+                        setPreviewPhotoId(
+                          entry.id === 'home'
+                            ? 'cloudSea'
+                            : (NAV_PREVIEW_PHOTO[entry.id] ?? 'villaForest')
+                        )
                       }
                       style={{
-                        transitionDelay: menuVisible ? `${120 + idx * 45}ms` : '0ms',
+                        transitionDelay: menuVisible ? `${70 + idx * 40}ms` : '0ms',
                       }}
                       className={`transition-[transform,opacity] duration-[460ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
-                        menuVisible ? 'translate-y-0 opacity-100' : 'translate-y-7 opacity-0'
+                        menuVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
                       }`}
                     >
                       <a
-                        href={item.href}
+                        href={entry.href}
                         aria-current={isCurrent ? 'page' : undefined}
-                        onClick={(e) => handleNavClick(e, item.href)}
-                        className="group flex min-h-14 items-center justify-between py-3.5 sm:py-4 lg:py-4.5"
+                        onClick={(e) => handleNavClick(e, entry.href)}
+                        className="group/link inline-flex min-h-12 items-center gap-4 py-1.5 transition-opacity duration-250 lg:group-has-[a:hover]/menu:opacity-35 lg:hover:!opacity-100"
                       >
                         <span
-                          className={`font-display text-[clamp(1.5rem,2.4vw,2.2rem)] font-semibold leading-[1.2] tracking-[-0.02em] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 ${
+                          aria-hidden="true"
+                          className={`h-[2px] origin-left bg-brand-red transition-[width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            isCurrent
+                              ? 'w-7 opacity-100'
+                              : 'w-0 opacity-0 group-hover/link:w-7 group-hover/link:opacity-100'
+                          }`}
+                        />
+                        <span className="font-mono text-[10.5px] font-medium tabular-nums text-alabaster/42">
+                          {`0${idx + 1}`}
+                        </span>
+                        <span
+                          className={`font-display text-[clamp(2rem,4.6vw,3.35rem)] font-bold leading-[1.08] tracking-[-0.025em] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:translate-x-1.5 ${
                             isCurrent ? 'text-brand-red' : 'text-alabaster'
                           }`}
                         >
-                          {item.label[locale]}
+                          {entry.label}
                         </span>
-                        {isCurrent ? (
-                          <span className="h-2 w-2 rounded-full bg-brand-red" aria-hidden="true" />
-                        ) : (
+                        {!isCurrent && (
                           <ArrowUpRight
-                            className="h-4 w-4 text-alabaster/45 transition-[transform,color] duration-250 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-red"
+                            className="h-4 w-4 shrink-0 text-alabaster/35 opacity-0 transition-[transform,opacity,color] duration-250 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-brand-red group-hover/link:opacity-100"
                             strokeWidth={1.6}
                             aria-hidden="true"
                           />
@@ -392,91 +403,48 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
               </ul>
             </nav>
 
-            {/* Bottom Contact & Booking Row (flush left on mobile, bottom-aligned with right address on desktop) */}
+            {/* Compact Floating 16:10 Preview Card (Desktop only) */}
             <div
-              style={{ transitionDelay: menuVisible ? '340ms' : '0ms' }}
-              className={`flex flex-wrap items-center gap-x-5 gap-y-2 pt-6 transition-[transform,opacity] duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none lg:min-h-[44px] ${
-                menuVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
+              style={{ transitionDelay: menuVisible ? '180ms' : '0ms' }}
+              className={`hidden flex-col items-end transition-[transform,opacity] duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] lg:col-span-6 lg:flex motion-reduce:transition-none ${
+                menuVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
               }`}
             >
-              <UnchartedButton
-                variant="white"
-                size="md"
-                onClick={() => {
-                  handleClose();
-                  window.setTimeout(
-                    () => onOpenBooking({ mode: 'room', roomTierId: 'mountain-double' }),
-                    260
-                  );
-                }}
-              >
-                {t.bookNow}
-              </UnchartedButton>
-
-              <a
-                href={`tel:${SITE_META.phones[0].replace(/[^+\d]/g, '')}`}
-                className="inline-flex h-11 items-center gap-2 font-sans text-[12px] text-alabaster/80 transition-colors hover:text-alabaster"
-              >
-                <Phone className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
-                <span>{SITE_META.phones[0]}</span>
-              </a>
-
-              <a
-                href="https://www.google.com/maps/place/K+COFFEE+Mountain+Hill/@21.2548832,103.9629346,17z/data=!4m6!3m5!1s0x31325f1985337bb3:0xcab58cd17167fa4d!8m2!3d21.2548832!4d103.9629346"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-10 w-full items-center gap-2 font-sans text-[11px] uppercase tracking-[0.12em] text-crema/75 transition-colors hover:text-alabaster lg:hidden"
-              >
-                <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} aria-hidden="true" />
-                <span>{SITE_META.address[locale]}</span>
-              </a>
+              <div className="w-full max-w-[440px] space-y-3">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-none bg-arabica">
+                  {uniquePreviewIds.map((pid) => {
+                    const photo = PHOTOS[pid];
+                    if (!photo) return null;
+                    const isShown = pid === previewPhotoId;
+                    return (
+                      <img
+                        key={pid}
+                        src={photo.src}
+                        alt={photo.alt[locale]}
+                        width={880}
+                        height={550}
+                        loading="eager"
+                        decoding="async"
+                        aria-hidden={!isShown}
+                        className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-[opacity,scale] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          pid === 'villaForest'
+                            ? isShown
+                              ? 'scale-[1.08] object-[center_62%] opacity-100'
+                              : 'scale-[1.12] object-[center_62%] opacity-0'
+                            : isShown
+                              ? 'scale-100 object-center opacity-100'
+                              : 'scale-[1.04] object-center opacity-0'
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+                <p className="flex items-center justify-between font-sans text-[10.5px] uppercase tracking-[0.16em] text-alabaster/52 tabular-nums">
+                  <span>{locale === 'vi' ? 'CHIỀNG MUNG · SƠN LA' : 'CHIENG MUNG · SON LA'}</span>
+                  <span>1,050M ASL</span>
+                </p>
+              </div>
             </div>
-          </div>
-
-          {/* Right Live Preview Column (Desktop only, bottom address link aligned flush with left row) */}
-          <div
-            style={{ transitionDelay: menuVisible ? '160ms' : '0ms' }}
-            className={`hidden flex-col justify-between transition-[transform,opacity] duration-[620ms] ease-[cubic-bezier(0.16,1,0.3,1)] lg:col-span-5 lg:flex motion-reduce:transition-none ${
-              menuVisible ? 'scale-100 opacity-100' : 'scale-[1.06] opacity-0'
-            }`}
-          >
-            <div className="relative my-auto h-[min(64vh,540px)] w-full overflow-hidden rounded-none bg-arabica">
-              {uniquePreviewIds.map((pid) => {
-                const photo = PHOTOS[pid];
-                if (!photo) return null;
-                const isShown = pid === previewPhotoId;
-                return (
-                  <img
-                    key={pid}
-                    src={photo.src}
-                    alt={photo.alt[locale]}
-                    width={960}
-                    height={1200}
-                    loading="eager"
-                    decoding="async"
-                    aria-hidden={!isShown}
-                    className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-[opacity,scale] duration-[550ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      pid === 'villaForest'
-                        ? isShown
-                          ? 'scale-[1.09] object-[center_62%] opacity-100'
-                          : 'scale-[1.13] object-[center_62%] opacity-0'
-                        : isShown
-                          ? 'scale-100 object-center opacity-100'
-                          : 'scale-[1.04] object-center opacity-0'
-                    }`}
-                  />
-                );
-              })}
-            </div>
-            <a
-              href="https://www.google.com/maps/place/K+COFFEE+Mountain+Hill/@21.2548832,103.9629346,17z/data=!4m6!3m5!1s0x31325f1985337bb3:0xcab58cd17167fa4d!8m2!3d21.2548832!4d103.9629346"
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex h-11 items-center gap-2 font-sans text-[11px] uppercase tracking-[0.14em] text-crema/75 transition-colors hover:text-alabaster"
-            >
-              <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} aria-hidden="true" />
-              <span className="underline-offset-4 group-hover:underline">{SITE_META.address[locale]}</span>
-            </a>
           </div>
         </div>
       </dialog>
