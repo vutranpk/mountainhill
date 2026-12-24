@@ -278,12 +278,12 @@ export function ArticleDetailPage({
                 ))}
               </p>
 
-              <p className="font-sans text-[12px] tracking-[0.02em] text-umber/85">
+              <p className="font-sans text-[12px] tracking-[0.02em] text-umber/85 tabular-nums">
                 <span className="font-medium text-arabica">
                   {locale === 'vi' ? 'Ban biên tập Mountain Hill' : 'Mountain Hill Editorial'}
                 </span>
                 {' · '}
-                {article.category[locale]}
+                {article.publishedAt?.[locale] ?? (locale === 'vi' ? '24/12/2026' : '24 Dec 2026')}
               </p>
             </div>
           </div>

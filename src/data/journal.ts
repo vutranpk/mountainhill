@@ -17,6 +17,7 @@ export interface JournalArticle {
   slug: string;
   index: string;
   category: Record<Locale, string>;
+  publishedAt?: Record<Locale, string>;
   readTime: Record<Locale, string>;
   title: Record<Locale, string>;
   summary: Record<Locale, string>;
