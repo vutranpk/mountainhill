@@ -122,7 +122,7 @@ export function HeroHotelSection({ locale, introActive = false }: HeroHotelSecti
       {/* Full-bleed on Desktop; top `70%` panoramic frame dissolving smoothly into #070E1A on Mobile */}
       <motion.div
         style={prefersReducedMotion ? undefined : { x: mouseX, y: mouseY }}
-        className="absolute inset-x-0 top-0 h-[70%] will-change-transform lg:-inset-4 lg:h-auto"
+        className="absolute inset-x-0 top-0 h-[70%] overflow-hidden will-change-transform lg:-inset-4 lg:h-auto"
       >
         <img
           src={heroResortPhoto}
