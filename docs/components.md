@@ -43,5 +43,6 @@
 
 ## 5. Booking Overlay, Data & IT Handoff (`src/components/booking/`, `src/data/`, `src/services/`)
 - `BookingDialog.tsx`: Native `<dialog>` hỗ trợ **2 tab đặt chỗ rõ ràng**: **Đặt phòng khách sạn (Room Stay)** (mặc định — nhận sẵn Check-in/Check-out, tự tính số đêm, chọn hạng phòng, số phòng, tùy chọn thêm Workshop/Đưa đón) và **Đặt gói Combo / Đoàn**, kèm **IT JSON Payload Inspector** khi gửi thành công.
+- `src/components/ui/ChunkErrorBoundary.tsx`: Error boundary bắt lỗi stale chunk `404` sau mỗi lần deploy mới trên GitHub Pages — tự reload 1 lần duy nhất (kèm fallback nút "Tải lại trang" khi offline) để không bao giờ bị màn hình trắng.
 - `src/components/ui/HeroElevationIntro.tsx`: Màn intro đường đồng mức địa hình (`TOPO_RIDGE_EAST` tự vẽ + đồng hồ độ cao `0m → 1,050m` + kéo mở rèm `clip-path`, chạy 1 lần/phiên qua `sessionStorage`, tự unmount khi xong, hỗ trợ `prefers-reduced-motion`).
 - `src/data/types.ts`, `src/data/mountainhill.ts`, `src/services/bookingAdapter.ts`: Tầng dữ liệu song ngữ `vi`/`en` và mock adapter tách biệt 100% cho đội IT.

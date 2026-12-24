@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { FloatingNav } from './components/layout/FloatingNav';
 import { SmoothScroll } from './components/layout/SmoothScroll';
+import { ChunkErrorBoundary } from './components/ui/ChunkErrorBoundary';
 import { CustomCursor } from './components/ui/CustomCursor';
 import { HeroElevationIntro } from './components/ui/HeroElevationIntro';
 import { TopographicPattern } from './components/ui/TopographicPattern';
@@ -135,39 +136,41 @@ export function App() {
               </div>
             </>
           )}
-          <Suspense
-            fallback={
-              <div className="min-h-screen bg-parchment" aria-busy="true" aria-label="Loading page" />
-            }
-          >
-            {route === '/luu-tru' && (
-              <StayPage locale={locale} bookingPrefill={bookingPrefill} onOpenBooking={handleOpenBooking} />
-            )}
-            {route === '/trai-nghiem' && (
-              <ExperiencesPage
-                locale={locale}
-                bookingPrefill={bookingPrefill}
-                onOpenBooking={handleOpenBooking}
-              />
-            )}
-            {route === '/kham-pha' && !slug && (
-              <ExplorePage locale={locale} bookingPrefill={bookingPrefill} onOpenBooking={handleOpenBooking} />
-            )}
-            {route === '/kham-pha' && slug && (
-              <ArticleDetailPage
-                slug={slug}
-                locale={locale}
-                bookingPrefill={bookingPrefill}
-                onOpenBooking={handleOpenBooking}
-              />
-            )}
-            {route === '/ve-chung-toi' && (
-              <AboutPage locale={locale} bookingPrefill={bookingPrefill} onOpenBooking={handleOpenBooking} />
-            )}
-            {route === '/lien-he' && (
-              <ContactPage locale={locale} bookingPrefill={bookingPrefill} onOpenBooking={handleOpenBooking} />
-            )}
-          </Suspense>
+          <ChunkErrorBoundary locale={locale} resetKey={slug ? `${route}/${slug}` : route}>
+            <Suspense
+              fallback={
+                <div className="min-h-screen bg-parchment" aria-busy="true" aria-label="Loading page" />
+              }
+            >
+              {route === '/luu-tru' && (
+                <StayPage locale={locale} bookingPrefill={bookingPrefill} onOpenBooking={handleOpenBooking} />
+              )}
+              {route === '/trai-nghiem' && (
+                <ExperiencesPage
+                  locale={locale}
+                  bookingPrefill={bookingPrefill}
+                  onOpenBooking={handleOpenBooking}
+                />
+              )}
+              {route === '/kham-pha' && !slug && (
+                <ExplorePage locale={locale} bookingPrefill={bookingPrefill} onOpenBooking={handleOpenBooking} />
+              )}
+              {route === '/kham-pha' && slug && (
+                <ArticleDetailPage
+                  slug={slug}
+                  locale={locale}
+                  bookingPrefill={bookingPrefill}
+                  onOpenBooking={handleOpenBooking}
+                />
+              )}
+              {route === '/ve-chung-toi' && (
+                <AboutPage locale={locale} bookingPrefill={bookingPrefill} onOpenBooking={handleOpenBooking} />
+              )}
+              {route === '/lien-he' && (
+                <ContactPage locale={locale} bookingPrefill={bookingPrefill} onOpenBooking={handleOpenBooking} />
+              )}
+            </Suspense>
+          </ChunkErrorBoundary>
         </main>
       </div>
     </MotionConfig>
