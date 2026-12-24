@@ -68,7 +68,9 @@ export function RoomSpecs({
       className={
         compactMobile
           ? `flex flex-wrap items-start justify-between gap-x-4 gap-y-2 sm:justify-start sm:gap-x-10 ${className}`.trim()
-          : `grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap sm:items-start sm:gap-x-9 ${className}`.trim()
+          : `grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap sm:items-start sm:gap-x-9 ${
+              isDark ? '' : 'border-y border-arabica/10 py-5'
+            } ${className}`.trim()
       }
     >
       {items.map(({ key, icon: Icon, label, value }) => (
