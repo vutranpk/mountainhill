@@ -69,8 +69,8 @@ const DAY_MOMENTS: DayMoment[] = [
     name: { vi: 'Ẩm thực bản địa & BBQ', en: 'Local dining & BBQ firepit' },
     zone: { vi: 'Nhà hàng · Sân vườn ngoài trời', en: 'Dining · Outdoor BBQ lawn' },
     note: {
-      vi: 'Bữa tối đậm vị bản địa và tiệc BBQ lửa trại sân vườn (sẵn bếp nướng, bàn ghế, loa, than — hỗ trợ tự túc).',
-      en: 'Authentic local dinner and open-air BBQ firepit (grills, tables, speakers & charcoal ready — self-catering welcome).',
+      vi: 'Bữa tối đậm vị bản địa và tiệc BBQ lửa trại sân vườn (sẵn bếp nướng, bàn ghế, loa, than, hỗ trợ tự túc).',
+      en: 'Authentic local dinner and open-air BBQ firepit (grills, tables, speakers & charcoal ready; self-catering welcome).',
     },
     photo: PHOTOS.sapaRidge,
     scrollTarget: 0.6,

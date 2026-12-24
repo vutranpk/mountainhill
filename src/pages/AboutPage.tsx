@@ -19,8 +19,8 @@ export function AboutPage({ locale, bookingPrefill, onOpenBooking }: AboutPagePr
       title={locale === 'vi' ? 'Về Mountain Hill' : 'About Mountain Hill'}
       lead={
         locale === 'vi'
-          ? 'Thuộc Công ty Cổ phần Phúc Sinh Sơn La – Tập đoàn Phúc Sinh, tọa lạc tại Bản Mạt, xã Chiềng Mung, tỉnh Sơn La — vùng trồng cà phê Arabica trọng điểm của Việt Nam.'
-          : 'Part of Phuc Sinh Son La Corp – Phuc Sinh Group, located in Mat Hamlet, Chieng Mung Commune, Son La Province — one of Vietnam’s premier Arabica growing regions.'
+          ? 'Thuộc Công ty Cổ phần Phúc Sinh Sơn La – Tập đoàn Phúc Sinh, tọa lạc tại Bản Mạt, xã Chiềng Mung, tỉnh Sơn La, vùng trồng cà phê Arabica trọng điểm của Việt Nam.'
+          : 'Part of Phuc Sinh Son La Corp – Phuc Sinh Group, located in Mat Hamlet, Chieng Mung Commune, Son La Province, one of Vietnam’s premier Arabica growing regions.'
       }
       bookingPrefill={bookingPrefill}
       nextPage={{ href: '#/lien-he', label: { vi: 'Liên hệ & Đường đi', en: 'Contact & Directions' } }}
@@ -51,8 +51,8 @@ export function AboutPage({ locale, bookingPrefill, onOpenBooking }: AboutPagePr
             </h2>
             <p className="text-[14.5px] leading-[1.7] text-umber">
               {locale === 'vi'
-                ? 'Phúc Sinh Mountain Hill (thuộc Công ty Cổ phần Phúc Sinh Sơn La – Tập đoàn Phúc Sinh) tọa lạc tại Bản Mạt, xã Chiềng Mung, tỉnh Sơn La — một trong những vùng trồng cà phê Arabica trọng điểm của Việt Nam.'
-                : 'Phuc Sinh Mountain Hill (part of Phuc Sinh Son La Corp – Phuc Sinh Group) sits in Mat Hamlet, Chieng Mung Commune, Son La Province — one of Vietnam’s key Arabica coffee regions.'}
+                ? 'Phúc Sinh Mountain Hill (thuộc Công ty Cổ phần Phúc Sinh Sơn La – Tập đoàn Phúc Sinh) tọa lạc tại Bản Mạt, xã Chiềng Mung, tỉnh Sơn La, một trong những vùng trồng cà phê Arabica trọng điểm của Việt Nam.'
+                : 'Phuc Sinh Mountain Hill (part of Phuc Sinh Son La Corp – Phuc Sinh Group) sits in Mat Hamlet, Chieng Mung Commune, Son La Province, one of Vietnam’s key Arabica coffee regions.'}
             </p>
             <p className="text-[14.5px] leading-[1.7] text-umber">
               {locale === 'vi'

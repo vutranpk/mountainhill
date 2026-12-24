@@ -253,7 +253,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
             'Khuôn viên Phúc Sinh Mountain Hill có bãi đỗ xe riêng rộng rãi miễn phí cho khách lưu trú. Lễ tân hỗ trợ đặt xe đưa đón riêng khi bạn gửi yêu cầu trước.',
           ],
           en: [
-            'Leaving Hanoi around 07:00 brings you to Mai Son in early afternoon—right in time for 14:00 check-in and golden hour over the slopes.',
+            'Leaving Hanoi around 07:00 brings you to Mai Son in early afternoon, right in time for 14:00 check-in and golden hour over the slopes.',
             'Complimentary on-site parking is available for all guests, and our desk arranges private transfers on advance request.',
           ],
         },

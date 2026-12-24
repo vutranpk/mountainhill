@@ -450,8 +450,8 @@ export function ExperiencesPage({ locale, bookingPrefill, onOpenBooking }: Exper
             </h2>
             <p className="font-sans text-[13.5px] text-umber">
               {locale === 'vi'
-                ? 'Chọn nhanh theo quỹ thời gian — ưu đãi trực tiếp 35%–40% cho đoàn >10 khách.'
-                : 'Pick by your schedule — 35%–40% off for groups of 10+ guests.'}
+                ? 'Chọn nhanh theo quỹ thời gian. Ưu đãi trực tiếp 35%–40% cho đoàn >10 khách.'
+                : 'Pick by your schedule. 35%–40% off for groups of 10+ guests.'}
             </p>
           </div>
 
