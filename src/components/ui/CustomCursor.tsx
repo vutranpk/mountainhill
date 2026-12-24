@@ -47,14 +47,19 @@ export function CustomCursor() {
     };
 
     const tick = () => {
-      curX += (targetX - curX) * 0.18;
-      curY += (targetY - curY) * 0.18;
+      curX += (targetX - curX) * 0.48;
+      curY += (targetY - curY) * 0.48;
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
       }
-      if (Math.abs(targetX - curX) > 0.25 || Math.abs(targetY - curY) > 0.25) {
+      if (Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
         rafId = window.requestAnimationFrame(tick);
       } else {
+        curX = targetX;
+        curY = targetY;
+        if (cursorRef.current) {
+          cursorRef.current.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+        }
         rafId = 0;
       }
     };
