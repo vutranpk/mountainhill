@@ -156,8 +156,8 @@ export function RoomsShowcaseSection({ locale, onBookRoom }: RoomsShowcaseSectio
             className="max-w-[40ch] font-sans text-[14px] leading-[1.6] text-umber sm:text-right"
           >
             {locale === 'vi'
-              ? '15 phòng tiêu chuẩn hướng đồi xanh. Đặt trực tiếp từ 850.000₫/đêm.'
-              : '15 standard keys facing the green hills. Direct booking from 850,000₫/night.'}
+              ? '15 phòng tiêu chuẩn hướng đồi xanh. Đặt trực tiếp từ 850.000₫/đêm, đã gồm ăn sáng.'
+              : '15 standard keys facing the hills. Direct from 850,000₫/night, breakfast included.'}
           </p>
         </div>
 

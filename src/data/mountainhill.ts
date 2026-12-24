@@ -58,7 +58,7 @@ export const PHOTOS: Record<string, VerifiedPhoto> = {
     },
     credit: 'Hieu Do Quang / Unsplash',
     sourceUrl: 'https://unsplash.com',
-    assetBrief: 'Ảnh khuôn viên vườn & đồi cà phê 11 ha sáng sớm.',
+    assetBrief: 'Ảnh khuôn viên vườn & đồi cà phê Organic sáng sớm.',
   },
   sunriseHills: {
     id: 'sunriseHills',
@@ -69,14 +69,14 @@ export const PHOTOS: Record<string, VerifiedPhoto> = {
     },
     credit: 'Hieu Do Quang / Unsplash',
     sourceUrl: 'https://unsplash.com',
-    assetBrief: 'Ảnh khuôn viên ngoài trời & sân tennis buổi sáng.',
+    assetBrief: 'Ảnh khuôn viên sân vườn ngoài trời buổi sáng.',
   },
   pourOverCraft: {
     id: 'pourOverCraft',
     src: 'https://images.unsplash.com/photo-1757932555712-be7784946379?auto=format&fit=crop&w=1400&q=80',
     alt: {
-      vi: 'Không gian gỗ ấm tại Nhà hàng & K Coffee Lounge Mountain Hill',
-      en: 'Warm timber interior at Mountain Hill Restaurant and K Coffee Lounge',
+      vi: 'Không gian gỗ ấm tại Nhà hàng & K Coffee Mountain Hill',
+      en: 'Warm timber interior at Mountain Hill Restaurant and K Coffee Mountain Hill',
     },
     credit: 'Unsplash Coffee Archive',
     sourceUrl: 'https://unsplash.com',
@@ -97,8 +97,8 @@ export const PHOTOS: Record<string, VerifiedPhoto> = {
     id: 'farmerBucket',
     src: 'https://images.unsplash.com/photo-1772228616071-aa344913b93e?auto=format&fit=crop&w=1400&q=80',
     alt: {
-      vi: 'Thu hái quả cà phê chín đỏ tại vườn 11 ha liền kề khách sạn',
-      en: 'Hand-picked red coffee cherries in the 11-ha orchard beside the hotel',
+      vi: 'Thu hái quả cà phê chín đỏ tại vườn Organic liền kề khách sạn',
+      en: 'Hand-picked red coffee cherries in the Organic orchard beside the hotel',
     },
     credit: 'Unsplash Coffee Archive',
     sourceUrl: 'https://unsplash.com',
@@ -190,7 +190,7 @@ export const NAV_ITEMS: NavItem[] = [
         index: '02',
         href: '#facilities',
         route: { vi: '/vi/luu-tru/am-thuc', en: '/en/stay/dining' },
-        label: { vi: 'Ẩm thực & K Coffee Lounge', en: 'Dining & K Coffee' },
+        label: { vi: 'Ẩm thực & K Coffee Mountain Hill', en: 'Dining & K Coffee' },
         description: {
           vi: 'Nhà hàng vị Tây Bắc, cà phê Sơn La & trà Cascara sân hiên.',
           en: 'Northwest cuisine, freshly brewed Son La coffee & Cascara tea.',
@@ -202,10 +202,10 @@ export const NAV_ITEMS: NavItem[] = [
         index: '03',
         href: '#logistics',
         route: { vi: '/vi/luu-tru/tien-ich', en: '/en/stay/amenities' },
-        label: { vi: 'Tiện ích khuôn viên 11 ha', en: '11-Ha Estate Amenities' },
+        label: { vi: 'Tiện ích khuôn viên', en: 'On-site Amenities' },
         description: {
-          vi: 'Lối dạo bộ đồi xanh, sân tennis, khu trẻ em & đỗ xe miễn phí.',
-          en: 'Hillside trails, tennis court, kids area & free private parking.',
+          vi: 'K Coffee Mountain Hill, ẩm thực bản địa, BBQ sân vườn & vườn Organic.',
+          en: 'K Coffee Mountain Hill, local dining, garden BBQ & Organic farm.',
         },
         photoId: 'heroHighlands',
       },
@@ -225,7 +225,7 @@ export const NAV_ITEMS: NavItem[] = [
         route: { vi: '/vi/trai-nghiem/tour-3n2d', en: '/en/experiences/coffee-tour-3d2n' },
         label: { vi: 'Tour Cà phê 3N2Đ (Farm to Cup)', en: '3D2N Farm-to-Cup Tour' },
         description: {
-          vi: 'Gộp trọn gói lưu trú, nhà máy Phúc Sinh, vườn 11 ha & lịch trình 3 ngày.',
+          vi: 'Gộp trọn gói lưu trú, nhà máy Phúc Sinh, vườn Organic & lịch trình 3 ngày.',
           en: 'All-in 3-day itinerary across the estate, factory & tasting craft.',
         },
         photoId: 'redCherries',
@@ -238,7 +238,7 @@ export const NAV_ITEMS: NavItem[] = [
         route: { vi: '/vi/trai-nghiem/trong-ngay', en: '/en/experiences/day-on-the-hill' },
         label: { vi: 'Một ngày trên đồi & Văn hóa Thái', en: 'A Day on the Hill' },
         description: {
-          vi: 'Đón biển mây sớm, dạo đồi 11 ha, hoàng hôn & đêm lửa trại.',
+          vi: 'Đón biển mây sớm, dạo đồi Organic, hoàng hôn & đêm lửa trại.',
           en: 'Morning cloud seas, hillside walks, golden hour & evening firepit.',
         },
         photoId: 'cloudSea',
@@ -295,7 +295,7 @@ export const HERO_HOTEL_COPY = {
     en: 'A mountain- and garden-view sanctuary at 1,050m above Mai Son’s misty hills.',
   },
   quickSpecs: [
-    { value: '11 ha', label: { vi: 'Khuôn viên đồi xanh', en: 'Private hillside estate' } },
+    { value: 'Organic', label: { vi: 'Vườn cà phê thực nghiệm', en: 'Certified experimental farm' } },
     { value: '14:00 / 12:00', label: { vi: 'Nhận phòng / Trả phòng', en: 'Check-in / Check-out' } },
     { value: '24/7', label: { vi: 'Lễ tân & Đỗ xe miễn phí', en: 'Front desk & Free parking' } },
     { value: '2h · 5–6h', label: { vi: 'Mộc Châu · Hà Nội (QL6)', en: 'Moc Chau · Hanoi (QL6)' } },

@@ -19,8 +19,8 @@ export function AboutPage({ locale, bookingPrefill, onOpenBooking }: AboutPagePr
       title={locale === 'vi' ? 'Về Mountain Hill' : 'About Mountain Hill'}
       lead={
         locale === 'vi'
-          ? 'Thuộc Công ty Cổ phần Phúc Sinh Sơn La – Tập đoàn Phúc Sinh, tọa lạc tại Bản Mạt, xã Chiềng Mung, tỉnh Sơn La, vùng trồng cà phê Arabica trọng điểm của Việt Nam.'
-          : 'Part of Phuc Sinh Son La Corp – Phuc Sinh Group, located in Mat Hamlet, Chieng Mung Commune, Son La Province, one of Vietnam’s premier Arabica growing regions.'
+          ? 'Nằm giữa vùng cà phê Arabica trọng điểm tại Chiềng Mung, Sơn La. Một chốn nghỉ bình yên gắn liền với câu chuyện từ nông trại đến ly cà phê.'
+          : 'Set in Vietnam’s premier Arabica growing region in Chieng Mung, Son La. A quiet hillside stay rooted in the journey from farm to cup.'
       }
       bookingPrefill={bookingPrefill}
       nextPage={{ href: '#/lien-he', label: { vi: 'Liên hệ & Đường đi', en: 'Contact & Directions' } }}
@@ -56,8 +56,8 @@ export function AboutPage({ locale, bookingPrefill, onOpenBooking }: AboutPagePr
             </p>
             <p className="text-[14.5px] leading-[1.7] text-umber">
               {locale === 'vi'
-                ? 'Được xây dựng theo mô hình trung tâm kiểu mẫu kết hợp giữa nông nghiệp bền vững, du lịch trải nghiệm giáo dục và giao lưu văn hóa bản địa, kết nối trực tiếp người nông dân, du khách và thiên nhiên qua chuỗi giá trị minh bạch “From Farm to Cup”.'
-                : 'Built as a model center combining sustainable agriculture, educational travel experiences, and local cultural exchange, linking farmers, travelers, and nature directly through a transparent “From Farm to Cup” value chain.'}
+                ? 'Nơi đây kết hợp nông nghiệp bền vững, du lịch trải nghiệm giáo dục và văn hóa bản địa. Mọi hành trình đều nối liền người nông dân, du khách và thiên nhiên qua chuỗi giá trị minh bạch “From Farm to Cup”.'
+                : 'Here, sustainable farming meets educational travel and local culture. Every stay connects growers, travelers, and nature through a transparent “From Farm to Cup” journey.'}
             </p>
           </div>
         </section>

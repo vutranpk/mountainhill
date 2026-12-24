@@ -43,8 +43,8 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       en: 'White coffee blossoms across Mai Son ridges',
     },
     summary: {
-      vi: 'Từ tháng 3 đến tháng 5, sườn đồi 11 ha phủ sắc trắng dịu cùng hương hoa thoảng nhẹ mỗi sáng sớm.',
-      en: 'From March to May, the 11-hectare hills turn snow-white with delicate blossoms in crisp morning air.',
+      vi: 'Từ tháng 3 đến tháng 5, sườn đồi Arabica phủ sắc trắng dịu cùng hương hoa thoảng nhẹ mỗi sáng sớm.',
+      en: 'From March to May, the Arabica hills turn snow-white with delicate blossoms in crisp morning air.',
     },
     photo: blossomPhoto,
     photoAlt: {
@@ -59,11 +59,11 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         },
         paragraphs: {
           vi: [
-            'Mỗi năm khi tiết xuân vừa ấm lên, 11 ha đồi cà phê Arabica quanh Phúc Sinh Mountain Hill đồng loạt bước vào mùa nở hoa. Không rực rỡ như hoa đào hay mận, hoa cà phê mang sắc trắng tinh khôi và mùi hương dịu nhẹ lan theo gió sớm.',
+            'Mỗi năm khi tiết xuân vừa ấm lên, những triền đồi cà phê Arabica quanh Phúc Sinh Mountain Hill đồng loạt bước vào mùa nở hoa. Không rực rỡ như hoa đào hay mận, hoa cà phê mang sắc trắng tinh khôi và mùi hương dịu nhẹ lan theo gió sớm.',
             'Khoảng thời gian đẹp nhất để dạo đồi là từ 06:30 đến 08:30 sáng, khi lớp sương mỏng vẫn còn đọng trên tán lá và ánh nắng đầu ngày vừa chạm sườn núi Chiềng Mung.',
           ],
           en: [
-            'Each spring as the highland air warms, the 11-hectare Arabica hills surrounding Phuc Sinh Mountain Hill bloom together. Quiet and understated, coffee blossoms carry a delicate floral fragrance through the morning breeze.',
+            'Each spring as the highland air warms, the Arabica hills surrounding Phuc Sinh Mountain Hill bloom together. Quiet and understated, coffee blossoms carry a delicate floral fragrance through the morning breeze.',
             'The calmest window to walk the paths is between 06:30 and 08:30, when soft mist still rests on the leaves and early sunlight crosses the Chieng Mung valley.',
           ],
         },
@@ -75,11 +75,11 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         },
         paragraphs: {
           vi: [
-            'Bạn có thể bắt đầu buổi sáng bằng ly cà phê Blue Sơn La hoặc trà Cascara nóng tại K Coffee Lounge, sau đó tản bộ theo lối nhỏ vòng quanh đồi hoa.',
+            'Bạn có thể bắt đầu buổi sáng bằng ly cà phê Blue Sơn La hoặc trà Cascara nóng tại K Coffee Mountain Hill, sau đó tản bộ theo lối nhỏ vòng quanh đồi hoa.',
             'Chiều xuống là lúc thích hợp trở về ban công phòng hướng núi, nghỉ ngơi trong không gian tĩnh lặng và thưởng thức bữa tối ấm nóng mang hương vị Tây Bắc tại nhà hàng.',
           ],
           en: [
-            'Start slowly with a cup of Blue Son La coffee or warm Cascara tea at K Coffee Lounge before following the gentle hillside trail through the blossoms.',
+            'Start slowly with a cup of Blue Son La coffee or warm Cascara tea at K Coffee Mountain Hill before following the gentle hillside trail through the blossoms.',
             'Late afternoon is ideal for returning to your mountain-view balcony, unwinding in quiet air, and closing the evening with comforting Northwest dishes at the restaurant.',
           ],
         },
@@ -155,7 +155,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     category: { vi: 'TRẢI NGHIỆM · CÀ PHÊ', en: 'EXPERIENCE · COFFEE' },
     readTime: { vi: '4 phút đọc', en: '4 min read' },
     title: {
-      vi: 'Hành trình Farm to Cup tại đồi 11 ha Phúc Sinh',
+      vi: 'Hành trình Farm to Cup tại đồi Organic Phúc Sinh',
       en: 'The 3D2N Farm-to-Cup journey across 11 hectares',
     },
     summary: {
@@ -164,8 +164,8 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     },
     photo: coffeeHillPhoto,
     photoAlt: {
-      vi: 'Đồi cà phê Arabica 11 ha quanh Phúc Sinh Mountain Hill',
-      en: 'The 11-hectare Phuc Sinh Arabica coffee estate',
+      vi: 'Đồi cà phê Arabica Organic quanh Phúc Sinh Mountain Hill',
+      en: 'The Organic Phuc Sinh Arabica coffee estate',
     },
     sections: [
       {
@@ -191,11 +191,11 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         },
         paragraphs: {
           vi: [
-            'Sau buổi tham quan, bạn quay về K Coffee Lounge để thưởng thức ly cà phê Blue Sơn La hoặc tách trà Cascara ủ từ vỏ quả cà phê chín sấy khô với hương mật ong dịu nhẹ.',
+            'Sau buổi tham quan, bạn quay về K Coffee Mountain Hill để thưởng thức ly cà phê Blue Sơn La hoặc tách trà Cascara ủ từ vỏ quả cà phê chín sấy khô với hương mật ong dịu nhẹ.',
             'Chương trình phù hợp cho cặp đôi yêu cà phê, gia đình có con nhỏ thích trải nghiệm thiên nhiên, hoặc đoàn doanh nghiệp tổ chức chuyến đi gắn kết.',
           ],
           en: [
-            'Back at K Coffee Lounge, slow down with freshly brewed Blue Son La coffee or fragrant Cascara tea steeped from sun-dried coffee cherry husks.',
+            'Back at K Coffee Mountain Hill, slow down with freshly brewed Blue Son La coffee or fragrant Cascara tea steeped from sun-dried coffee cherry husks.',
             'The itinerary suits coffee-loving couples, curious families, and corporate teams looking for a grounded retreat.',
           ],
         },

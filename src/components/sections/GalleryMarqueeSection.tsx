@@ -39,8 +39,8 @@ const ROW_ONE: GalleryMarqueeItem[] = [
     id: 'r1-coffee-hill',
     src: coffeeHillPhoto,
     alt: {
-      vi: 'Đồi cà phê Arabica 11 ha quanh khách sạn',
-      en: 'The 11-hectare Arabica hills around the hotel',
+      vi: 'Đồi cà phê Arabica Organic quanh khách sạn',
+      en: 'Organic Arabica coffee hills around the hotel',
     },
     frameClass: `${CARD_WIDTH} aspect-[4/3]`,
   },

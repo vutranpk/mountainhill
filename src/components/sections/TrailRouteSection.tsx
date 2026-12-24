@@ -56,8 +56,8 @@ const DAY_MOMENTS: DayMoment[] = [
     photo: {
       src: coffeeHillPhoto,
       alt: {
-        vi: 'Vườn cà phê Arabica xanh mướt trải dài trên đồi 11 ha Phúc Sinh',
-        en: 'Lush Arabica coffee hills stretching across the 11-hectare Phuc Sinh estate',
+        vi: 'Vườn cà phê Arabica xanh mướt trải dài trên đồi Organic Phúc Sinh',
+        en: 'Lush Arabica coffee hills across the Phuc Sinh Organic estate',
       },
     },
     scrollTarget: 0.34,

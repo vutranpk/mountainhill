@@ -42,7 +42,7 @@ export function SiteFooter({ locale, prefill }: SiteFooterProps) {
 
       <div className="relative z-30 flex flex-1 flex-col items-center justify-center px-5 py-20 text-center sm:px-8">
         <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] font-bold leading-[1.18] tracking-[-0.02em] text-alabaster [text-shadow:0_2px_24px_rgba(7,14,26,0.35)]">
-          {locale === 'vi' ? 'Kỳ Nghỉ Trên Mây Bắt Đầu Từ Đây' : 'Your Highland Stay Starts Here'}
+          {locale === 'vi' ? 'Thức Dậy Giữa Đồi Cà Phê' : 'Wake Up Above The Coffee Hills'}
         </h2>
         <p className="mt-3 max-w-[44ch] font-sans text-[14.5px] leading-[1.6] text-alabaster/90">
           {locale === 'vi'
