@@ -14,7 +14,7 @@ interface FloatingNavProps {
   onOpenBooking: (prefill?: BookingPrefill) => void;
 }
 
-type HeaderSurface = 'hero-top' | 'dark' | 'light';
+type HeaderSurface = 'hero-top' | 'light';
 
 const NAV_PREVIEW_PHOTO: Record<string, string> = {
   stay: 'villaForest',
@@ -66,26 +66,27 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
       }
 
       if (!coveredByLight) {
-        // Check foreground dark sections FIRST (footer `#contact-section`, `#facilities`)
-        // because sticky `#top` Hero always reports `rect.top === 0` throughout the entire page!
-        const foregroundDark = document.querySelectorAll<HTMLElement>(
-          '[data-header-theme="dark"]:not(#top)'
+        const facilitiesEl = document.getElementById('facilities');
+        const facilitiesRect = facilitiesEl?.getBoundingClientRect();
+        const inFacilities = Boolean(
+          facilitiesRect && facilitiesRect.top <= probeY && facilitiesRect.bottom > probeY
         );
-        let matchedDark = false;
-        for (const el of foregroundDark) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= probeY && rect.bottom > probeY) {
-            nextSurface = el.id === 'facilities' ? 'hero-top' : 'dark';
-            matchedDark = true;
-            break;
-          }
-        }
 
-        if (!matchedDark) {
-          const heroEl = document.getElementById('top');
-          if (heroEl && window.scrollY < window.innerHeight * 0.85) {
-            nextSurface = 'hero-top';
-          }
+        const footerEl = document.getElementById('contact-section');
+        const footerRect = footerEl?.getBoundingClientRect();
+        const inFooter = Boolean(
+          footerRect && footerRect.top <= probeY && footerRect.bottom > probeY
+        );
+
+        const heroEl = document.getElementById('top');
+        const inHero = Boolean(heroEl && window.scrollY < window.innerHeight * 0.85);
+
+        if (inFacilities) {
+          nextSurface = 'hero-top';
+        } else if (inFooter) {
+          nextSurface = 'light';
+        } else if (inHero) {
+          nextSurface = 'hero-top';
         }
       }
 
@@ -165,14 +166,12 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
     }, 240);
   };
 
-  const isDarkTone = surface === 'hero-top' || surface === 'dark';
+  const isDarkTone = surface === 'hero-top';
 
   const barThemeClass =
     surface === 'hero-top'
       ? 'bg-transparent text-alabaster'
-      : surface === 'dark'
-        ? 'bg-arabica-deep/88 text-alabaster backdrop-blur-md'
-        : 'bg-parchment/92 text-arabica backdrop-blur-md';
+      : 'bg-parchment/92 text-arabica backdrop-blur-md';
 
   const uniquePreviewIds = Array.from(new Set(Object.values(NAV_PREVIEW_PHOTO)));
 
