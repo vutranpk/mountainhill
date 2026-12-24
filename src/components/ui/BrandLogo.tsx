@@ -11,7 +11,7 @@ interface BrandLogoProps {
  *   between white (dark Hero / Menu / Footer) and deep navy (light header), matching the previous logo behavior.
  */
 export function BrandLogo({ size = 'default', className = '' }: BrandLogoProps) {
-  const heightClass = size === 'footer' ? 'h-[42px] sm:h-[46px]' : 'h-[32px] sm:h-[36px]';
+  const heightClass = size === 'footer' ? 'h-[44px] lg:h-[56px]' : 'h-[44px] lg:h-[52px]';
 
   return (
     <span className={`inline-flex items-center whitespace-nowrap ${className}`}>
