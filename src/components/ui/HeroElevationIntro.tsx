@@ -122,7 +122,7 @@ export function HeroElevationIntro({ locale, onComplete }: HeroElevationIntroPro
         className="relative z-10 flex flex-col items-center text-center will-change-transform"
       >
         <p className="font-sans text-[10.5px] font-medium uppercase tracking-[0.26em] text-alabaster/62">
-          {locale === 'vi' ? 'CHIỀNG MUNG · SƠN LA' : 'CHIENG MUNG · SON LA'}
+          {locale === 'vi' ? 'MOUNTAIN HILL - SƠN LA' : 'MOUNTAIN HILL - SON LA'}
         </p>
 
         <span
