@@ -11,13 +11,11 @@ interface RoomSpecsProps {
 
 function getShortBed(room: RoomTier, locale: Locale): string {
   if (room.id === 'mountain-double') return locale === 'vi' ? '1 Giường lớn' : '1 King Bed';
-  if (room.id === 'garden-twin') return locale === 'vi' ? '2 Giường đơn' : '2 Twin Beds';
-  return locale === 'vi' ? 'Gia đình' : 'Family Beds';
+  return locale === 'vi' ? '2 Giường đơn' : '2 Single Beds';
 }
 
-function getShortView(room: RoomTier, locale: Locale): string {
-  if (room.id === 'highland-family') return locale === 'vi' ? 'Núi & vườn' : 'Hills & garden';
-  return locale === 'vi' ? 'Ban công núi' : 'Balcony';
+function getShortView(_room: RoomTier, locale: Locale): string {
+  return locale === 'vi' ? 'Ban công đồi' : 'Hillside balcony';
 }
 
 /**

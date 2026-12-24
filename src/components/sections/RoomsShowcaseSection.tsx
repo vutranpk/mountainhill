@@ -36,11 +36,11 @@ const LIGHTBOX_GALLERY: GallerySpace[] = [
     photo: PHOTOS.roomGarden,
   },
   {
-    id: 'timber-family',
-    title: { vi: 'Phòng gia đình gác gỗ', en: 'Highland Family Room' },
+    id: 'timber-balcony',
+    title: { vi: 'Ban công gỗ hướng đồi', en: 'Hillside Timber Balcony' },
     caption: {
-      vi: 'Trần gỗ tự nhiên ấm cúng cùng ban công riêng nhìn xuống thung lũng Mai Sơn.',
-      en: 'Warm cedar ceilings with a private balcony over the Mai Son valley.',
+      vi: 'Trần gỗ tự nhiên ấm cúng cùng ban công riêng nhìn xuống đồi xanh Chiềng Mung.',
+      en: 'Warm timber interiors with a private balcony overlooking Chieng Mung hills.',
     },
     photo: PHOTOS.roomBalcony,
   },
@@ -55,10 +55,10 @@ const LIGHTBOX_GALLERY: GallerySpace[] = [
   },
   {
     id: 'green-estate',
-    title: { vi: 'Đồi xanh 11 ha', en: '11-Hectare Hills' },
+    title: { vi: 'Đồi xanh Chiềng Mung', en: 'Chieng Mung Hills' },
     caption: {
       vi: 'Lối mòn dạo bộ rợp bóng cây quanh khuôn viên đồi xanh trong lành.',
-      en: 'Shaded hillside trails winding through 11 hectares of calm greenery.',
+      en: 'Shaded hillside trails winding through calm green coffee hills.',
     },
     photo: PHOTOS.heroHighlands,
   },
@@ -84,25 +84,12 @@ const LIGHTBOX_GALLERY: GallerySpace[] = [
     id: 'misty-dawn',
     title: { vi: 'Sương sớm mùa hoa', en: 'Misty Blossom Dawn' },
     caption: {
-      vi: 'Triền đồi phủ sương bảng lảng mỗi sáng mùa xuân tại Mai Sơn.',
-      en: 'Soft spring mist drifting across rolling hills in Mai Son.',
+      vi: 'Triền đồi phủ sương bảng lảng mỗi sáng mùa xuân tại Chiềng Mung.',
+      en: 'Soft spring mist drifting across rolling hills in Chieng Mung.',
     },
     photo: PHOTOS.mistyDawn,
   },
 ];
-
-/**
- * Repeatable 3-item GoUncharted rhythm (works cleanly for 3, 6, 9... items):
- * - pos 0: Large Left  (7 cols, 10:9)
- * - pos 1: Small Right (5 cols, 6:5)
- * - pos 2: Full Width  (12 cols, 21:9)
- */
-function getRoomGridSlot(idx: number) {
-  const pos = idx % 3;
-  if (pos === 0) return { span: 'lg:col-span-7', aspect: 'aspect-[4/3] lg:aspect-[10/9]' };
-  if (pos === 1) return { span: 'lg:col-span-5 lg:pl-6', aspect: 'aspect-[4/3] lg:aspect-[6/5]' };
-  return { span: 'lg:col-span-12', aspect: 'aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]' };
-}
 
 interface RoomsShowcaseSectionProps {
   locale: Locale;
@@ -110,9 +97,8 @@ interface RoomsShowcaseSectionProps {
 }
 
 /**
- * Merged Rooms & Spaces Showcase (`#rooms`):
- * - Replaces BOTH the redundant sticky scroll-jack gallery AND the plain 3-row text strip.
- * - Uses the exact GoUncharted 1–2–3 asymmetric-to-full-width grid (`7/5` → `12` full width).
+ * Rooms & Spaces Showcase (`#rooms`):
+ * - Symmetric Editorial Pair (`lg:grid-cols-2`, equal `aspect-[4/3]` frames) reflecting 2 equal Standard tiers.
  * - Strict `0px` (`rounded-none`) imagery with photo-only pure CSS `:has()` zoom/blur hover.
  * - Keeps the complete 8-photo Gallery Grid & Lightbox `<dialog>` one click away.
  */
@@ -170,15 +156,14 @@ export function RoomsShowcaseSection({ locale, onBookRoom }: RoomsShowcaseSectio
             className="max-w-[40ch] font-sans text-[14px] leading-[1.6] text-umber sm:text-right"
           >
             {locale === 'vi'
-              ? 'Ba hạng phòng mở thẳng ra sườn đồi và vườn cây xanh. Chọn góc nghỉ yên tĩnh hợp nhất cho kỳ nghỉ của bạn.'
-              : 'Three room categories opening onto hillside ridges and garden greens. Pick the quietest corner for your stay.'}
+              ? '15 phòng tiêu chuẩn hướng đồi xanh. Đặt trực tiếp từ 850.000₫/đêm.'
+              : '15 standard keys facing the green hills. Direct booking from 850,000₫/night.'}
           </p>
         </div>
 
-        {/* Exact GoUncharted 1–2–3 Grid: 7/5 Asymmetric → Full-Width 12-Col Showcase */}
-        <div className="group/rooms mt-12 grid gap-x-10 gap-y-14 lg:mt-16 lg:grid-cols-12 lg:items-start lg:gap-x-12 lg:gap-y-24">
+        {/* Symmetric Editorial Pair: Equal 6/6 grid for 2 equal Standard room tiers */}
+        <div className="group/rooms mt-12 grid grid-cols-1 gap-x-10 gap-y-14 lg:mt-16 lg:grid-cols-2 lg:items-start lg:gap-x-12">
           {ROOM_TIERS.map((tier, idx) => {
-            const slot = getRoomGridSlot(idx);
             const photo = PHOTOS[tier.photoId];
 
             return (
@@ -186,7 +171,7 @@ export function RoomsShowcaseSection({ locale, onBookRoom }: RoomsShowcaseSectio
                 key={tier.id}
                 data-room-card=""
                 data-parallax-item=""
-                className={`group/card relative hover:z-20 focus-within:z-20 ${slot.span}`}
+                className="group/card relative hover:z-20 focus-within:z-20"
               >
                 <article className="scale-100 opacity-100 blur-[0px] transition-[scale,opacity,filter] duration-[500ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[scale,opacity,filter] lg:group-has-[[data-room-card]:hover]/rooms:scale-[0.97] lg:group-has-[[data-room-card]:hover]/rooms:opacity-40 lg:group-has-[[data-room-card]:hover]/rooms:blur-[1.5px] lg:group-hover/card:!scale-[1.015] lg:group-hover/card:!opacity-100 lg:group-hover/card:!blur-[0px] lg:group-focus-within/card:!scale-[1.015] lg:group-focus-within/card:!opacity-100 lg:group-focus-within/card:!blur-[0px] motion-reduce:transition-none motion-reduce:scale-100 motion-reduce:blur-[0px]">
                   {/* Photo Frame */}
@@ -194,7 +179,7 @@ export function RoomsShowcaseSection({ locale, onBookRoom }: RoomsShowcaseSectio
                     type="button"
                     data-cursor-label={locale === 'vi' ? 'XEM' : 'VIEW'}
                     onClick={() => setDetailRoom(tier)}
-                    className={`relative block w-full overflow-hidden rounded-none bg-sand text-left cursor-pointer lg:cursor-none ${slot.aspect}`}
+                    className="relative block aspect-[4/3] w-full overflow-hidden rounded-none bg-sand text-left cursor-pointer lg:cursor-none"
                   >
                     <img
                       src={photo.src}
@@ -217,25 +202,44 @@ export function RoomsShowcaseSection({ locale, onBookRoom }: RoomsShowcaseSectio
                     </div>
                   </button>
 
-                  {/* Crisp Room Title, Short Lead & Mobile Quick View Link */}
-                  <div className="mt-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                  {/* Crisp Room Title, Quantity, Standalone Direct Price & 1-Line Summary */}
+                  <div className="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
                     <div>
-                      <h3 className="font-display text-[clamp(1.35rem,1.9vw,1.75rem)] font-semibold uppercase leading-[1.26] tracking-[-0.015em] text-arabica">
-                        {tier.name[locale]}
-                      </h3>
-                      <p className="mt-1.5 max-w-[48ch] font-sans text-[14px] leading-[1.6] text-umber">
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <h3 className="font-display text-[clamp(1.35rem,1.9vw,1.75rem)] font-semibold uppercase leading-[1.24] tracking-[-0.015em] text-arabica">
+                          {tier.name[locale]}
+                        </h3>
+                        <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-umber">
+                          {tier.category[locale]}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 max-w-[44ch] font-sans text-[14px] leading-[1.58] text-umber">
                         {tier.summary[locale]}
                       </p>
                     </div>
 
-                    {/* Mobile quick view link (Desktop uses Glass Circle `VIEW` / `XEM` cursor) */}
-                    <div className="self-start sm:self-end lg:hidden">
-                      <UnchartedButton
-                        variant="link"
-                        onClick={() => setDetailRoom(tier)}
-                      >
-                        {locale === 'vi' ? 'Xem' : 'View'}
-                      </UnchartedButton>
+                    <div className="flex items-end justify-between gap-4 sm:shrink-0 sm:flex-col sm:items-end sm:gap-2">
+                      <div className="sm:text-right">
+                        <p className="font-display text-[1.4rem] font-bold leading-none text-arabica tabular-nums">
+                          {tier.rateNote[locale]}
+                          <span className="ml-1 font-sans text-[12px] font-normal text-umber">
+                            {locale === 'vi' ? '/ đêm' : '/ night'}
+                          </span>
+                        </p>
+                        <p className="mt-1 font-sans text-[11px] text-umber">
+                          {locale === 'vi' ? 'Đặt trực tiếp · gồm ăn sáng' : 'Direct rate · breakfast incl.'}
+                        </p>
+                      </div>
+
+                      {/* Mobile quick view link (Desktop uses Glass Circle `VIEW` / `XEM` cursor) */}
+                      <div className="lg:hidden">
+                        <UnchartedButton
+                          variant="link"
+                          onClick={() => setDetailRoom(tier)}
+                        >
+                          {locale === 'vi' ? 'Xem' : 'View'}
+                        </UnchartedButton>
+                      </div>
                     </div>
                   </div>
                 </article>

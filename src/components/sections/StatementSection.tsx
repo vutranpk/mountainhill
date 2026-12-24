@@ -109,8 +109,8 @@ export function StatementSection({ locale }: StatementSectionProps) {
           </UnchartedButton>
         </div>
 
-        {/* Sharp 0px Photo (hidden on Mobile, tall 4:5 on right for Desktop) */}
-        <figure className="hidden w-full lg:order-2 lg:col-span-5 lg:block">
+        {/* Sharp 0px Photo (shown on Mobile & Desktop — courtyard in highland light) */}
+        <figure className="order-1 w-full lg:order-2 lg:col-span-5">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-none bg-sand sm:aspect-[16/10] lg:aspect-[4/5]">
             <motion.img
               src={aboutPhoto}
@@ -119,8 +119,8 @@ export function StatementSection({ locale }: StatementSectionProps) {
                   ? 'Không gian tĩnh lặng Phúc Sinh Mountain Hill giữa ánh sáng vùng cao và đồi mây'
                   : 'Quiet hillside sanctuary at Phuc Sinh Mountain Hill in soft highland light'
               }
-              width={960}
-              height={1200}
+              width={1400}
+              height={788}
               loading="lazy"
               decoding="async"
               style={{ y: photoY }}

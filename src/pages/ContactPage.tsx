@@ -1,8 +1,9 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { PageShell } from '../components/layout/PageShell';
+import { UnchartedButton } from '../components/ui/UnchartedButton';
 import { SITE_META } from '../data/mountainhill';
 import type { BookingPrefill, Locale } from '../data/types';
-import hotelCourtyardPhoto from '../../images/about.webp';
+import dawnBalconyPhoto from '../../images/hero-2.webp';
 
 interface ContactPageProps {
   locale: Locale;
@@ -11,7 +12,9 @@ interface ContactPageProps {
 }
 
 const MAPS_EMBED_BASE =
-  'https://www.google.com/maps?q=21.2548832,103.9629346&z=16&output=embed';
+  'https://www.google.com/maps?q=21.2548832,103.9629346&z=15&output=embed';
+const MAPS_PLACE_URL =
+  'https://www.google.com/maps/place/K+COFFEE+Mountain+Hill/@21.2548832,103.9629346,17z/data=!4m6!3m5!1s0x31325f1985337bb3:0xcab58cd17167fa4d!8m2!3d21.2548832!4d103.9629346';
 
 export function ContactPage({ locale, bookingPrefill, onOpenBooking }: ContactPageProps) {
   return (
@@ -22,8 +25,8 @@ export function ContactPage({ locale, bookingPrefill, onOpenBooking }: ContactPa
       title={locale === 'vi' ? 'Liên hệ & Đường đi' : 'Contact & Directions'}
       lead={
         locale === 'vi'
-          ? 'Đội ngũ lễ tân tại Mai Sơn, Sơn La luôn sẵn sàng tư vấn hạng phòng, lộ trình di chuyển và lịch trình cho đoàn.'
-          : 'Our desk in Mai Son, Son La is ready to help with room choices, directions, and group stays.'
+          ? 'Đội ngũ tại Chiềng Mung, Sơn La luôn sẵn sàng tư vấn hạng phòng, lộ trình di chuyển và lịch trình cho đoàn.'
+          : 'Our team in Chieng Mung, Son La is ready to help with room choices, directions, and group stays.'
       }
       bookingPrefill={bookingPrefill}
       nextPage={{ href: '#/luu-tru', label: { vi: 'Xem hạng phòng', en: 'Spaces to stay' } }}
@@ -58,7 +61,9 @@ export function ContactPage({ locale, bookingPrefill, onOpenBooking }: ContactPa
                 />
                 <div>
                   <p className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-umber">
-                    {locale === 'vi' ? 'Điện thoại / Zalo' : 'Phone / WhatsApp'}
+                    {locale === 'vi'
+                      ? `${SITE_META.contactPerson} · Hotline / Zalo (B2B & khách lẻ)`
+                      : `${SITE_META.contactPerson} · Hotline / Zalo (B2B & FIT)`}
                   </p>
                   <div className="mt-1 flex flex-col gap-1 text-[15px] font-medium text-arabica sm:flex-row sm:gap-5">
                     <a
@@ -66,12 +71,6 @@ export function ContactPage({ locale, bookingPrefill, onOpenBooking }: ContactPa
                       className="hover:text-brand-red"
                     >
                       {SITE_META.phones[0]}
-                    </a>
-                    <a
-                      href={`tel:${SITE_META.phones[1].replace(/[^+\d]/g, '')}`}
-                      className="hover:text-brand-red"
-                    >
-                      {SITE_META.phones[1]}
                     </a>
                   </div>
                 </div>
@@ -97,42 +96,42 @@ export function ContactPage({ locale, bookingPrefill, onOpenBooking }: ContactPa
               </div>
             </div>
 
-            <div className="space-y-4 pt-2">
+            <div className="space-y-4 border-t border-arabica/10 pt-8">
               <h2 className="font-display text-2xl font-bold text-arabica">
                 {locale === 'vi' ? 'Lộ trình di chuyển' : 'Getting here'}
               </h2>
               <ul className="space-y-3 text-[14.5px] leading-[1.68] text-umber">
                 <li>
                   <strong className="font-semibold text-arabica">
-                    {locale === 'vi' ? 'Từ Hà Nội: ' : 'From Hanoi: '}
+                    {locale === 'vi' ? 'Từ TP. Sơn La: ' : 'From Son La City: '}
                   </strong>
                   {locale === 'vi'
-                    ? 'Khoảng 260–280 km (5–6 giờ ô tô) theo Quốc lộ 6, đường nhựa rộng thuận tiện mọi dòng xe.'
-                    : '260–280 km (5–6 hrs) along paved Highway 6, accessible for all sedans, SUVs, and vans.'}
+                    ? 'Di chuyển theo tuyến đường về hướng Mai Sơn cũ / xã Chiềng Mung.'
+                    : 'Follow the main road south toward former Mai Son / Chieng Mung Commune.'}
                 </li>
                 <li>
                   <strong className="font-semibold text-arabica">
-                    {locale === 'vi' ? 'Từ Mộc Châu: ' : 'From Moc Chau: '}
+                    {locale === 'vi' ? 'Từ Hà Nội / các tỉnh khác: ' : 'From Hanoi & other provinces: '}
                   </strong>
                   {locale === 'vi'
-                    ? 'Khoảng 95–100 km (2 giờ chạy xe), dễ dàng kết hợp hành trình 2 điểm trong cùng chuyến đi.'
-                    : '95–100 km (2 hrs drive), ideal to pair with Moc Chau in one trip.'}
+                    ? 'Đi xe khách giường nằm hoặc limousine tuyến Hà Nội – Sơn La (dừng tại khu vực Mai Sơn), hoặc tự lái xe cá nhân dọc theo Quốc lộ 6.'
+                    : 'Take a sleeper bus or limousine on the Hanoi – Son La route (drop off at Mai Son), or drive directly along National Highway 6.'}
                 </li>
                 <li>
                   <strong className="font-semibold text-arabica">
                     {locale === 'vi' ? 'Nhận / Trả phòng: ' : 'Check-in / Check-out: '}
                   </strong>
                   {locale === 'vi'
-                    ? '14:00 / 12:00. Bãi đỗ xe riêng miễn phí ngay trong khuôn viên.'
-                    : '14:00 / 12:00. Complimentary on-site parking available.'}
+                    ? '14:00 / 12:00. Hỗ trợ nhận sớm / trả muộn tùy tình trạng phòng.'
+                    : '14:00 / 12:00. Early check-in / late check-out subject to availability.'}
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* Right: Editorial-styled sharp 0px Embedded Google Map */}
+          {/* Right: Editorial-styled sharp 0px Embedded Google Map with clear place label */}
           <div className="lg:col-span-7">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-none bg-sand">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-none border border-arabica/12 bg-sand">
               <iframe
                 title={
                   locale === 'vi'
@@ -142,8 +141,26 @@ export function ContactPage({ locale, bookingPrefill, onOpenBooking }: ContactPa
                 src={`${MAPS_EMBED_BASE}&hl=${locale}`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-full w-full border-0 grayscale-[0.72] contrast-[1.04] brightness-[1.02] transition-[filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:grayscale-0 focus:grayscale-0"
+                className="h-full w-full border-0 grayscale-[0.25] contrast-[1.03] transition-[filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:grayscale-0 focus:grayscale-0"
               />
+              <div className="absolute left-3 top-3 z-10 flex flex-wrap items-center gap-x-4 gap-y-1.5 border border-arabica/10 bg-alabaster/95 px-4 py-2.5 backdrop-blur-sm sm:left-4 sm:top-4">
+                <div>
+                  <p className="font-display text-[13.5px] font-bold leading-tight text-arabica">
+                    K COFFEE Mountain Hill
+                  </p>
+                  <p className="font-sans text-[11px] text-umber">
+                    {locale === 'vi' ? 'Bản Mạt, Chiềng Mung, Sơn La' : 'Mat Hamlet, Chieng Mung, Son La'}
+                  </p>
+                </div>
+                <UnchartedButton
+                  variant="link"
+                  href={MAPS_PLACE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {locale === 'vi' ? 'Chỉ đường' : 'Directions'}
+                </UnchartedButton>
+              </div>
             </div>
           </div>
         </div>
@@ -151,11 +168,11 @@ export function ContactPage({ locale, bookingPrefill, onOpenBooking }: ContactPa
         {/* Clean Arrival Photograph */}
         <figure className="aspect-[16/9] w-full overflow-hidden rounded-none bg-sand sm:aspect-[21/9]">
           <img
-            src={hotelCourtyardPhoto}
+            src={dawnBalconyPhoto}
             alt={
               locale === 'vi'
-                ? 'Khuôn viên đón khách tại Phúc Sinh Mountain Hill Hotel'
-                : 'Arrival courtyard at Phuc Sinh Mountain Hill Hotel'
+                ? 'Ban công đón biển mây sớm tại Phúc Sinh Mountain Hill Hotel'
+                : 'Balcony opening onto morning clouds at Phuc Sinh Mountain Hill Hotel'
             }
             width={1600}
             height={700}

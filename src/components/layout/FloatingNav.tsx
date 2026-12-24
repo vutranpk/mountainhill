@@ -402,11 +402,11 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
               </UnchartedButton>
 
               <a
-                href={`tel:${SITE_META.phones[1].replace(/[^+\d]/g, '')}`}
+                href={`tel:${SITE_META.phones[0].replace(/[^+\d]/g, '')}`}
                 className="inline-flex h-11 items-center gap-2 font-sans text-[12px] text-alabaster/80 transition-colors hover:text-alabaster"
               >
                 <Phone className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
-                <span>{SITE_META.phones[1]}</span>
+                <span>{SITE_META.phones[0]}</span>
               </a>
 
               <a

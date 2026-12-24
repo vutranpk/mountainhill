@@ -45,7 +45,7 @@ const MILESTONES: Array<{
     },
     detail: {
       vi: 'Khách sạn nghỉ dưỡng trên đồi đi vào hoạt động với 15 phòng nghỉ, nhà hàng Tây Bắc, K Coffee Lounge và hành trình Farm to Cup.',
-      en: 'Our hillside hotel opened with 15 quiet rooms, Northwest dining, K Coffee Lounge, and immersive Farm-to-Cup stays.',
+      en: 'Our hillside hotel opened with 15 quiet keys, Northwest dining, K Coffee Lounge, and immersive Farm-to-Cup stays.',
     },
   },
 ];
@@ -59,8 +59,8 @@ export function AboutPage({ locale, bookingPrefill, onOpenBooking }: AboutPagePr
       title={locale === 'vi' ? 'Về Mountain Hill' : 'About Mountain Hill'}
       lead={
         locale === 'vi'
-          ? 'Khách sạn nghỉ dưỡng trên sườn đồi Chiềng Mung, Mai Sơn, Sơn La — một chốn dừng tĩnh lặng thuộc Phúc Sinh Sơn La.'
-          : 'A quiet hillside hotel in Chieng Mung, Mai Son, Son La, part of Phuc Sinh Son La.'
+          ? 'Thuộc Công ty Cổ phần Phúc Sinh Sơn La – Tập đoàn Phúc Sinh, tọa lạc tại Bản Mạt, xã Chiềng Mung, tỉnh Sơn La — vùng trồng cà phê Arabica trọng điểm của Việt Nam.'
+          : 'Part of Phuc Sinh Son La Corp – Phuc Sinh Group, located in Mat Hamlet, Chieng Mung Commune, Son La Province — one of Vietnam’s premier Arabica growing regions.'
       }
       bookingPrefill={bookingPrefill}
       nextPage={{ href: '#/lien-he', label: { vi: 'Liên hệ & Đường đi', en: 'Contact & Directions' } }}
@@ -86,23 +86,23 @@ export function AboutPage({ locale, bookingPrefill, onOpenBooking }: AboutPagePr
           <div className="space-y-5 lg:col-span-5">
             <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.2] tracking-[-0.02em] text-arabica">
               {locale === 'vi'
-                ? 'Tối giản để nhường chỗ cho núi mây.'
-                : 'Quiet architecture framed by hills and mist.'}
+                ? 'Kết nối nông dân, du khách và thiên nhiên.'
+                : 'Connecting growers, travelers, and nature.'}
             </h2>
             <p className="text-[14.5px] leading-[1.7] text-umber">
               {locale === 'vi'
-                ? 'Nằm tách biệt trên khuôn viên đồi xanh 11 ha, Mountain Hill được thiết kế để mỗi căn phòng đều mở thẳng ra ánh sáng sớm, biển mây thung lũng và sự yên tĩnh mà phố thị khó có được.'
-                : 'Set across 11 hectares of quiet green hills, Mountain Hill is designed so every room opens directly to morning light, drifting valley mist, and calm rarely found in the city.'}
+                ? 'Phúc Sinh Mountain Hill (thuộc Công ty Cổ phần Phúc Sinh Sơn La – Tập đoàn Phúc Sinh) tọa lạc tại Bản Mạt, xã Chiềng Mung, tỉnh Sơn La — một trong những vùng trồng cà phê Arabica trọng điểm của Việt Nam.'
+                : 'Phuc Sinh Mountain Hill (part of Phuc Sinh Son La Corp – Phuc Sinh Group) sits in Mat Hamlet, Chieng Mung Commune, Son La Province — one of Vietnam’s key Arabica coffee regions.'}
             </p>
             <p className="text-[14.5px] leading-[1.7] text-umber">
               {locale === 'vi'
-                ? 'Chúng tôi đón khách như đón người quen lên chơi đồi: phòng sạch ấm, bữa sáng đậm vị vùng cao và ly cà phê Arabica hái từ chính sườn đồi sau hiên phòng.'
-                : 'We host like welcoming friends to the hills: warm quiet rooms, honest Northwest breakfasts, and fresh Arabica poured steps from the slopes where it grows.'}
+                ? 'Được xây dựng theo mô hình trung tâm kiểu mẫu kết hợp giữa nông nghiệp bền vững, du lịch trải nghiệm giáo dục và giao lưu văn hóa bản địa, kết nối trực tiếp người nông dân, du khách và thiên nhiên qua chuỗi giá trị minh bạch “From Farm to Cup”.'
+                : 'Built as a model center combining sustainable agriculture, educational travel experiences, and local cultural exchange, linking farmers, travelers, and nature directly through a transparent “From Farm to Cup” value chain.'}
             </p>
           </div>
         </section>
 
-        {/* 2. 3 Hotel-First Pillars */}
+        {/* 2. 3 Official PDF Pillars */}
         <section className="grid grid-cols-1 gap-10 sm:grid-cols-3 lg:gap-14">
           <div>
             <p className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-bold leading-none text-arabica tabular-nums">
@@ -110,28 +110,62 @@ export function AboutPage({ locale, bookingPrefill, onOpenBooking }: AboutPagePr
             </p>
             <p className="mt-3 text-[14px] leading-[1.6] text-umber">
               {locale === 'vi'
-                ? 'Phòng nghỉ hướng núi và sân vườn, giữ trọn sự riêng tư và yên tĩnh.'
-                : 'Mountain and garden-view rooms crafted for privacy and quiet rest.'}
+                ? 'Phòng tiêu chuẩn (~33 m²) có ban công hướng đồi xanh: 03 giường đơn lớn & 12 hai giường đơn.'
+                : 'Standard keys (~33 m²) with green hillside balconies: 03 Double & 12 Twin.'}
             </p>
           </div>
           <div>
             <p className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-bold leading-none text-arabica tabular-nums">
-              11 ha
+              30–50
             </p>
             <p className="mt-3 text-[14px] leading-[1.6] text-umber">
               {locale === 'vi'
-                ? 'Khuôn viên đồi xanh và vườn cà phê riêng bao quanh khách sạn.'
-                : 'Private green hills and coffee gardens wrapping around the hotel.'}
+                ? 'Lượt khách đón tiếp ổn định mỗi tháng (FIT, GIT, đoàn học sinh, chuyên gia quốc tế).'
+                : 'Guests welcomed steadily every month (FIT, GIT, student groups, international specialists).'}
             </p>
           </div>
           <div>
-            <p className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-bold leading-none text-arabica tabular-nums">
-              1,050m
+            <p className="font-display text-[clamp(2.5rem,4vw,3.5rem)] font-bold leading-none text-arabica">
+              {locale === 'vi' ? 'Đầy đủ' : 'Licensed'}
             </p>
             <p className="mt-3 text-[14px] leading-[1.6] text-umber">
               {locale === 'vi'
-                ? 'Độ cao lý tưởng giúp khí hậu Chiềng Mung mát lành và nhiều sương sớm.'
-                : 'Elevation bringing cool highland air and drifting morning clouds.'}
+                ? 'Giấy phép điều hành du lịch & bảo hiểm đầy đủ cho cả du khách Việt Nam và quốc tế.'
+                : 'Full tour operator license and travel insurance for domestic and international guests.'}
+            </p>
+          </div>
+        </section>
+
+        {/* 3. Official Licensing, Safety & Visitor Flow */}
+        <section className="grid grid-cols-1 gap-8 border-t border-arabica/10 pt-10 sm:grid-cols-3 lg:gap-12">
+          <div>
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-umber">
+              {locale === 'vi' ? 'PHÁP LÝ & ĐIỀU HÀNH' : 'LICENSED OPERATOR'}
+            </p>
+            <p className="mt-2 text-[14px] leading-[1.65] text-arabica">
+              {locale === 'vi'
+                ? 'Đã được cấp giấy phép điều hành du lịch đầy đủ theo quy định pháp luật.'
+                : 'Fully licensed tour operator compliant with national travel regulations.'}
+            </p>
+          </div>
+          <div>
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-umber">
+              {locale === 'vi' ? 'AN TOÀN DU KHÁCH' : 'GUEST INSURANCE'}
+            </p>
+            <p className="mt-2 text-[14px] leading-[1.65] text-arabica">
+              {locale === 'vi'
+                ? 'Hợp đồng bảo hiểm du lịch đầy đủ cho cả du khách Việt Nam và quốc tế.'
+                : 'Comprehensive travel insurance for both domestic and international guests.'}
+            </p>
+          </div>
+          <div>
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-umber">
+              {locale === 'vi' ? 'LƯU LƯỢNG ĐÓN TIẾP' : 'STEADY ATTENDANCE'}
+            </p>
+            <p className="mt-2 text-[14px] leading-[1.65] text-arabica">
+              {locale === 'vi'
+                ? 'Ổn định từ 30 – 50 lượt khách/tháng gồm khách lẻ (FIT), đoàn (GIT), đoàn học sinh và chuyên gia quốc tế.'
+                : 'Steady flow of 30–50 guests per month across FIT, GIT groups, student delegations, and international experts.'}
             </p>
           </div>
         </section>

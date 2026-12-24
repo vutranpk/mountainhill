@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Check, MessageCircle, Phone } from 'lucide-react';
-import { ROOM_TIERS, SITE_META, STAY_PACKAGES } from '../../data/mountainhill';
+import { BOOKING_FORM_PACKAGES, ROOM_TIERS, SITE_META } from '../../data/mountainhill';
 import type { BookingPrefill, Locale } from '../../data/types';
 import { CustomSelect } from '../ui/CustomSelect';
 import { DateRangePicker } from '../ui/DateRangePicker';
@@ -32,6 +32,9 @@ export function FooterBookingForm({ locale, prefill }: FooterBookingFormProps) {
     } else if (prefill.roomTierId) {
       setSelection(`room:${prefill.roomTierId}`);
     }
+    if (prefill.note !== undefined) {
+      setMessage(prefill.note);
+    }
     setSubmitted(false);
   }, [prefill]);
 
@@ -62,7 +65,7 @@ export function FooterBookingForm({ locale, prefill }: FooterBookingFormProps) {
     setSubmitted(true);
   };
 
-  const hotlineDisplay = SITE_META.phones[1];
+  const hotlineDisplay = SITE_META.phones[0];
   const hotlineHref = `tel:${hotlineDisplay.replace(/[^+\d]/g, '')}`;
   const zaloHref = `https://zalo.me/0962360489`;
 
@@ -141,9 +144,9 @@ export function FooterBookingForm({ locale, prefill }: FooterBookingFormProps) {
               value: `room:${room.id}`,
               label: room.name[locale],
             })),
-            ...STAY_PACKAGES.filter((p) => p.id !== 'room-stay').map((pkg) => ({
+            ...BOOKING_FORM_PACKAGES.map((pkg) => ({
               value: `package:${pkg.id}`,
-              label: pkg.title[locale],
+              label: pkg.label[locale],
             })),
           ]}
         />

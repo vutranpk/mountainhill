@@ -62,8 +62,8 @@ export function SiteFooter({ locale, prefill }: SiteFooterProps) {
           </a>
           <p className="mt-2 max-w-[38ch] text-xs leading-[1.6] text-alabaster/75">
             {locale === 'vi'
-              ? 'Khu nghỉ dưỡng trên đồi tại Mai Sơn, Sơn La, trực thuộc Công ty CP Phúc Sinh Sơn La.'
-              : 'Hillside sanctuary hotel in Mai Son, Son La, operated by Phuc Sinh Son La Corp.'}
+              ? 'Khu nghỉ dưỡng trên đồi tại Chiềng Mung, Sơn La, trực thuộc Công ty CP Phúc Sinh Sơn La.'
+              : 'Hillside sanctuary hotel in Chieng Mung, Son La, operated by Phuc Sinh Son La Corp.'}
           </p>
           <p className="mt-4 font-sans text-[10px] uppercase tracking-[0.14em] text-alabaster/55">
             © {new Date().getFullYear()} Mountain Hill. All rights reserved.
@@ -113,12 +113,7 @@ export function SiteFooter({ locale, prefill }: SiteFooterProps) {
               </li>
               <li>
                 <a href={`tel:${SITE_META.phones[0].replace(/[^+\d]/g, '')}`} className="inline-flex min-h-10 items-center hover:text-alabaster sm:min-h-8">
-                  {SITE_META.phones[0]}
-                </a>
-              </li>
-              <li>
-                <a href={`tel:${SITE_META.phones[1].replace(/[^+\d]/g, '')}`} className="inline-flex min-h-10 items-center hover:text-alabaster sm:min-h-8">
-                  {SITE_META.phones[1]}
+                  {SITE_META.contactPerson} · {SITE_META.phones[0]}
                 </a>
               </li>
               <li className="pt-1">

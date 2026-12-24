@@ -396,11 +396,11 @@ export function BookingDialog({ open, locale, prefill, onClose }: BookingDialogP
             <div className="flex items-center justify-between pt-2 text-[12px] text-umber">
               <span>{locale === 'vi' ? 'Cần tư vấn ngay?' : 'Need help now?'}</span>
               <a
-                href={`tel:${SITE_META.phones[1].replace(/[^+\d]/g, '')}`}
+                href={`tel:${SITE_META.phones[0].replace(/[^+\d]/g, '')}`}
                 className="inline-flex items-center gap-1.5 font-medium text-arabica hover:text-brand-red"
               >
                 <Phone className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
-                <span>{SITE_META.phones[1]}</span>
+                <span>{SITE_META.phones[0]}</span>
               </a>
             </div>
           </form>

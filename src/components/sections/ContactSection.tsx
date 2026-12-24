@@ -85,10 +85,7 @@ export function ContactSection({ locale, prefill }: ContactSectionProps) {
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" strokeWidth={1.6} aria-hidden="true" />
               <div className="flex flex-wrap gap-x-4 gap-y-1">
                 <a href={`tel:${SITE_META.phones[0].replace(/[^+\d]/g, '')}`} className="hover:text-brand-red">
-                  {SITE_META.phones[0]}
-                </a>
-                <a href={`tel:${SITE_META.phones[1].replace(/[^+\d]/g, '')}`} className="hover:text-brand-red">
-                  {SITE_META.phones[1]}
+                  {SITE_META.contactPerson} · {SITE_META.phones[0]}
                 </a>
               </div>
             </li>

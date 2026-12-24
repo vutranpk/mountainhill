@@ -210,21 +210,37 @@ export function RoomDetailDialog({ room, locale, onClose, onReserve }: RoomDetai
         </button>
 
         <div className="flex-1 space-y-5 overflow-y-auto p-5 sm:p-7 lg:space-y-6 lg:p-10 lg:pt-11 lg:pb-5">
-          {/* Monumental Room Title & Lead */}
+          {/* Monumental Room Title, Quantity, Dedicated Rate Row & Concise Lead */}
           <div className="space-y-3 lg:pr-12">
-            <h2
-              id="room-detail-title"
-              className="font-display text-[clamp(2rem,3.2vw,2.85rem)] font-bold leading-[1.12] tracking-[-0.025em] text-arabica"
-            >
-              {renderedRoom.name[locale]}
-            </h2>
-            <p className="font-sans text-[14.5px] leading-[1.68] text-umber">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h2
+                id="room-detail-title"
+                className="font-display text-[clamp(2rem,3.2vw,2.85rem)] font-bold leading-[1.12] tracking-[-0.025em] text-arabica"
+              >
+                {renderedRoom.name[locale]}
+              </h2>
+              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-umber">
+                {renderedRoom.category[locale]}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+              <span className="font-display text-[1.65rem] font-bold leading-none text-brand-red tabular-nums">
+                {renderedRoom.rateNote[locale]}
+              </span>
+              <span className="font-sans text-[13px] text-umber">
+                {locale === 'vi' ? '/ đêm · Đặt trực tiếp' : '/ night · Direct rate'}
+              </span>
+              <span className="font-sans text-[12px] text-umber/65 line-through tabular-nums">
+                {locale === 'vi' ? '999.000₫' : '999,000₫'}
+              </span>
+            </div>
+
+            <p className="font-sans text-[14.5px] leading-[1.62] text-umber">
               {renderedRoom.summary[locale]}
             </p>
             <p className="font-sans text-[12.5px] leading-[1.5] text-umber/85">
-              {locale === 'vi'
-                ? 'Nhận phòng từ 14:00 · Trả phòng trước 12:00 · Miễn phí bữa sáng & bãi đỗ xe.'
-                : 'Check-in 14:00 · Check-out 12:00 · Complimentary breakfast & parking.'}
+              {renderedRoom.policies[locale]}
             </p>
           </div>
 

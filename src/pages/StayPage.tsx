@@ -20,8 +20,8 @@ export function StayPage({ locale, bookingPrefill, onOpenBooking }: StayPageProp
       title={locale === 'vi' ? 'Không gian lưu trú' : 'Spaces to stay'}
       lead={
         locale === 'vi'
-          ? 'Ba hạng phòng mở thẳng ra sườn đồi Chiềng Mung và vườn xanh yên tĩnh. Thiết kế tối giản, tràn ngập ánh sáng tự nhiên.'
-          : 'Three room categories opening onto Chieng Mung ridges and garden greenery. Minimalist spaces filled with highland light.'
+          ? '15 phòng tiêu chuẩn hướng đồi xanh: 03 Double và 12 Twin. Đặt trực tiếp ưu đãi nhất.'
+          : '15 standard keys facing the green hills: 03 Double and 12 Twin. Best rate when booked direct.'
       }
       bookingPrefill={bookingPrefill}
       nextPage={{ href: '#/trai-nghiem', label: { vi: 'Trải nghiệm & Tiện ích', en: 'Experiences & Estate' } }}
@@ -58,9 +58,28 @@ export function StayPage({ locale, bookingPrefill, onOpenBooking }: StayPageProp
               </div>
 
               <div className={`space-y-5 lg:col-span-5 ${reverse ? 'lg:order-1' : ''}`}>
-                <h2 className="font-display text-[clamp(1.85rem,3vw,2.65rem)] font-bold leading-[1.2] tracking-[-0.02em] text-arabica">
-                  {tier.name[locale]}
-                </h2>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h2 className="font-display text-[clamp(1.85rem,3vw,2.65rem)] font-bold leading-[1.18] tracking-[-0.02em] text-arabica">
+                      {tier.name[locale]}
+                    </h2>
+                    <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-umber">
+                      {tier.category[locale]}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 pt-1">
+                    <span className="font-display text-[1.75rem] font-bold leading-none text-brand-red tabular-nums">
+                      {tier.rateNote[locale]}
+                    </span>
+                    <span className="font-sans text-[13px] text-umber">
+                      {locale === 'vi' ? '/ đêm · Đặt trực tiếp' : '/ night · Direct rate'}
+                    </span>
+                    <span className="font-sans text-[12px] text-umber/65 line-through tabular-nums">
+                      {locale === 'vi' ? '999.000₫' : '999,000₫'}
+                    </span>
+                  </div>
+                </div>
 
                 <p className="max-w-[46ch] font-sans text-[14.5px] leading-[1.65] text-umber">
                   {tier.summary[locale]}
@@ -100,8 +119,67 @@ export function StayPage({ locale, bookingPrefill, onOpenBooking }: StayPageProp
           );
         })}
 
-        {/* Concise Policies Strip */}
-        <section className="grid grid-cols-1 gap-8 pt-6 sm:grid-cols-3 lg:gap-12">
+        {/* Official Room Rate Table (VAT & Service Charge Included) */}
+        <section className="space-y-6 pt-4">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <h2 className="font-display text-[clamp(1.75rem,3vw,2.35rem)] font-bold tracking-[-0.02em] text-arabica">
+              {locale === 'vi' ? 'Bảng giá phòng nghỉ' : 'Official room rates'}
+            </h2>
+            <p className="font-sans text-[13px] text-umber">
+              {locale === 'vi'
+                ? 'Đã bao gồm VAT, phí phục vụ & bữa sáng cho 02 khách/phòng.'
+                : 'Includes VAT, service charge & breakfast for up to 2 guests.'}
+            </p>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[540px] border-collapse text-left font-sans text-[14px]">
+              <thead>
+                <tr className="border-b border-arabica/18 text-[11px] uppercase tracking-[0.14em] text-umber">
+                  <th className="py-3.5 pr-4 font-semibold">{locale === 'vi' ? 'Gói giá' : 'Rate tier'}</th>
+                  <th className="py-3.5 pr-4 font-semibold">{locale === 'vi' ? 'Mã' : 'Code'}</th>
+                  <th className="py-3.5 pr-4 font-semibold">{locale === 'vi' ? 'Mức giá / đêm' : 'Rate / night'}</th>
+                  <th className="py-3.5 font-semibold">{locale === 'vi' ? 'Ghi chú' : 'Notes'}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-arabica/10 text-arabica">
+                <tr>
+                  <td className="py-4 pr-4 font-medium">{locale === 'vi' ? 'Giá công bố (Rack Rate)' : 'Rack Rate'}</td>
+                  <td className="py-4 pr-4 text-umber">RA</td>
+                  <td className="py-4 pr-4 font-display text-[1.15rem] font-bold tabular-nums">999.000₫</td>
+                  <td className="py-4 text-umber">{locale === 'vi' ? 'Sgl / Dbl / Twn' : 'Sgl / Dbl / Twn'}</td>
+                </tr>
+                <tr>
+                  <td className="py-4 pr-4 font-medium">{locale === 'vi' ? 'Khách vãng lai (Walk-in)' : 'Walk-in'}</td>
+                  <td className="py-4 pr-4 text-umber">WI</td>
+                  <td className="py-4 pr-4 font-display text-[1.15rem] font-bold tabular-nums">900.000₫</td>
+                  <td className="py-4 text-umber">—</td>
+                </tr>
+                <tr className="bg-cherry-tint/55">
+                  <td className="py-4 pr-4 font-semibold text-arabica">
+                    {locale === 'vi' ? 'Đặt trực tiếp (Direct Booking)' : 'Direct Booking'}
+                  </td>
+                  <td className="py-4 pr-4 font-medium text-brand-red">DB</td>
+                  <td className="py-4 pr-4 font-display text-[1.2rem] font-bold text-brand-red tabular-nums">850.000₫</td>
+                  <td className="py-4 text-arabica/85">
+                    {locale === 'vi' ? 'Qua điện thoại, Zalo, website' : 'Via phone, Zalo, or website'}
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-4 pr-4 font-medium">{locale === 'vi' ? 'Lưu trú dài (Longstay ≥5 đêm)' : 'Longstay (5+ nights)'}</td>
+                  <td className="py-4 pr-4 text-umber">LS</td>
+                  <td className="py-4 pr-4 font-display text-[1.15rem] font-bold tabular-nums">550.000₫</td>
+                  <td className="py-4 text-umber">
+                    {locale === 'vi' ? 'Áp dụng từ 5 đêm liên tiếp' : 'Applies to 5+ consecutive nights'}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Official Policies & Surcharges */}
+        <section className="grid grid-cols-1 gap-8 border-t border-arabica/10 pt-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
           <div>
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-umber">
               {locale === 'vi' ? 'NHẬN & TRẢ PHÒNG' : 'CHECK-IN & OUT'}
@@ -109,36 +187,36 @@ export function StayPage({ locale, bookingPrefill, onOpenBooking }: StayPageProp
             <p className="mt-2 font-display text-2xl font-bold text-arabica tabular-nums">
               {SITE_META.checkInTime} / {SITE_META.checkOutTime}
             </p>
-            <p className="mt-1.5 text-[13.5px] leading-[1.6] text-umber">
+            <p className="mt-2 text-[13.5px] leading-[1.65] text-umber">
               {locale === 'vi'
-                ? 'Hỗ trợ gửi hành lý miễn phí tại lễ tân 24/7 nếu bạn đến sớm.'
-                : 'Complimentary luggage storage at our 24/7 front desk for early arrivals.'}
+                ? 'Nhận sớm: trước 05:00 (100%), 05:00–09:00 (50%), 09:00–14:00 (20%). Trả muộn: 12:01–16:00 (20%), 16:01–18:00 (50%), sau 18:00 (100%).'
+                : 'Early check-in: before 05:00 (100%), 05:00–09:00 (50%), 09:00–14:00 (20%). Late check-out: 12:01–16:00 (20%), 16:01–18:00 (50%), after 18:00 (100%).'}
             </p>
           </div>
           <div>
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-umber">
-              {locale === 'vi' ? 'DI CHUYỂN & ĐỖ XE' : 'PARKING & ACCESS'}
+              {locale === 'vi' ? 'PHỤ THU & TRẺ EM' : 'EXTRA GUESTS & KIDS'}
             </p>
             <p className="mt-2 font-display text-2xl font-bold text-arabica">
-              {locale === 'vi' ? 'Miễn phí' : 'Complimentary'}
+              {locale === 'vi' ? 'Từ 50.000₫' : 'From 50,000₫'}
             </p>
-            <p className="mt-1.5 text-[13.5px] leading-[1.6] text-umber">
+            <p className="mt-2 text-[13.5px] leading-[1.65] text-umber">
               {locale === 'vi'
-                ? 'Bãi đỗ xe ô tô ngay trong khuôn viên khách sạn, mặt đường nhựa thuận tiện.'
-                : 'Secure on-site parking with direct paved highway access via QL6.'}
+                ? 'Dưới 6 tuổi miễn phí (tối đa 2 bé/phòng); ăn sáng trẻ em 50.000đ/bé; 6–<12 tuổi phụ thu 150.000đ/đêm; ≥12 tuổi tính người lớn. Giường phụ 200.000đ · người thứ 3: 150.000đ.'
+                : 'Under 6 free (max 2 kids/room); extra child breakfast 50,000₫; ages 6–11 surcharge 150,000₫/night; 12+ adult rate. Extra bed 200,000₫ · 3rd adult 150,000₫.'}
             </p>
           </div>
           <div>
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-umber">
-              {locale === 'vi' ? 'GIÁ & BỮA SÁNG' : 'RATES & BREAKFAST'}
+              {locale === 'vi' ? 'KHÁCH LẺ & ĐOÀN' : 'FIT & GROUP POLICY'}
             </p>
             <p className="mt-2 font-display text-2xl font-bold text-arabica">
-              {locale === 'vi' ? 'Theo mùa' : 'Seasonal'}
+              {locale === 'vi' ? 'Từ 8 phòng' : 'From 8 keys'}
             </p>
-            <p className="mt-1.5 text-[13.5px] leading-[1.6] text-umber">
+            <p className="mt-2 text-[13.5px] leading-[1.65] text-umber">
               {locale === 'vi'
-                ? 'Gọi trực tiếp hoặc gửi yêu cầu đặt phòng để nhận báo giá tốt nhất theo ngày.'
-                : 'Call directly or send an inquiry for the best available seasonal rates.'}
+                ? 'Khách lẻ (FIT) áp dụng dưới 8 phòng; khách đoàn (GIT) từ 8 phòng trở lên (phát sinh đến sớm/trả muộn cùng đoàn vẫn áp dụng giá đoàn).'
+                : 'Individual (FIT) applies under 8 keys; group rates (GIT) apply for 8+ keys (including group early check-in/late check-out adjustments).'}
             </p>
           </div>
         </section>

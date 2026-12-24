@@ -1,8 +1,9 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { FloatingNav } from './components/layout/FloatingNav';
 import { SmoothScroll } from './components/layout/SmoothScroll';
 import { CustomCursor } from './components/ui/CustomCursor';
+import { HeroElevationIntro } from './components/ui/HeroElevationIntro';
 import { TopographicPattern } from './components/ui/TopographicPattern';
 import { FaqLogisticsSection } from './components/sections/FaqLogisticsSection';
 import { GalleryMarqueeSection } from './components/sections/GalleryMarqueeSection';
@@ -41,6 +42,26 @@ const ContactPage = lazy(() =>
 export function App() {
   const { route, slug, navigate } = useRoute();
   const [locale, setLocale] = useState<Locale>('en');
+  const [showIntro, setShowIntro] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    if (window.location.hash && window.location.hash !== '#/' && window.location.hash !== '#') {
+      return false;
+    }
+    try {
+      return window.sessionStorage.getItem('mh_hero_intro_seen') !== '1';
+    } catch {
+      return true;
+    }
+  });
+  const handleIntroComplete = useCallback(() => {
+    try {
+      window.sessionStorage.setItem('mh_hero_intro_seen', '1');
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+    setShowIntro(false);
+  }, []);
   const [bookingPrefill, setBookingPrefill] = useState<BookingPrefill>({
     mode: 'room',
     roomTierId: 'mountain-double',
@@ -77,13 +98,20 @@ export function App() {
 
         <SmoothScroll route={slug ? `${route}/${slug}` : route} />
         <CustomCursor />
+        {showIntro && route === '/' && (
+          <HeroElevationIntro locale={locale} onComplete={handleIntroComplete} />
+        )}
 
         <main id="main-content">
           {route === '/' && (
             <>
-              <HeroHotelSection locale={locale} onOpenBooking={handleOpenBooking} />
+              <HeroHotelSection
+                locale={locale}
+                onOpenBooking={handleOpenBooking}
+                introActive={showIntro}
+              />
               {/* Shared light band so a SINGLE unbroken topographic SVG bridges #about ↔ #rooms seamlessly */}
-              <div className="relative z-10 overflow-x-clip bg-parchment shadow-[0_-20px_56px_rgba(7,14,26,0.16)] motion-safe:-mt-[100svh]">
+              <div className="relative z-10 overflow-x-clip bg-parchment shadow-[0_-8px_24px_rgba(7,14,26,0.12)]">
                 <TopographicPattern
                   variant="east"
                   placement="seam"

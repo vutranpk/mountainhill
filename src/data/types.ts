@@ -2,7 +2,13 @@ export type Locale = 'vi' | 'en';
 
 export type BookingMode = 'room' | 'package';
 export type RoomTierId = 'mountain-double' | 'garden-twin' | 'highland-family' | 'full-buyout';
-export type BookingPackageId = 'room-stay' | 'tour-3d2n' | 'group-buyout';
+export type BookingPackageId =
+  | 'room-stay'
+  | 'farm-basic'
+  | 'farm-half-day'
+  | 'tour-2d1n'
+  | 'tour-3d2n'
+  | 'group-buyout';
 export type RoomFilterKey = 'all' | 'couple' | 'twin' | 'family';
 
 export interface VerifiedPhoto {
@@ -115,6 +121,7 @@ export interface BookingPrefill {
   checkInDate?: string;
   checkOutDate?: string;
   guests?: number;
+  note?: string;
 }
 
 export interface BookingInquiryPayload {
