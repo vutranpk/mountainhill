@@ -19,10 +19,10 @@ type HeaderSurface = 'hero-top' | 'light';
 
 const NAV_PREVIEW_PHOTO: Record<string, string> = {
   stay: 'villaForest',
-  experiences: 'cloudSea',
-  explore: 'mistyDawn',
-  about: 'sunriseHills',
-  contact: 'sapaRidge',
+  experiences: 'farmerBucket',
+  explore: 'cloudSea',
+  about: 'hotelEntranceWide',
+  contact: 'balconyMistWide',
 };
 
 /**
@@ -37,7 +37,7 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
   const [surface, setSurface] = useState<HeaderSurface>(route === '/' ? 'hero-top' : 'light');
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuVisible, setMenuVisible] = useState(false);
-  const [previewPhotoId, setPreviewPhotoId] = useState<string>('villaForest');
+  const [previewPhotoId, setPreviewPhotoId] = useState<string>('pourOverCraft');
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeTimerRef = useRef<number | null>(null);
@@ -354,7 +354,7 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
                       onMouseEnter={() =>
                         setPreviewPhotoId(
                           entry.id === 'home'
-                            ? 'cloudSea'
+                            ? 'pourOverCraft'
                             : (NAV_PREVIEW_PHOTO[entry.id] ?? 'villaForest')
                         )
                       }
@@ -426,14 +426,8 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
                         loading="eager"
                         decoding="async"
                         aria-hidden={!isShown}
-                        className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-[opacity,scale] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          pid === 'villaForest'
-                            ? isShown
-                              ? 'scale-[1.08] object-[center_62%] opacity-100'
-                              : 'scale-[1.12] object-[center_62%] opacity-0'
-                            : isShown
-                              ? 'scale-100 object-center opacity-100'
-                              : 'scale-[1.04] object-center opacity-0'
+                        className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-[opacity,scale] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isShown ? 'scale-100 opacity-100' : 'scale-[1.04] opacity-0'
                         }`}
                       />
                     );

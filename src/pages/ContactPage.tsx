@@ -3,7 +3,7 @@ import { PageShell } from '../components/layout/PageShell';
 import { UnchartedButton } from '../components/ui/UnchartedButton';
 import { SITE_META } from '../data/mountainhill';
 import type { BookingPrefill, Locale } from '../data/types';
-import dawnBalconyPhoto from '../../images/hero-2.webp';
+import dawnBalconyPhoto from '../../images/web/7.webp';
 
 interface ContactPageProps {
   locale: Locale;

@@ -9,7 +9,7 @@ import {
 } from 'motion/react';
 import { PHOTOS } from '../../data/mountainhill';
 import type { Locale } from '../../data/types';
-import dawnBalconyPhoto from '../../../images/hero-2.webp';
+import dawnBalconyPhoto from '../../../images/web/7.webp';
 import coffeeHillPhoto from '../../../images/vuon-caphe.webp';
 
 interface DayMoment {

@@ -1,7 +1,9 @@
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { PageShell } from '../components/layout/PageShell';
 import { UnchartedButton } from '../components/ui/UnchartedButton';
+import { PHOTOS } from '../data/mountainhill';
 import type { BookingPrefill, Locale } from '../data/types';
-import aboutPhoto from '../../images/about.webp';
 import coffeeHillPhoto from '../../images/vuon-caphe.webp';
 
 interface AboutPageProps {
@@ -10,7 +12,25 @@ interface AboutPageProps {
   onOpenBooking: (prefill?: BookingPrefill) => void;
 }
 
+const ABOUT_HOTEL_SLIDES = [
+  PHOTOS.hotelFacade,
+  PHOTOS.hotelGardenWalk,
+  PHOTOS.hotelStiltHouse,
+  PHOTOS.hotelPalmEntrance,
+  PHOTOS.hotelCorridor,
+  PHOTOS.kCoffeeTerrace,
+  PHOTOS.espressoCrema,
+];
+
 export function AboutPage({ locale, bookingPrefill, onOpenBooking }: AboutPageProps) {
+  const [slideIdx, setSlideIdx] = useState(0);
+  const totalSlides = ABOUT_HOTEL_SLIDES.length;
+  const activeSlide = ABOUT_HOTEL_SLIDES[slideIdx] ?? ABOUT_HOTEL_SLIDES[0];
+
+  const stepSlide = (delta: number) => {
+    setSlideIdx((prev) => (prev + delta + totalSlides) % totalSlides);
+  };
+
   return (
     <PageShell
       locale={locale}
@@ -27,20 +47,59 @@ export function AboutPage({ locale, bookingPrefill, onOpenBooking }: AboutPagePr
       onOpenBooking={onOpenBooking}
     >
       <div className="mx-auto max-w-[1400px] space-y-24 px-5 sm:px-8 lg:space-y-32 lg:px-10">
-        {/* 1. Main Hotel Story Split */}
+        {/* 1. Main Hotel Story Split + 7-Photo Real Hotel Slider (20–26.webp) */}
         <section className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="aspect-[4/3] w-full overflow-hidden rounded-none bg-sand lg:col-span-7">
-            <img
-              src={aboutPhoto}
-              alt={
-                locale === 'vi'
-                  ? 'Mặt tiền khách sạn Phúc Sinh Mountain Hill'
-                  : 'Phuc Sinh Mountain Hill hotel facade'
-              }
-              width={1600}
-              height={1200}
-              className="h-full w-full object-cover object-center"
-            />
+          <div className="space-y-3 lg:col-span-7">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-none bg-sand">
+              {ABOUT_HOTEL_SLIDES.map((photo, idx) => {
+                const isShown = idx === slideIdx;
+                return (
+                  <img
+                    key={photo.id}
+                    src={photo.src}
+                    alt={isShown ? photo.alt[locale] : ''}
+                    width={1400}
+                    height={1050}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    aria-hidden={!isShown}
+                    className={`absolute inset-0 h-full w-full object-cover object-center transition-[opacity,scale] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isShown ? 'scale-100 opacity-100' : 'scale-[1.03] opacity-0'
+                    }`}
+                  />
+                );
+              })}
+
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-arabica-deep/55 to-transparent" />
+
+              <div className="absolute right-4 bottom-4 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => stepSlide(-1)}
+                  aria-label={locale === 'vi' ? 'Ảnh trước' : 'Previous photo'}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-alabaster/92 text-arabica backdrop-blur-md transition-colors hover:bg-brand-red hover:text-alabaster cursor-pointer"
+                >
+                  <ChevronLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stepSlide(1)}
+                  aria-label={locale === 'vi' ? 'Ảnh tiếp theo' : 'Next photo'}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-alabaster/92 text-arabica backdrop-blur-md transition-colors hover:bg-brand-red hover:text-alabaster cursor-pointer"
+                >
+                  <ChevronRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-4">
+              <p className="truncate font-sans text-[12.5px] text-umber">
+                {activeSlide.alt[locale]}
+              </p>
+              <span className="shrink-0 font-mono text-[11px] font-medium tabular-nums text-umber">
+                {String(slideIdx + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+              </span>
+            </div>
           </div>
 
           <div className="space-y-5 lg:col-span-5">

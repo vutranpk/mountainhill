@@ -5,7 +5,6 @@ import { UnchartedButton } from '../components/ui/UnchartedButton';
 import { HOTEL_FACILITIES, PHOTOS } from '../data/mountainhill';
 import type { BookingPackageId, BookingPrefill, Locale } from '../data/types';
 import coffeeHillPhoto from '../../images/vuon-caphe.webp';
-import dawnBalconyPhoto from '../../images/hero-2.webp';
 import aboutPhoto from '../../images/about.webp';
 
 interface ExperiencesPageProps {
@@ -47,7 +46,7 @@ const TOUR_DAYS: ItineraryDay[] = [
         { time: 'Evening', detail: 'Local Son La dinner & overnight stay at Mountain Hill' },
       ],
     },
-    photo: dawnBalconyPhoto,
+    photo: PHOTOS.heroHighlands.src,
   },
   {
     id: 'day-2',
@@ -72,7 +71,7 @@ const TOUR_DAYS: ItineraryDay[] = [
         { time: 'Evening', detail: 'Cultural dinner & second overnight on the hill' },
       ],
     },
-    photo: coffeeHillPhoto,
+    photo: PHOTOS.farmerBucket.src,
   },
   {
     id: 'day-3',
@@ -97,7 +96,7 @@ const TOUR_DAYS: ItineraryDay[] = [
         { time: 'Afternoon', detail: 'End of the 3D2N From Farm to Cup journey' },
       ],
     },
-    photo: PHOTOS.sunriseHills.src,
+    photo: PHOTOS.cloudSea.src,
   },
 ];
 

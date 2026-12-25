@@ -3,7 +3,7 @@ import type { ArticleBlock } from '../components/article/ArticleRichBlocks';
 import { PHOTOS } from './mountainhill';
 import aboutPhoto from '../../images/about.webp';
 import blossomPhoto from '../../images/CF075637_compressed.webp';
-import cloudPhoto from '../../images/hero-2.webp';
+import cloudPhoto from '../../images/web/7.webp';
 import coffeeHillPhoto from '../../images/vuon-caphe.webp';
 
 export interface ArticleSection {
