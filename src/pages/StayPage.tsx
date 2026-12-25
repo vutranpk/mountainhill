@@ -1,14 +1,112 @@
-import { Check } from 'lucide-react';
+import { useState } from 'react';
+import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PageShell } from '../components/layout/PageShell';
 import { RoomSpecs } from '../components/ui/RoomSpecs';
 import { UnchartedButton } from '../components/ui/UnchartedButton';
 import { PHOTOS, ROOM_TIERS, SITE_META } from '../data/mountainhill';
-import type { BookingPrefill, Locale } from '../data/types';
+import type { BookingPrefill, Locale, RoomTier } from '../data/types';
 
 interface StayPageProps {
   locale: Locale;
   bookingPrefill?: BookingPrefill;
   onOpenBooking: (prefill?: BookingPrefill) => void;
+}
+
+function getRoomSlides(tier: RoomTier) {
+  return tier.photoId === 'roomGarden'
+    ? [
+        PHOTOS.roomGarden,
+        PHOTOS.roomBalconyMorning,
+        PHOTOS.roomBalcony,
+        PHOTOS.roomBathroom,
+        PHOTOS.roomEntry,
+      ]
+    : [
+        PHOTOS[tier.photoId],
+        PHOTOS.roomBalcony,
+        PHOTOS.roomBalconyMorning,
+        PHOTOS.roomBathroom,
+        PHOTOS.roomEntry,
+      ];
+}
+
+function RoomPhotoSlider({
+  tier,
+  locale,
+  eager,
+  className = '',
+}: {
+  tier: RoomTier;
+  locale: Locale;
+  eager: boolean;
+  className?: string;
+}) {
+  const slides = getRoomSlides(tier);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const total = slides.length;
+  const activeSlide = slides[activeIdx] ?? slides[0];
+
+  const step = (delta: number) => {
+    setActiveIdx((prev) => (prev + delta + total) % total);
+  };
+
+  return (
+    <div className={`space-y-3 ${className}`}>
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-none bg-sand">
+        {slides.map((photo, idx) => {
+          const isShown = idx === activeIdx;
+          return (
+            <img
+              key={photo.id}
+              src={photo.src}
+              alt={isShown ? photo.alt[locale] : ''}
+              width={1600}
+              height={1200}
+              loading={eager && idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              aria-hidden={!isShown}
+              className={`absolute inset-0 h-full w-full object-cover object-center transition-[opacity,scale] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isShown ? 'scale-100 opacity-100' : 'scale-[1.03] opacity-0'
+              }`}
+            />
+          );
+        })}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-arabica-deep/55 to-transparent"
+        />
+
+        <div className="absolute right-4 bottom-4 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => step(-1)}
+            aria-label={locale === 'vi' ? 'Ảnh trước' : 'Previous photo'}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-alabaster/25 bg-arabica-deep/50 text-alabaster backdrop-blur-md transition-colors hover:border-brand-red hover:bg-brand-red cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => step(1)}
+            aria-label={locale === 'vi' ? 'Ảnh tiếp theo' : 'Next photo'}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-alabaster/25 bg-arabica-deep/50 text-alabaster backdrop-blur-md transition-colors hover:border-brand-red hover:bg-brand-red cursor-pointer"
+          >
+            <ChevronRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between gap-4">
+        <p className="truncate font-sans text-[12.5px] text-umber">
+          {activeSlide.alt[locale]}
+        </p>
+        <span className="shrink-0 font-mono text-[11px] font-medium tabular-nums text-umber">
+          {String(activeIdx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+        </span>
+      </div>
+    </div>
+  );
 }
 
 export function StayPage({ locale, bookingPrefill, onOpenBooking }: StayPageProps) {
@@ -29,7 +127,6 @@ export function StayPage({ locale, bookingPrefill, onOpenBooking }: StayPageProp
     >
       <div className="mx-auto max-w-[1400px] space-y-20 px-5 sm:px-8 lg:space-y-28 lg:px-10">
         {ROOM_TIERS.map((tier, idx) => {
-          const photo = PHOTOS[tier.photoId];
           const reverse = idx % 2 === 1;
 
           return (
@@ -37,21 +134,12 @@ export function StayPage({ locale, bookingPrefill, onOpenBooking }: StayPageProp
               key={tier.id}
               className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-16"
             >
-              <div
-                className={`relative aspect-[4/3] w-full overflow-hidden rounded-none bg-sand lg:col-span-7 ${
-                  reverse ? 'lg:order-2' : ''
-                }`}
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.alt[locale]}
-                  width={1600}
-                  height={1200}
-                  loading={idx === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  className="h-full w-full object-cover object-center"
-                />
-              </div>
+              <RoomPhotoSlider
+                tier={tier}
+                locale={locale}
+                eager={idx === 0}
+                className={`lg:col-span-7 ${reverse ? 'lg:order-2' : ''}`}
+              />
 
               <div className={`space-y-5 lg:col-span-5 ${reverse ? 'lg:order-1' : ''}`}>
                 <div className="space-y-2">
