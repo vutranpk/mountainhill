@@ -73,12 +73,22 @@ export function RoomDetailDialog({ room, locale, onClose, onReserve }: RoomDetai
 
   if (!renderedRoom) return null;
 
-  const slides = [
-    PHOTOS[renderedRoom.photoId],
-    PHOTOS.heroHighlands,
-    PHOTOS.pourOverCraft,
-    PHOTOS.sunriseHills,
-  ].filter((p, idx, arr) => p && arr.findIndex((x) => x?.id === p.id) === idx);
+  const slides =
+    renderedRoom.photoId === 'roomGarden'
+      ? [
+          PHOTOS.roomGarden,
+          PHOTOS.roomBalconyMorning,
+          PHOTOS.roomBalcony,
+          PHOTOS.roomBathroom,
+          PHOTOS.roomEntry,
+        ]
+      : [
+          PHOTOS[renderedRoom.photoId],
+          PHOTOS.roomBalcony,
+          PHOTOS.roomBalconyMorning,
+          PHOTOS.roomBathroom,
+          PHOTOS.roomEntry,
+        ];
 
   const safeIdx = activeIdx % slides.length;
   const activePhoto = slides[safeIdx];

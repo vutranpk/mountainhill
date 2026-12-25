@@ -18,31 +18,30 @@ interface GallerySpace {
 const LIGHTBOX_GALLERY: GallerySpace[] = [
   {
     id: 'balcony-mountain',
-    title: { vi: 'Ban công hướng núi', en: 'Mountain Balcony' },
+    title: { vi: 'Standard Double', en: 'Standard Double' },
     caption: {
-      vi: 'Cửa kính toàn phần mở thẳng ra sườn núi xanh và sương sớm mỗi sáng.',
-      en: 'Floor-to-ceiling glass opening straight onto emerald ridges and morning mist.',
+      vi: 'Giường lớn rộng rãi, bàn làm việc gỗ ấm và ban công nhìn thẳng ra đồi xanh.',
+      en: 'King bed, warm timber desk, and balcony opening straight onto green hills.',
     },
     photo: PHOTOS.villaForest,
-    imgClass: 'scale-[1.06] object-[center_62%]',
   },
   {
     id: 'garden-window',
-    title: { vi: 'Phòng hướng vườn', en: 'Garden View Suite' },
+    title: { vi: 'Standard Twin', en: 'Standard Twin' },
     caption: {
-      vi: 'Sàn gỗ ấm, cửa kính rộng đón trọn ánh sáng dịu và mảng xanh yên tĩnh.',
-      en: 'Warm timber floors and wide windows framing quiet garden greenery.',
+      vi: 'Hai giường đơn riêng biệt, cửa kính rộng đón trọn ánh sáng dịu và mảng xanh yên tĩnh.',
+      en: 'Two single beds and wide glass doors framing quiet hillside greenery.',
     },
     photo: PHOTOS.roomGarden,
   },
   {
     id: 'timber-balcony',
-    title: { vi: 'Ban công gỗ hướng đồi', en: 'Hillside Timber Balcony' },
+    title: { vi: 'Ban công riêng hướng đồi & hồ', en: 'Private Hillside Balcony' },
     caption: {
-      vi: 'Trần gỗ tự nhiên ấm cúng cùng ban công riêng nhìn xuống đồi xanh Chiềng Mung.',
-      en: 'Warm timber interiors with a private balcony overlooking Chieng Mung hills.',
+      vi: 'Ngồi nhâm nhi tách cà phê sáng nhìn mây mỏng trôi trên mặt hồ Chiềng Mung.',
+      en: 'Enjoy morning coffee watching soft mist drift over the Chieng Mung pond.',
     },
-    photo: PHOTOS.roomBalcony,
+    photo: PHOTOS.roomBalconyMorning,
   },
   {
     id: 'cloud-horizon',
@@ -189,9 +188,7 @@ export function RoomsShowcaseSection({ locale, onBookRoom }: RoomsShowcaseSectio
                       loading={idx === 0 ? 'eager' : 'lazy'}
                       decoding="async"
                       data-parallax-inner=""
-                      className={`h-full w-full object-cover will-change-transform ${
-                        idx === 0 ? 'scale-[1.14] object-[center_62%]' : 'scale-[1.12] object-center'
-                      }`}
+                      className="h-full w-full scale-[1.12] object-cover object-center will-change-transform"
                     />
                     <div
                       aria-hidden="true"

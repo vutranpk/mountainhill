@@ -49,11 +49,7 @@ export function StayPage({ locale, bookingPrefill, onOpenBooking }: StayPageProp
                   height={1200}
                   loading={idx === 0 ? 'eager' : 'lazy'}
                   decoding="async"
-                  className={`h-full w-full object-cover ${
-                    tier.photoId === 'villaForest'
-                      ? 'scale-[1.09] object-[center_62%]'
-                      : 'object-center'
-                  }`}
+                  className="h-full w-full object-cover object-center"
                 />
               </div>
 
@@ -118,6 +114,58 @@ export function StayPage({ locale, bookingPrefill, onOpenBooking }: StayPageProp
             </article>
           );
         })}
+
+        {/* Room Interiors & Balcony Gallery (real photos 15–18) */}
+        <section className="space-y-6 pt-2">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <h2 className="font-display text-[clamp(1.75rem,3vw,2.35rem)] font-bold tracking-[-0.02em] text-arabica">
+              {locale === 'vi' ? 'Không gian bên trong phòng' : 'Inside every room'}
+            </h2>
+            <p className="font-sans text-[13px] text-umber">
+              {locale === 'vi'
+                ? 'Ban công riêng nhìn ra hồ & đồi xanh, phòng tắm đứng và minibar tiện nghi.'
+                : 'Private hillside balcony, walk-in rain shower, and in-room minibar.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            {[
+              {
+                photo: PHOTOS.roomBalcony,
+                caption: { vi: 'Cửa kính & tầm nhìn sớm mai', en: 'Window & morning mist' },
+              },
+              {
+                photo: PHOTOS.roomBalconyMorning,
+                caption: { vi: 'Ban công riêng hướng đồi & hồ', en: 'Private hillside balcony' },
+              },
+              {
+                photo: PHOTOS.roomBathroom,
+                caption: { vi: 'Phòng tắm đứng ốp đá', en: 'Walk-in stone bathroom' },
+              },
+              {
+                photo: PHOTOS.roomEntry,
+                caption: { vi: 'Tủ áo, minibar & ấm nước', en: 'Wardrobe & minibar' },
+              },
+            ].map((item) => (
+              <figure key={item.photo.id} className="group space-y-2.5">
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-none bg-sand">
+                  <img
+                    src={item.photo.src}
+                    alt={item.photo.alt[locale]}
+                    width={1600}
+                    height={1200}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                  />
+                </div>
+                <figcaption className="font-sans text-[12.5px] font-medium text-umber">
+                  {item.caption[locale]}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
 
         {/* Official Room Rate Table (VAT & Service Charge Included) */}
         <section className="space-y-6 pt-4">

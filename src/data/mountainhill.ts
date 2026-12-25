@@ -11,43 +11,84 @@ import type {
   VerifiedPhoto,
 } from './types';
 
+import roomDoubleImg from '../../images/room-double.webp';
+import roomEntryImg from '../../images/room-entry.webp';
+import roomWindowViewImg from '../../images/room-window-view.webp';
+import roomBathroomImg from '../../images/room-bathroom.webp';
+import roomBalconyImg from '../../images/room-balcony.webp';
+import roomTwinImg from '../../images/room-twin.webp';
+
 /**
- * Verified Unsplash photography library (visually inspected & HTTP-200 verified).
- * IT / Marketing can swap URLs here with official Phuc Sinh Mountain Hill photos.
+ * Verified photography library.
+ * Room imagery (`villaForest`, `roomGarden`, `roomBalcony`, `roomBalconyMorning`, `roomBathroom`, `roomEntry`)
+ * uses official Phuc Sinh Mountain Hill WebP photos converted from `images/new/14–19.png` at full 1600×1200 resolution.
  */
 export const PHOTOS: Record<string, VerifiedPhoto> = {
   villaForest: {
     id: 'villaForest',
-    src: 'https://images.unsplash.com/photo-1641029489928-5a10dd458d72?auto=format&fit=crop&w=2000&q=82',
+    src: roomDoubleImg,
     alt: {
-      vi: 'Phòng nghỉ cửa kính lớn nhìn thẳng ra sườn núi xanh Sơn La',
-      en: 'Timber hotel room with floor-to-ceiling glass overlooking emerald mountain hills',
+      vi: 'Phòng Standard Double giường lớn với bàn làm việc dài và ban công hướng đồi cây xanh',
+      en: 'Standard Double room with king bed, timber desk, and balcony overlooking green hills',
     },
-    credit: 'Unsplash Architecture Archive',
-    sourceUrl: 'https://unsplash.com',
-    assetBrief: 'Ảnh phòng hướng núi đẹp nhất của khách sạn Phúc Sinh Mountain Hill.',
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh thực tế hạng phòng Standard Double (14.png).',
   },
   roomGarden: {
     id: 'roomGarden',
-    src: 'https://images.unsplash.com/photo-1742490467792-88d10ded88c5?auto=format&fit=crop&w=1600&q=80',
+    src: roomTwinImg,
     alt: {
-      vi: 'Phòng ngủ sàn gỗ ấm với cửa kính hướng vườn cây xanh',
-      en: 'Warm wood hotel room with full-height garden windows',
+      vi: 'Phòng Standard Twin hai giường đơn rộng thoáng, ban công kính hướng sườn đồi xanh',
+      en: 'Standard Twin room with two single beds and full-height balcony doors facing green hills',
     },
-    credit: 'Unsplash Architecture Archive',
-    sourceUrl: 'https://unsplash.com',
-    assetBrief: 'Ảnh phòng Garden View Twin thực tế.',
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh thực tế hạng phòng Standard Twin (19.png).',
   },
   roomBalcony: {
     id: 'roomBalcony',
-    src: 'https://images.unsplash.com/photo-1794413637037-2c036a563922?auto=format&fit=crop&w=1600&q=80',
+    src: roomWindowViewImg,
     alt: {
-      vi: 'Phòng gia đình trần gỗ mở ra ban công thung lũng núi',
-      en: 'Warm wood family room opening onto a mountain valley balcony',
+      vi: 'Khung cửa kính mở ra ban công nhìn thẳng xuống hồ nước và sương sớm trên đồi Chiềng Mung',
+      en: 'Sliding glass balcony doors opening onto morning mist over the pond and Chieng Mung hills',
     },
-    credit: 'Shoham Avisrur / Unsplash',
-    sourceUrl: 'https://unsplash.com',
-    assetBrief: 'Ảnh phòng Highland Family Room có ban công.',
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh thực tế tầm nhìn cửa kính & ban công phòng nghỉ (16.png).',
+  },
+  roomBalconyMorning: {
+    id: 'roomBalconyMorning',
+    src: roomBalconyImg,
+    alt: {
+      vi: 'Góc ban công riêng với bàn trà gỗ, hai ghế thư giãn nhìn ra hồ và núi phủ sương',
+      en: 'Private balcony seating with wooden coffee table overlooking misty hills and pond',
+    },
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh thực tế ban công riêng phòng nghỉ (18.png).',
+  },
+  roomBathroom: {
+    id: 'roomBathroom',
+    src: roomBathroomImg,
+    alt: {
+      vi: 'Phòng tắm hiện đại ốp đá xám, lavabo đá marble và buồng tắm đứng vách kính',
+      en: 'Modern stone-tiled bathroom with marble vanity and walk-in glass rain shower',
+    },
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh thực tế phòng tắm riêng (17.png).',
+  },
+  roomEntry: {
+    id: 'roomEntry',
+    src: roomEntryImg,
+    alt: {
+      vi: 'Sảnh vào phòng nghỉ gọn gàng với tủ gỗ, minibar, ấm siêu tốc và ghế nghỉ mặt đá',
+      en: 'Room entryway with wooden wardrobe, minibar, electric kettle, and marble bench',
+    },
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh thực tế khu vực tủ áo & minibar trong phòng (15.png).',
   },
   heroHighlands: {
     id: 'heroHighlands',
