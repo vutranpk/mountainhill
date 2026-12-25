@@ -77,7 +77,7 @@ export function AboutPage({ locale, bookingPrefill, onOpenBooking }: AboutPagePr
                   type="button"
                   onClick={() => stepSlide(-1)}
                   aria-label={locale === 'vi' ? 'Ảnh trước' : 'Previous photo'}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-alabaster/92 text-arabica backdrop-blur-md transition-colors hover:bg-brand-red hover:text-alabaster cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-alabaster/25 bg-arabica-deep/50 text-alabaster backdrop-blur-md transition-colors hover:border-brand-red hover:bg-brand-red cursor-pointer"
                 >
                   <ChevronLeft className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                 </button>
@@ -85,7 +85,7 @@ export function AboutPage({ locale, bookingPrefill, onOpenBooking }: AboutPagePr
                   type="button"
                   onClick={() => stepSlide(1)}
                   aria-label={locale === 'vi' ? 'Ảnh tiếp theo' : 'Next photo'}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-alabaster/92 text-arabica backdrop-blur-md transition-colors hover:bg-brand-red hover:text-alabaster cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-alabaster/25 bg-arabica-deep/50 text-alabaster backdrop-blur-md transition-colors hover:border-brand-red hover:bg-brand-red cursor-pointer"
                 >
                   <ChevronRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                 </button>
