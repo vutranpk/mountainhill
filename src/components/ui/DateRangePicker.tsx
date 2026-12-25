@@ -223,7 +223,7 @@ export function DateRangePicker({ checkIn, checkOut, onChange, locale }: DateRan
   );
 
   return (
-    <div ref={rootRef} className="relative w-full">
+    <div ref={rootRef} data-cursor-theme="light" className="relative w-full">
       <button
         type="button"
         aria-expanded={open}

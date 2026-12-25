@@ -641,6 +641,7 @@ export function ExperiencesPage({ locale, bookingPrefill, onOpenBooking }: Exper
         <div
           ref={carouselRef}
           data-cursor-type="drag"
+          data-cursor-label={locale === 'vi' ? 'KÉO' : 'DRAG'}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerEnd}

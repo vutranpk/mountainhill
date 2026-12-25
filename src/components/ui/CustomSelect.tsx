@@ -90,7 +90,7 @@ export function CustomSelect({
     direction === 'up' ? 'bottom-full mb-2 origin-bottom' : 'top-full mt-2 origin-top';
 
   return (
-    <div ref={rootRef} className={`relative w-full ${className}`.trim()}>
+    <div ref={rootRef} data-cursor-theme="light" className={`relative w-full ${className}`.trim()}>
       <button
         type="button"
         aria-haspopup="listbox"
