@@ -3,7 +3,6 @@ import type { ArticleBlock } from '../components/article/ArticleRichBlocks';
 import { PHOTOS } from './mountainhill';
 import aboutPhoto from '../../images/about.webp';
 import blossomPhoto from '../../images/CF075637_compressed.webp';
-import cloudPhoto from '../../images/web/7.webp';
 import coffeeHillPhoto from '../../images/vuon-caphe.webp';
 
 export interface ArticleSection {
@@ -108,10 +107,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       vi: 'Từ mùa mây sớm, hoa cà phê trắng tháng 3–5 đến tiết trời se lạnh cuối năm, mỗi mùa một nhịp rất riêng.',
       en: 'From crisp dawn cloud seas and March–May coffee blossoms to cool year-end retreats, every season has its rhythm.',
     },
-    photo: cloudPhoto,
+    photo: PHOTOS.sunriseHills.src,
     photoAlt: {
-      vi: 'Biển mây sớm nhìn từ ban công phòng Mountain Hill',
-      en: 'Sea of clouds at sunrise from the Mountain Hill balcony',
+      vi: 'Bình minh vàng rọi xuống đồi cà phê và sương sớm Sơn La',
+      en: 'Golden sunrise breaking across misty Son La coffee hills',
     },
     sections: [
       {
@@ -340,10 +339,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       vi: 'Tổng hợp đầy đủ các thành phần chữ, tiêu đề H2/H3/H4, trích dẫn, ghi chú, danh sách, bảng thông số và bố cục hình ảnh để biên tập viên sử dụng đồng bộ.',
       en: 'Complete reference of headings (H2/H3/H4), inline text styles, quotes, callouts, lists, facts, and photo layouts ready for future writers.',
     },
-    photo: cloudPhoto,
+    photo: PHOTOS.hotelGardenWalk.src,
     photoAlt: {
-      vi: 'Ban công đón biển mây sớm tại Phúc Sinh Mountain Hill',
-      en: 'Morning sea of clouds from a balcony at Phuc Sinh Mountain Hill',
+      vi: 'Lối dạo sân vườn rợp bóng cây dẫn tới khu kính K Coffee',
+      en: 'Shaded garden stone path leading to the glass-walled K Coffee lounge',
     },
     sections: [
       {
@@ -562,10 +561,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       vi: 'Từ tháng 9 đến tháng 12, thung lũng dưới hiên Mountain Hill thường đón biển mây dày và ánh nắng đầu ngày rất dịu.',
       en: 'From September to December, the valley below Mountain Hill often wakes beneath a calm sea of clouds.',
     },
-    photo: PHOTOS.cloudSea.src,
+    photo: PHOTOS.balconyCloudsWide.src,
     photoAlt: {
-      vi: 'Biển mây sớm trải dài qua thung lũng Chiềng Mung',
-      en: 'Morning cloud sea drifting across Chieng Mung valley',
+      vi: 'Biển mây trắng bồng bềnh nhìn thẳng từ ban công phòng nghỉ',
+      en: 'Sea of white clouds drifting right past a hotel room balcony at dawn',
     },
     sections: [
       {
@@ -608,10 +607,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       vi: 'Thưởng thức dòng Arabica Blue Sơn La pha thủ công pour-over (V60), thử nếm hương vị bản địa và chọn quà mang về.',
       en: 'Taste handcrafted Arabica Blue Son La pour-over (V60), explore local flavor notes, and pick coffee gifts to take home.',
     },
-    photo: PHOTOS.pourOverCraft.src,
+    photo: PHOTOS.espressoCrema.src,
     photoAlt: {
-      vi: 'Pha chế cà phê pour-over V60 tại K Coffee Mountain Hill',
-      en: 'Handcrafted V60 pour-over brewing at K Coffee Mountain Hill',
+      vi: 'Không gian bàn gỗ dài ấm cúng bên trong K Coffee Mountain Hill',
+      en: 'Warm long timber table inside K Coffee Mountain Hill',
     },
     sections: [
       {
@@ -654,10 +653,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       vi: 'Từ bữa sáng ấm áp đến bữa tối đậm vị vùng cao và không gian BBQ ngoài trời trang bị đầy đủ, hỗ trợ cả khách tự túc.',
       en: 'From quiet breakfasts to regional Son La dinners and an equipped evening garden BBQ open to self-catering guests.',
     },
-    photo: PHOTOS.sunriseHills.src,
+    photo: PHOTOS.hotelStiltHouse.src,
     photoAlt: {
-      vi: 'Không gian đồi núi thoáng đãng quanh sân vườn Mountain Hill',
-      en: 'Open hillside garden atmosphere at Mountain Hill',
+      vi: 'Nhà sàn gỗ truyền thống liền kề khách sạn giữa đồi xanh',
+      en: 'Traditional wooden stilt house dining beside the hotel framed by green hills',
     },
     sections: [
       {

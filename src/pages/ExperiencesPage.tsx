@@ -5,7 +5,6 @@ import { UnchartedButton } from '../components/ui/UnchartedButton';
 import { HOTEL_FACILITIES, PHOTOS } from '../data/mountainhill';
 import type { BookingPackageId, BookingPrefill, Locale } from '../data/types';
 import coffeeHillPhoto from '../../images/vuon-caphe.webp';
-import aboutPhoto from '../../images/about.webp';
 
 interface ExperiencesPageProps {
   locale: Locale;
@@ -142,10 +141,10 @@ const SHORTER_TOURS: ShorterTour[] = [
       vi: 'Tham quan vườn cà phê, thu hái theo mùa, tìm hiểu quy trình chế biến và thưởng thức cà phê.',
       en: 'Orchard walk, seasonal cherry picking, processing overview, and fresh coffee tasting.',
     },
-    photo: aboutPhoto,
+    photo: PHOTOS.coffeePathRidge.src,
     alt: {
-      vi: 'Khách tham quan vườn cà phê Phúc Sinh Mountain Hill',
-      en: 'Guests visiting the Phuc Sinh Mountain Hill coffee garden',
+      vi: 'Lối mòn đất đỏ xuyên qua đồi cà phê chín Sơn La',
+      en: 'Red dirt trail winding through ripe Son La coffee hills',
     },
   },
   {
@@ -159,10 +158,10 @@ const SHORTER_TOURS: ShorterTour[] = [
       vi: 'Vườn thực nghiệm, trải nghiệm rang xay, thu hái theo mùa, văn hóa và ẩm thực bản địa.',
       en: 'Experimental farm, roasting workshop, seasonal picking, local culture, and dining.',
     },
-    photo: PHOTOS.redCherries.src,
+    photo: PHOTOS.harvestDrone.src,
     alt: {
-      vi: 'Quả cà phê chín đỏ mùa thu hoạch Sơn La',
-      en: 'Ripe red coffee cherries in Son La harvest season',
+      vi: 'Góc nhìn từ trên cao hoạt động thu hái cà phê tại vườn',
+      en: 'Overhead view of seasonal coffee cherry picking in the orchard',
     },
   },
   {
@@ -176,10 +175,10 @@ const SHORTER_TOURS: ShorterTour[] = [
       vi: 'Ngày 1: nhà máy, vườn thực nghiệm, Coffee Show, ăn tối & lưu trú. Ngày 2: văn hóa & ẩm thực.',
       en: 'Day 1: mill, farm, Coffee Show, dinner & stay. Day 2: local culture & dining.',
     },
-    photo: PHOTOS.cloudSea.src,
+    photo: PHOTOS.balconyCloudsWide.src,
     alt: {
-      vi: 'Biển mây sớm trên thung lũng Chiềng Mung',
-      en: 'Morning sea of clouds over Chieng Mung valley',
+      vi: 'Biển mây sớm nhìn thẳng từ ban công phòng nghỉ',
+      en: 'Morning sea of clouds viewed straight from a room balcony',
     },
   },
 ];
