@@ -161,6 +161,15 @@ export function ArticleDetailPage({
               <button
                 type="button"
                 onClick={handleCopyLink}
+                data-cursor-label={
+                  copied
+                    ? locale === 'vi'
+                      ? 'ĐÃ CHÉP'
+                      : 'COPIED'
+                    : locale === 'vi'
+                      ? 'CHÉP'
+                      : 'COPY'
+                }
                 aria-label={
                   copied
                     ? locale === 'vi'

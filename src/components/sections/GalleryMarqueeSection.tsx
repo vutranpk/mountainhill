@@ -211,6 +211,7 @@ function MarqueeRow({
     <div
       ref={viewportRef}
       role="region"
+      data-cursor-type="drag"
       aria-label={locale === 'vi' ? 'Kéo ngang để xem thêm ảnh' : 'Drag horizontally to browse gallery photos'}
       onPointerEnter={(event) => {
         if (event.pointerType === 'mouse') isHoveredRef.current = true;
