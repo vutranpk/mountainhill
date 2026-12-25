@@ -18,6 +18,7 @@ interface FloatingNavProps {
 type HeaderSurface = 'hero-top' | 'light';
 
 const NAV_PREVIEW_PHOTO: Record<string, string> = {
+  home: 'pourOverCraft',
   stay: 'villaForest',
   experiences: 'farmerBucket',
   explore: 'cloudSea',
