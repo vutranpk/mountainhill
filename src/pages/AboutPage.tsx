@@ -13,10 +13,10 @@ interface AboutPageProps {
 }
 
 const ABOUT_HOTEL_SLIDES = [
+  PHOTOS.hotelPalmEntrance,
   PHOTOS.hotelFacade,
   PHOTOS.hotelGardenWalk,
   PHOTOS.hotelStiltHouse,
-  PHOTOS.hotelPalmEntrance,
   PHOTOS.hotelCorridor,
   PHOTOS.kCoffeeTerrace,
   PHOTOS.espressoCrema,
