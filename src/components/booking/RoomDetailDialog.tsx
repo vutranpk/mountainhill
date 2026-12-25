@@ -249,9 +249,6 @@ export function RoomDetailDialog({ room, locale, onClose, onReserve }: RoomDetai
             <p className="font-sans text-[14.5px] leading-[1.62] text-umber">
               {renderedRoom.summary[locale]}
             </p>
-            <p className="font-sans text-[12.5px] leading-[1.5] text-umber/85">
-              {renderedRoom.policies[locale]}
-            </p>
           </div>
 
           {/* Shared Architectural 4-Column Spec Grid (includes single top/bottom hairline) */}
