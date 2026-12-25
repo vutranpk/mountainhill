@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { FloatingNav } from './components/layout/FloatingNav';
 import { SmoothScroll } from './components/layout/SmoothScroll';
@@ -15,6 +15,7 @@ import { StatementSection } from './components/sections/StatementSection';
 import { StickyLedgerSection } from './components/sections/StickyLedgerSection';
 import { TrailRouteSection } from './components/sections/TrailRouteSection';
 import { useRoute } from './hooks/useRoute';
+import { useSeo } from './hooks/useSeo';
 import type { BookingPrefill, Locale } from './data/types';
 
 const StayPage = lazy(() => import('./pages/StayPage').then((m) => ({ default: m.StayPage })));
@@ -73,9 +74,7 @@ export function App() {
     roomTierId: 'mountain-double',
   });
 
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
+  useSeo(route, slug, locale);
 
   const handleOpenBooking = (prefill: BookingPrefill = { mode: 'room', roomTierId: 'mountain-double' }) => {
     setBookingPrefill(prefill);
