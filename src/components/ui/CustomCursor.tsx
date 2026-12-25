@@ -12,55 +12,37 @@ function parseRgb(color: string): [number, number, number, number] | null {
 }
 
 /**
- * Checks whether the surface immediately under the pointer is dark or brand-red,
- * so the dot smoothly flips between brand-red (on light/white) and alabaster white (on dark/red).
+ * Checks whether the pointer is inside a large full-bleed dark/photo region
+ * (Hero, Menu, Footer, Facilities) — intentionally ignoring small buttons so
+ * the cursor never flashes solid white and creates a "cutout" edge on buttons.
  */
-function isDarkOrRedSurface(el: Element | null): boolean {
+function isDarkBackdropSection(el: Element | null): boolean {
   if (!el) return false;
-
-  // Explicit dark/photo regions in Mountain Hill layout
   if (el.closest('[data-cursor-theme="dark"]')) return true;
+  if (el.closest('#top, #facilities, #contact-section, footer')) return true;
 
-  let node: Element | null = el;
-  while (node && node !== document.documentElement) {
-    // Elements inside an open modal dialog's dark backdrop / menu
-    if (node.tagName === 'DIALOG' && node.id !== 'room-detail-dialog') {
-      const style = window.getComputedStyle(node);
-      const parsed = parseRgb(style.backgroundColor);
-      if (parsed && parsed[3] > 0.35) {
-        const lum = 0.299 * parsed[0] + 0.587 * parsed[1] + 0.114 * parsed[2];
-        return lum < 135 || (parsed[0] > 165 && parsed[1] < 80 && parsed[2] < 90);
-      }
+  // Full-screen Menu dialog has a dark navy canvas
+  const dialog = el.closest('dialog');
+  if (dialog && dialog.id !== 'room-detail-dialog') {
+    const parsed = parseRgb(window.getComputedStyle(dialog).backgroundColor);
+    if (parsed && parsed[3] > 0.35) {
+      return 0.299 * parsed[0] + 0.587 * parsed[1] + 0.114 * parsed[2] < 135;
     }
-
-    const bg = window.getComputedStyle(node).backgroundColor;
-    const rgba = parseRgb(bg);
-    if (rgba && rgba[3] > 0.35) {
-      const [r, g, b] = rgba;
-      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-      const isRed = r > 165 && g < 80 && b < 90;
-      return lum < 135 || isRed;
-    }
-
-    node = node.parentElement;
   }
 
-  // Fallback for transparent areas over full-bleed photo sections (Hero, Footer, Facilities)
-  if (el.closest('#top, #facilities, #contact-section, footer')) return true;
   return false;
 }
 
 /**
- * 60fps Brand-Red Custom Cursor with Smart Surface Inversion & Contextual Modes:
- * - True brand-red (`bg-brand-red text-alabaster`) on light/white surfaces.
- * - Automatically flips to alabaster white (`bg-alabaster text-brand-red`) over dark/red surfaces
- *   (Hero, Menu, Footer, dark/red buttons).
- * - Contextual modes:
- *   - `data-cursor-label`: 68px badge (`VIEW`/`XEM`, `READ`/`ĐỌC`, `COPY`/`COPIED`)
- *   - `data-cursor-type="drag"`: 68px badge with bidirectional arrow icon (`MoveHorizontal`)
+ * 60fps Brand-Red Custom Cursor with Hollow Ring on Interactive Controls:
+ * - Light surfaces: crisp brand-red dot (`bg-brand-red`)
+ * - Full-bleed dark sections (Hero, Menu, Footer, Facilities): clean alabaster dot
+ * - Interactive controls (`a, button, select, summary`): hollow ring (never cuts out button edges or hides text)
+ * - Contextual badges:
+ *   - `data-cursor-label`: 68px brand-red badge (`VIEW`/`XEM`, `READ`/`ĐỌC`, `COPY`/`COPIED`)
+ *   - `data-cursor-type="drag"`: 68px brand-red badge with `MoveHorizontal` (`← →`)
  *   - external links (`target="_blank"`, `tel:`, `mailto:`): compact badge with `ArrowUpRight`
- *   - form fields (`input`, `textarea`, `select`): thin vertical text caret (`|`)
- *   - interactive elements (`a, button, summary, [role="button"]`): subtle scale pulse
+ *   - form fields (`input`, `textarea`): thin vertical text caret (`|`)
  * - Promotes to Top Layer (`popover="manual"`) only while a modal `<dialog>` is open.
  */
 export function CustomCursor() {
@@ -108,7 +90,7 @@ export function CustomCursor() {
         nextMode = 'interactive';
       }
 
-      const nextInverted = isDarkOrRedSurface(el);
+      const nextInverted = isDarkBackdropSection(el);
 
       if (nextLabel !== activeLabel) {
         activeLabel = nextLabel;
@@ -267,18 +249,19 @@ export function CustomCursor() {
   if (prefersReducedMotion || typeof document === 'undefined') return null;
 
   const isExpanded = mode === 'label' || mode === 'drag';
-  // Expanded action badges stay brand-red for strong focal clarity unless directly over a dark/red button
-  const useInvertedColors = mode === 'external' || mode === 'interactive' || mode === 'default'
-    ? inverted
-    : false;
 
-  const colorClasses = useInvertedColors
-    ? 'bg-alabaster text-brand-red'
-    : 'bg-brand-red text-alabaster';
-
-  const shapeClasses = mode === 'input'
-    ? `h-6 w-[2.5px] rounded-full ${inverted ? 'bg-alabaster' : 'bg-brand-red'}`
-    : `h-[68px] w-[68px] rounded-full ${colorClasses}`;
+  const shapeClasses =
+    mode === 'input'
+      ? `h-6 w-[2.5px] rounded-full ${inverted ? 'bg-alabaster' : 'bg-brand-red'}`
+      : mode === 'interactive'
+        ? `h-[68px] w-[68px] rounded-full bg-transparent border-[2px] ${
+            inverted ? 'border-alabaster/90' : 'border-brand-red'
+          }`
+        : isExpanded || mode === 'external'
+          ? 'h-[68px] w-[68px] rounded-full bg-brand-red text-alabaster'
+          : `h-[68px] w-[68px] rounded-full ${
+              inverted ? 'bg-alabaster/90 text-brand-red' : 'bg-brand-red text-alabaster'
+            }`;
 
   const scaleClass = !active
     ? 'scale-[0.3] opacity-0'
@@ -294,8 +277,8 @@ export function CustomCursor() {
             : 'scale-[0.68] opacity-100'
           : mode === 'interactive'
             ? pressed
-              ? 'scale-[0.42] opacity-100'
-              : 'scale-[0.52] opacity-100'
+              ? 'scale-[0.44] opacity-100'
+              : 'scale-[0.58] opacity-100'
             : pressed
               ? 'scale-[0.24] opacity-100'
               : 'scale-[0.3] opacity-100';
