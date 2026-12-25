@@ -134,6 +134,7 @@ export function ArticleDetailPage({
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
                 target="_blank"
                 rel="noreferrer"
+                data-cursor-subtle=""
                 aria-label={locale === 'vi' ? 'Chia sẻ Facebook' : 'Share on Facebook'}
                 title="Facebook"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full text-arabica/75 transition-colors hover:bg-sand hover:text-arabica"
@@ -144,6 +145,7 @@ export function ArticleDetailPage({
                 href={`https://zalo.me/share?url=${encodedUrl}`}
                 target="_blank"
                 rel="noreferrer"
+                data-cursor-subtle=""
                 aria-label={locale === 'vi' ? 'Chia sẻ Zalo' : 'Share on Zalo'}
                 title="Zalo"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full text-arabica/75 transition-colors hover:bg-sand hover:text-arabica"

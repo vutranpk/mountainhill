@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 
-type CursorMode = 'default' | 'solid-button' | 'label' | 'external' | 'input';
+type CursorMode = 'default' | 'solid-button' | 'disabled' | 'label' | 'external' | 'input' | 'iframe';
 
 const IDLE_DELAY_MS = 2500;
 
@@ -15,7 +15,7 @@ function parseRgb(color: string): [number, number, number, number] | null {
 
 /**
  * Checks whether the pointer sits over a large full-bleed dark/photo region
- * (Hero, Menu, Footer, Facilities) — never over light form fields, dropdowns, or calendars.
+ * (Hero, Menu, Footer, Facilities) — never over light form fields, dropdowns, calendars, or light modals.
  */
 function isDarkBackdropSection(el: Element | null): boolean {
   if (!el) return false;
@@ -51,12 +51,7 @@ function isDarkBackdropSection(el: Element | null): boolean {
 function isSolidActionButton(el: Element | null): boolean {
   if (!el) return false;
 
-  // Never treat form controls, dropdown menus, calendar popovers, or FAQ toggles as solid-button hide targets
-  if (
-    el.closest(
-      '[data-cursor-theme="light"], [role="listbox"], [role="option"], summary'
-    )
-  ) {
+  if (el.closest('[data-cursor-theme="light"], [role="listbox"], [role="option"], summary')) {
     return false;
   }
 
@@ -70,13 +65,17 @@ function isSolidActionButton(el: Element | null): boolean {
 
 /**
  * 60fps Clean Editorial Brand-Red Custom Cursor:
+ * - Cached hit-target check (only calls `getComputedStyle` when hovered element changes).
+ * - Smooth GPU-only crossfade & scale morphing (zero width/height jumps, no ring/stretch).
  * - Default: crisp brand-red circle (alabaster on full-bleed dark Hero/Menu/Footer/Facilities).
- * - Solid filled buttons: smoothly fades & shrinks out so the button's own hover state shines cleanly.
- * - Text links, FAQ summaries, dropdowns & calendars: cursor stays clearly visible (brand-red on light surfaces).
+ * - Solid filled buttons: smoothly fades out so the button's own hover state shines cleanly.
+ * - Text links, FAQ summaries, dropdowns & calendars: cursor stays clearly visible.
+ * - Disabled controls & past calendar dates: dims cleanly (`opacity-25`).
  * - Form inputs (`input`, `textarea`): crisp brand-red vertical caret (`|`).
  * - Contextual badges (`VIEW`/`XEM`, `READ`/`ĐỌC`, `DRAG`/`KÉO`, `COPY`/`COPIED`): 68px brand-red circle.
- * - External links (`target="_blank"`, `tel:`, `mailto:`): compact brand-red badge with `ArrowUpRight`.
- * - Idle fade: gently dims after 2.5s of stillness while reading.
+ * - External `target="_blank"` text links (excluding small icon share buttons): refined `ArrowUpRight` badge.
+ * - `<iframe>` (Google Maps): hides custom cursor so native map pan/zoom cursor takes over seamlessly.
+ * - Captures inner modal scrolls (`capture: true`) and hides during keyboard `Tab` navigation.
  * - Promotes to browser Top Layer (`popover="manual"`) only while a modal `<dialog>` is open.
  */
 export function CustomCursor() {
@@ -111,6 +110,7 @@ export function CustomCursor() {
     let rafId = 0;
     let scrollCheckRaf = 0;
     let idleTimer = 0;
+    let lastHitEl: Element | null = null;
     let activeLabel: string | null = null;
     let activeMode: CursorMode = 'default';
     let activeInverted = false;
@@ -124,16 +124,45 @@ export function CustomCursor() {
       }, IDLE_DELAY_MS);
     };
 
-    const updateHitTarget = (el: Element | null) => {
+    const updateHitTarget = (el: Element | null, force = false) => {
+      if (!force && el === lastHitEl) {
+        if (!rafId && isInside) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+        return;
+      }
+      lastHitEl = el;
+
+      if (el?.closest('iframe')) {
+        activeMode = 'iframe';
+        activeLabel = null;
+        setMode('iframe');
+        setLabel(null);
+        return;
+      }
+
       const labelHit = el?.closest<HTMLElement>('[data-cursor-label]');
       const nextLabel = labelHit?.getAttribute('data-cursor-label') ?? null;
 
       let nextMode: CursorMode = 'default';
       if (nextLabel) {
         nextMode = 'label';
-      } else if (el?.closest('input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), textarea')) {
+      } else if (
+        el?.closest(
+          'button:disabled, input:disabled, textarea:disabled, select:disabled, [aria-disabled="true"]'
+        )
+      ) {
+        nextMode = 'disabled';
+      } else if (
+        el?.closest(
+          'input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), textarea'
+        )
+      ) {
         nextMode = 'input';
-      } else if (el?.closest('a[target="_blank"], a[href^="mailto:"], a[href^="tel:"]')) {
+      } else if (
+        el?.closest('a[target="_blank"]:not([data-cursor-subtle])') &&
+        !el?.closest('[data-cursor-theme="light"]')
+      ) {
         nextMode = 'external';
       } else if (isSolidActionButton(el)) {
         nextMode = 'solid-button';
@@ -208,9 +237,12 @@ export function CustomCursor() {
     const onUp = (e: PointerEvent) => {
       if (e.pointerType === 'mouse') {
         setPressed(false);
+        // Double rAF so dynamic React state updates (e.g. COPY -> COPIED) reflect immediately
         window.requestAnimationFrame(() => {
-          const under = document.elementFromPoint(lastClientX, lastClientY);
-          updateHitTarget(under);
+          window.requestAnimationFrame(() => {
+            const under = document.elementFromPoint(lastClientX, lastClientY);
+            updateHitTarget(under, true);
+          });
         });
       }
     };
@@ -220,13 +252,21 @@ export function CustomCursor() {
       scrollCheckRaf = window.requestAnimationFrame(() => {
         scrollCheckRaf = 0;
         const under = document.elementFromPoint(lastClientX, lastClientY);
-        updateHitTarget(under);
+        updateHitTarget(under, true);
       });
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Tab' && isInside) {
+        isInside = false;
+        setActive(false);
+      }
     };
 
     const onLeaveWindow = () => {
       if (idleTimer) window.clearTimeout(idleTimer);
       setIdle(false);
+      lastHitEl = null;
       if (isInside) {
         isInside = false;
         setActive(false);
@@ -288,7 +328,8 @@ export function CustomCursor() {
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown, { passive: true });
     window.addEventListener('pointerup', onUp, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    window.addEventListener('keydown', onKeyDown, { passive: true });
     document.addEventListener('pointerleave', onLeaveWindow);
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
@@ -298,7 +339,8 @@ export function CustomCursor() {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointerup', onUp);
-      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', onScroll, { capture: true });
+      window.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('pointerleave', onLeaveWindow);
     };
   }, [prefersReducedMotion]);
@@ -308,6 +350,7 @@ export function CustomCursor() {
   const isLabel = mode === 'label';
   const isExternal = mode === 'external';
   const isInput = mode === 'input';
+  const isHidden = !active || mode === 'solid-button' || isInput || mode === 'iframe';
 
   const circleColorClass =
     isLabel || isExternal
@@ -316,25 +359,25 @@ export function CustomCursor() {
         ? 'bg-alabaster/92 text-brand-red'
         : 'bg-brand-red text-alabaster';
 
-  const circleScaleClass =
-    !active || mode === 'solid-button' || isInput
-      ? 'scale-0 opacity-0'
+  const circleScaleClass = isHidden
+    ? 'scale-0 opacity-0'
+    : mode === 'disabled'
+      ? 'scale-[0.2] opacity-25'
       : isLabel
         ? pressed
           ? 'scale-[0.86] opacity-100'
           : 'scale-100 opacity-100'
         : isExternal
           ? pressed
-            ? 'scale-[0.58] opacity-100'
-            : 'scale-[0.68] opacity-100'
+            ? 'scale-[0.46] opacity-100'
+            : 'scale-[0.54] opacity-100'
           : pressed
             ? 'scale-[0.22] opacity-100'
             : idle
               ? 'scale-[0.26] opacity-55'
               : 'scale-[0.3] opacity-100';
 
-  const caretClass =
-    active && isInput ? 'scale-y-100 opacity-100' : 'scale-y-50 opacity-0';
+  const caretClass = active && isInput ? 'scale-y-100 opacity-100' : 'scale-y-50 opacity-0';
 
   return createPortal(
     <div
@@ -357,7 +400,7 @@ export function CustomCursor() {
           {displayLabel}
         </span>
 
-        {/* External Link Icon Layer */}
+        {/* Refined External Link Icon Layer */}
         <ArrowUpRight
           className={`pointer-events-none absolute h-6 w-6 transition-[opacity,scale] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isExternal ? 'scale-100 opacity-100' : 'scale-50 opacity-0'

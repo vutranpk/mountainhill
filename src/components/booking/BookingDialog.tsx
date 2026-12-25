@@ -160,6 +160,7 @@ export function BookingDialog({ open, locale, prefill, onClose }: BookingDialogP
   return (
     <dialog
       ref={dialogRef}
+      data-cursor-theme="light"
       aria-labelledby={titleId}
       onClose={onClose}
       onPointerDown={(e) => {
