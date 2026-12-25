@@ -21,7 +21,7 @@ import coffeePathRidgeImg from '../../images/web/1.webp';
 import coffeeBlossomImg from '../../images/web/2.webp';
 import aerialHillsRiverImg from '../../images/web/3.webp';
 import harvestDroneImg from '../../images/web/4.webp';
-import hotelDawnExteriorImg from '../../images/web/5.webp';
+import hotelDawnExteriorImg from '../../images/hero1-full.webp';
 import thaiHarvestImg from '../../images/web/6.webp';
 import balconyMistWideImg from '../../images/web/7.webp';
 import balconyCloudsWideImg from '../../images/web/8.webp';
