@@ -17,6 +17,26 @@ import roomWindowViewImg from '../../images/room-window-view.webp';
 import roomBathroomImg from '../../images/room-bathroom.webp';
 import roomBalconyImg from '../../images/room-balcony.webp';
 import roomTwinImg from '../../images/room-twin.webp';
+import coffeePathRidgeImg from '../../images/web/1.webp';
+import coffeeBlossomImg from '../../images/web/2.webp';
+import aerialHillsRiverImg from '../../images/web/3.webp';
+import harvestDroneImg from '../../images/web/4.webp';
+import hotelDawnExteriorImg from '../../images/web/5.webp';
+import thaiHarvestImg from '../../images/web/6.webp';
+import balconyMistWideImg from '../../images/web/7.webp';
+import balconyCloudsWideImg from '../../images/web/8.webp';
+import ripeCherriesImg from '../../images/web/9.webp';
+import hotelEntranceWideImg from '../../images/web/10.webp';
+import sunriseCherriesImg from '../../images/web/11.webp';
+import cloudRidgeCoupleImg from '../../images/web/12.webp';
+import campfireNightImg from '../../images/web/13.webp';
+import hotelFacadeImg from '../../images/web/20.webp';
+import hotelGardenWalkImg from '../../images/web/21.webp';
+import hotelStiltHouseImg from '../../images/web/22.webp';
+import hotelPalmEntranceImg from '../../images/web/23.webp';
+import hotelCorridorImg from '../../images/web/24.webp';
+import kCoffeeTerraceImg from '../../images/web/25.webp';
+import kCoffeeInteriorImg from '../../images/web/26.webp';
 
 /**
  * Verified photography library.
@@ -92,102 +112,223 @@ export const PHOTOS: Record<string, VerifiedPhoto> = {
   },
   heroHighlands: {
     id: 'heroHighlands',
-    src: 'https://images.unsplash.com/photo-1775151188990-6f268b53ecb9?auto=format&fit=crop&w=1800&q=80',
+    src: aerialHillsRiverImg,
     alt: {
-      vi: 'Đồi xanh phủ sương sớm quanh khuôn viên khách sạn vùng cao',
-      en: 'Misty emerald hills surrounding the highland hotel grounds',
+      vi: 'Toàn cảnh đồi cà phê xanh, mặt sông và sân phơi cà phê buổi sáng sớm tại Sơn La',
+      en: 'Aerial sunrise over green coffee hills, winding river, and drying yard in Son La',
     },
-    credit: 'Hieu Do Quang / Unsplash',
-    sourceUrl: 'https://unsplash.com',
-    assetBrief: 'Ảnh khuôn viên vườn & đồi cà phê Organic sáng sớm.',
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh flycam đồi cà phê & mặt sông sáng sớm (3.jpg).',
   },
   sunriseHills: {
     id: 'sunriseHills',
-    src: 'https://images.unsplash.com/photo-1775151189004-4fac685cc7f7?auto=format&fit=crop&w=1600&q=80',
+    src: sunriseCherriesImg,
     alt: {
-      vi: 'Bình minh vàng trên triền đồi sương mù Tây Bắc',
-      en: 'Golden sunrise over misty Northwest Vietnam hills',
+      vi: 'Bình minh vàng rọi qua triền đồi sương mù và chùm quả cà phê chín đỏ',
+      en: 'Golden sunrise breaking across misty coffee hills and ripe red cherries',
     },
-    credit: 'Hieu Do Quang / Unsplash',
-    sourceUrl: 'https://unsplash.com',
-    assetBrief: 'Ảnh khuôn viên sân vườn ngoài trời buổi sáng.',
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh bình minh trên đồi cà phê (11.jpg).',
   },
   pourOverCraft: {
     id: 'pourOverCraft',
-    src: 'https://images.unsplash.com/photo-1757932555712-be7784946379?auto=format&fit=crop&w=1400&q=80',
+    src: hotelDawnExteriorImg,
     alt: {
-      vi: 'Không gian gỗ ấm tại Nhà hàng & K Coffee Mountain Hill',
-      en: 'Warm timber interior at Mountain Hill Restaurant and K Coffee Mountain Hill',
+      vi: 'Tòa nhà Mountain Hill và K Coffee lúc bình minh giữa màn sương sớm',
+      en: 'Mountain Hill building and K Coffee glowing at golden sunrise above morning mist',
     },
-    credit: 'Unsplash Coffee Archive',
-    sourceUrl: 'https://unsplash.com',
-    assetBrief: 'Ảnh không gian Nhà hàng & quầy K Coffee Mountain Hill.',
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh ngoại thất Mountain Hill & K Coffee lúc bình minh (5.jpg).',
   },
   espressoCrema: {
     id: 'espressoCrema',
-    src: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=1200&q=80',
+    src: kCoffeeInteriorImg,
     alt: {
-      vi: 'Tách cà phê Arabica Sơn La mới chiết xuất',
-      en: 'Freshly brewed Son La Arabica coffee cup',
+      vi: 'Bàn gỗ dài ấm cúng bên trong không gian K Coffee Mountain Hill',
+      en: 'Warm long timber table inside K Coffee Mountain Hill',
     },
-    credit: 'Unsplash Coffee Archive',
-    sourceUrl: 'https://unsplash.com',
-    assetBrief: 'Ảnh cà phê Blue Sơn La & trà Cascara phục vụ tại khách sạn.',
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh nội thất K Coffee Mountain Hill (26.jpg).',
   },
   farmerBucket: {
     id: 'farmerBucket',
-    src: 'https://images.unsplash.com/photo-1772228616071-aa344913b93e?auto=format&fit=crop&w=1400&q=80',
+    src: thaiHarvestImg,
     alt: {
-      vi: 'Thu hái quả cà phê chín đỏ tại vườn Organic liền kề khách sạn',
-      en: 'Hand-picked red coffee cherries in the Organic orchard beside the hotel',
+      vi: 'Phụ nữ Thái địa phương thu hái quả cà phê chín đỏ tại vườn Organic',
+      en: 'Local Thai woman hand-picking ripe coffee cherries in the Organic orchard',
     },
-    credit: 'Unsplash Coffee Archive',
-    sourceUrl: 'https://unsplash.com',
-    assetBrief: 'Ảnh khách lưu trú trải nghiệm Combo 3N2Đ.',
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh trải nghiệm thu hái cà phê cùng người bản địa (6.jpg).',
   },
   redCherries: {
     id: 'redCherries',
-    src: 'https://images.unsplash.com/photo-1788276363151-9edbb8129d0d?auto=format&fit=crop&w=1400&q=80',
+    src: ripeCherriesImg,
     alt: {
-      vi: 'Quả cà phê Arabica chín đỏ mùa thu hoạch Sơn La',
-      en: 'Ripe crimson Arabica cherries in Son La harvest season',
+      vi: 'Quả cà phê Arabica Sơn La chín đỏ mọng trên cành mùa thu hoạch',
+      en: 'Ripe crimson Son La Arabica cherries on the branch during harvest',
     },
-    credit: 'Unsplash Coffee Archive',
-    sourceUrl: 'https://unsplash.com',
-    assetBrief: 'Ảnh mùa thu hoạch tháng 10–1 quanh khách sạn.',
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh cận cảnh quả cà phê chín (9.jpg).',
   },
   sapaRidge: {
     id: 'sapaRidge',
-    src: 'https://images.unsplash.com/photo-1787108977002-fa96fd9bafa0?auto=format&fit=crop&w=1400&q=80',
+    src: campfireNightImg,
     alt: {
-      vi: 'Núi đồi sương mù vùng cao Tây Bắc lúc chiều muộn',
-      en: 'Layered Northwest mountain ridges at dusk',
+      vi: 'Đêm lửa trại ấm áp trước nhà sàn gỗ tại khuôn viên Mountain Hill',
+      en: 'Warm evening campfire glowing in front of the wooden stilt house at Mountain Hill',
     },
-    credit: 'Unsplash Vietnam Archive',
-    sourceUrl: 'https://unsplash.com',
-    assetBrief: 'Ảnh không gian lửa trại & bản Thái buổi tối.',
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh đêm lửa trại trước nhà sàn (13.jpg).',
   },
   cloudSea: {
     id: 'cloudSea',
-    src: 'https://images.unsplash.com/photo-1759310386268-a5ee8a2f0cfa?auto=format&fit=crop&w=1600&q=80',
+    src: cloudRidgeCoupleImg,
     alt: {
-      vi: 'Biển mây trắng ôm lấy thung lũng cao nguyên sáng sớm',
-      en: 'Sea of white clouds drifting through highland valleys at dawn',
+      vi: 'Du khách dạo bước trên sống núi giữa biển mây sớm vùng cao Sơn La',
+      en: 'Guests walking along a sunlit mountain ridge above the morning sea of clouds',
     },
-    credit: 'Pichara / Unsplash',
-    sourceUrl: 'https://unsplash.com',
-    assetBrief: 'Ảnh biển mây sáng sớm nhìn từ ban công khách sạn.',
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh biển mây sáng sớm trên đỉnh núi (12.jpg).',
   },
   mistyDawn: {
     id: 'mistyDawn',
-    src: 'https://images.unsplash.com/photo-1764124524328-9b4ab1a0ae09?auto=format&fit=crop&w=1600&q=80',
+    src: coffeeBlossomImg,
     alt: {
-      vi: 'Sương sớm bảng lảng qua triền đồi vùng cao mùa xuân',
-      en: 'Soft spring mist drifting across rolling highland hills',
+      vi: 'Hoa cà phê trắng bung nở tinh khôi trên triền đồi Mai Sơn tháng 3',
+      en: 'White coffee blossoms blooming across Mai Son slopes in spring',
     },
-    credit: 'Unsplash Landscape Archive',
-    sourceUrl: 'https://unsplash.com',
-    assetBrief: 'Ảnh mùa hoa cà phê tháng 3–5 quanh khách sạn.',
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh mùa hoa cà phê trắng (2.jpg).',
+  },
+  coffeePathRidge: {
+    id: 'coffeePathRidge',
+    src: coffeePathRidgeImg,
+    alt: {
+      vi: 'Lối mòn đất đỏ xuyên qua đồi cà phê chín nhìn ra dãy núi Sơn La',
+      en: 'Red dirt trail winding through ripe coffee hills toward Son La mountain ridges',
+    },
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh đường mòn đồi cà phê (1.jpg).',
+  },
+  harvestDrone: {
+    id: 'harvestDrone',
+    src: harvestDroneImg,
+    alt: {
+      vi: 'Góc nhìn từ trên cao những người phụ nữ Thái thu hái cà phê chín đỏ',
+      en: 'Overhead view of local Thai women harvesting ripe red coffee cherries',
+    },
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh flycam thu hoạch cà phê (4.jpg).',
+  },
+  balconyMistWide: {
+    id: 'balconyMistWide',
+    src: balconyMistWideImg,
+    alt: {
+      vi: 'Khung cửa kính rộng mở ra mặt hồ và sương sớm trên đồi Chiềng Mung',
+      en: 'Wide glass sliding doors framing morning mist over the pond and Chieng Mung hills',
+    },
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh tầm nhìn ban công 16:9 (7.jpg).',
+  },
+  balconyCloudsWide: {
+    id: 'balconyCloudsWide',
+    src: balconyCloudsWideImg,
+    alt: {
+      vi: 'Biển mây trắng bồng bềnh nhìn thẳng từ ban công phòng nghỉ lúc bình minh',
+      en: 'Sea of white clouds viewed straight from a room balcony at dawn',
+    },
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh ban công săn mây 16:9 (8.jpg).',
+  },
+  hotelEntranceWide: {
+    id: 'hotelEntranceWide',
+    src: hotelEntranceWideImg,
+    alt: {
+      vi: 'Mặt tiền chính và thảm cỏ xanh trước sảnh khách sạn Mountain Hill',
+      en: 'Main entrance and sunlit palm lawn in front of Mountain Hill Hotel',
+    },
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh mặt tiền khách sạn 16:9 (10.jpg).',
+  },
+  hotelFacade: {
+    id: 'hotelFacade',
+    src: hotelFacadeImg,
+    alt: {
+      vi: 'Khối kiến trúc khách sạn Mountain Hill thoáng sáng giữa bãi cỏ xanh',
+      en: 'Mountain Hill Hotel building surrounded by sunlit lawns under blue skies',
+    },
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh khách sạn 4:3 (20.jpg).',
+  },
+  hotelGardenWalk: {
+    id: 'hotelGardenWalk',
+    src: hotelGardenWalkImg,
+    alt: {
+      vi: 'Lối dạo sân vườn rợp bóng cây dẫn tới khu kính K Coffee',
+      en: 'Shaded garden stone path leading to the glass-walled K Coffee lounge',
+    },
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh sân vườn & khu kính khách sạn 4:3 (21.jpg).',
+  },
+  hotelStiltHouse: {
+    id: 'hotelStiltHouse',
+    src: hotelStiltHouseImg,
+    alt: {
+      vi: 'Tòa khách sạn hiện đại liền kề nhà sàn gỗ truyền thống giữa đồi xanh',
+      en: 'Modern hotel wing next to the traditional wooden stilt house framed by green hills',
+    },
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh khách sạn & nhà sàn 4:3 (22.jpg).',
+  },
+  hotelPalmEntrance: {
+    id: 'hotelPalmEntrance',
+    src: hotelPalmEntranceImg,
+    alt: {
+      vi: 'Hàng cọ cao rợp bóng trước sảnh đón khách Mountain Hill',
+      en: 'Tall palms lining the welcoming main entrance at Mountain Hill Hotel',
+    },
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh sảnh đón khách 4:3 (23.jpg).',
+  },
+  hotelCorridor: {
+    id: 'hotelCorridor',
+    src: hotelCorridorImg,
+    alt: {
+      vi: 'Con đường lát đá rợp bóng cọ dọc dãy phòng tầng trệt',
+      en: 'Palm-lined stone walkway along the ground-floor guest rooms',
+    },
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh lối đi dọc dãy phòng 4:3 (24.jpg).',
+  },
+  kCoffeeTerrace: {
+    id: 'kCoffeeTerrace',
+    src: kCoffeeTerraceImg,
+    alt: {
+      vi: 'Sân hiên ngoài trời K Coffee Mountain Hill nhìn xuống sườn đồi xanh',
+      en: 'Outdoor terrace seating at K Coffee Mountain Hill overlooking green slopes',
+    },
+    credit: 'Phúc Sinh Mountain Hill',
+    sourceUrl: 'https://mountainhill.vn',
+    assetBrief: 'Ảnh sân hiên K Coffee 4:3 (25.jpg).',
   },
 };
 
@@ -430,7 +571,7 @@ export const HOTEL_FACILITIES: HotelFacility[] = [
     },
     detail: { vi: '', en: '' },
     highlights: { vi: [], en: [] },
-    photoId: 'espressoCrema',
+    photoId: 'kCoffeeTerrace',
   },
   {
     id: 'fac-restaurant',
@@ -444,7 +585,7 @@ export const HOTEL_FACILITIES: HotelFacility[] = [
     },
     detail: { vi: '', en: '' },
     highlights: { vi: [], en: [] },
-    photoId: 'pourOverCraft',
+    photoId: 'hotelStiltHouse',
   },
   {
     id: 'fac-bbq',
@@ -458,7 +599,7 @@ export const HOTEL_FACILITIES: HotelFacility[] = [
     },
     detail: { vi: '', en: '' },
     highlights: { vi: [], en: [] },
-    photoId: 'sunriseHills',
+    photoId: 'sapaRidge',
   },
   {
     id: 'fac-farm-mill',

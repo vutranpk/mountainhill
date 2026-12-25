@@ -1,11 +1,18 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { PHOTOS } from '../../data/mountainhill';
 import type { Locale } from '../../data/types';
-import aboutPhoto from '../../../images/about.webp';
-import blossomPhoto from '../../../images/CF075637_compressed.webp';
-import coffeeHillPhoto from '../../../images/vuon-caphe.webp';
-import hero1Photo from '../../../images/hero1.webp';
+import exp27 from '../../../images/web/27.webp';
+import exp28 from '../../../images/web/28.webp';
+import exp29 from '../../../images/web/29.webp';
+import exp30 from '../../../images/web/30.webp';
+import exp31 from '../../../images/web/31.webp';
+import exp32 from '../../../images/web/32.webp';
+import exp33 from '../../../images/web/33.webp';
+import exp34 from '../../../images/web/34.webp';
+import exp35 from '../../../images/web/35.webp';
+import exp36 from '../../../images/web/36.webp';
+import exp37 from '../../../images/web/37.webp';
+import exp38 from '../../../images/web/38.webp';
 
 interface GalleryMarqueeItem {
   id: string;
@@ -16,54 +23,115 @@ interface GalleryMarqueeItem {
 
 const CARD_WIDTH = 'w-[220px] sm:w-[300px]';
 
+// Real guest experience photos (27–38) alternating landscape (4:3) & portrait (3:4) to match native ratios
 const ROW_ONE: GalleryMarqueeItem[] = [
   {
-    id: 'r1-hero1',
-    src: hero1Photo,
+    id: 'exp-28',
+    src: exp28,
     alt: {
-      vi: 'Toàn cảnh kiến trúc Mountain Hill giữa sườn đồi',
-      en: 'Mountain Hill exterior nestled on the ridge',
+      vi: 'Đoàn khách dạo bộ bên hồ nước giữa thung lũng núi xanh',
+      en: 'Guests strolling beside the quiet highland lake',
     },
     frameClass: `${CARD_WIDTH} aspect-[4/3]`,
   },
   {
-    id: 'r1-about',
-    src: aboutPhoto,
+    id: 'exp-27',
+    src: exp27,
     alt: {
-      vi: 'Không gian khuôn viên khách sạn ngập ánh nắng sáng',
-      en: 'Sunlit courtyard at Mountain Hill Hotel',
+      vi: 'Đoàn du khách chụp ảnh lưu niệm giữa đồi cà phê Sơn La',
+      en: 'Tour group smiling amid lush Son La coffee hills',
     },
-    frameClass: `${CARD_WIDTH} aspect-[9/10]`,
+    frameClass: `${CARD_WIDTH} aspect-[3/4]`,
   },
   {
-    id: 'r1-coffee-hill',
-    src: coffeeHillPhoto,
+    id: 'exp-30',
+    src: exp30,
     alt: {
-      vi: 'Đồi cà phê Arabica Organic quanh khách sạn',
-      en: 'Organic Arabica coffee hills around the hotel',
+      vi: 'Nhóm bạn trẻ hào hứng khám phá cung đường hoa cà phê',
+      en: 'Young travelers exploring the coffee hill trail together',
     },
     frameClass: `${CARD_WIDTH} aspect-[4/3]`,
   },
   {
-    id: 'r1-room-garden',
-    src: PHOTOS.roomGarden.src,
-    alt: PHOTOS.roomGarden.alt,
-    frameClass: `${CARD_WIDTH} aspect-[9/10]`,
+    id: 'exp-29',
+    src: exp29,
+    alt: {
+      vi: 'Tự tay hái những chùm quả cà phê chín đỏ trên cành',
+      en: 'Hand-picking ripe crimson coffee cherries during harvest',
+    },
+    frameClass: `${CARD_WIDTH} aspect-[3/4]`,
   },
   {
-    id: 'r1-sunrise',
-    src: PHOTOS.sunriseHills.src,
-    alt: PHOTOS.sunriseHills.alt,
+    id: 'exp-32',
+    src: exp32,
+    alt: {
+      vi: 'Con đường đất đỏ rợp hoa cà phê trắng nở dọc triền đồi',
+      en: 'Red dirt path lined with blooming white coffee blossoms',
+    },
     frameClass: `${CARD_WIDTH} aspect-[4/3]`,
   },
   {
-    id: 'r1-blossom',
-    src: blossomPhoto,
+    id: 'exp-31',
+    src: exp31,
     alt: {
-      vi: 'Hoa cà phê trắng nở dịu quanh đồi Mai Sơn',
-      en: 'White coffee blossoms across Mai Son slopes',
+      vi: 'Toàn cảnh hồ thung lũng và ruộng bậc thang quanh đồi cà phê',
+      en: 'Valley lake and terraced rice fields nestled beneath coffee hills',
     },
-    frameClass: `${CARD_WIDTH} aspect-[9/10]`,
+    frameClass: `${CARD_WIDTH} aspect-[3/4]`,
+  },
+  {
+    id: 'exp-34',
+    src: exp34,
+    alt: {
+      vi: 'Khung cảnh hồ núi rộng thoáng và sườn đồi xanh mướt',
+      en: 'Panoramic view of the highland reservoir and coffee slopes',
+    },
+    frameClass: `${CARD_WIDTH} aspect-[4/3]`,
+  },
+  {
+    id: 'exp-33',
+    src: exp33,
+    alt: {
+      vi: 'Ánh lửa trại bập bùng bên nhà sàn gỗ trong đêm cao nguyên',
+      en: 'Evening campfire glowing beside the traditional wooden stilt house',
+    },
+    frameClass: `${CARD_WIDTH} aspect-[3/4]`,
+  },
+  {
+    id: 'exp-36',
+    src: exp36,
+    alt: {
+      vi: 'Hướng dẫn viên giới thiệu về mùa vụ cùng du khách trên vườn cà phê',
+      en: 'Guide sharing harvest stories with guests carrying a woven basket',
+    },
+    frameClass: `${CARD_WIDTH} aspect-[4/3]`,
+  },
+  {
+    id: 'exp-35',
+    src: exp35,
+    alt: {
+      vi: 'Cặp đôi săn biển mây bình minh trên sống núi Tây Bắc',
+      en: 'Couple walking along a ridge above the sunrise sea of clouds',
+    },
+    frameClass: `${CARD_WIDTH} aspect-[3/4]`,
+  },
+  {
+    id: 'exp-38',
+    src: exp38,
+    alt: {
+      vi: 'Đêm giao lưu quây quần bên bếp lửa dưới ánh đèn vàng sân vườn',
+      en: 'Guests gathering around the evening firepit under warm string lights',
+    },
+    frameClass: `${CARD_WIDTH} aspect-[4/3]`,
+  },
+  {
+    id: 'exp-37',
+    src: exp37,
+    alt: {
+      vi: 'Tách cà phê sớm bên ban công nhìn ra hồ và sương núi',
+      en: 'Morning coffee on the balcony overlooking misty hills and pond',
+    },
+    frameClass: `${CARD_WIDTH} aspect-[3/4]`,
   },
 ];
 
