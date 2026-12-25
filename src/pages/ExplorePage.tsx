@@ -23,14 +23,11 @@ const FILTER_TABS: Array<{ id: TopicFilter; label: Record<Locale, string> }> = [
 ];
 
 const ARTICLE_TOPIC: Record<string, TopicFilter> = {
-  'coffee-blossoms': 'season',
-  'cloud-sea-guide': 'season',
-  'chieng-mung-clouds': 'season',
-  'farm-to-cup': 'coffee',
-  'k-coffee-v60': 'coffee',
-  'road-ql6': 'guide',
-  'thai-culture': 'culture',
-  'local-dining-bbq': 'culture',
+  'san-may-ta-xua-chieng-mung': 'season',
+  'cung-duong-ql6-ha-noi-mai-son': 'guide',
+  'mua-thu-hoach-ca-phe-chieng-mung': 'coffee',
+  'am-thuc-son-la-dem-lua-trai': 'culture',
+  'hoa-ca-phe-thang-nam-mai-son': 'season',
 };
 
 const PAGE_SIZE = 4;
