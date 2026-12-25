@@ -84,11 +84,17 @@ export function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
 
   const [label, setLabel] = useState<string | null>(null);
+  const [displayLabel, setDisplayLabel] = useState<string>('');
   const [mode, setMode] = useState<CursorMode>('default');
   const [inverted, setInverted] = useState(false);
   const [active, setActive] = useState(false);
   const [pressed, setPressed] = useState(false);
   const [idle, setIdle] = useState(false);
+
+  // Retain the last visible label during the shrink-out animation so text never pops out abruptly
+  useEffect(() => {
+    if (label) setDisplayLabel(label);
+  }, [label]);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -300,35 +306,35 @@ export function CustomCursor() {
   if (prefersReducedMotion || typeof document === 'undefined') return null;
 
   const isLabel = mode === 'label';
+  const isExternal = mode === 'external';
+  const isInput = mode === 'input';
 
-  const shapeClasses =
-    mode === 'input'
-      ? 'h-6 w-[2.5px] rounded-full bg-brand-red'
-      : isLabel || mode === 'external'
-        ? 'h-[68px] w-[68px] rounded-full bg-brand-red text-alabaster'
-        : `h-[68px] w-[68px] rounded-full ${
-            inverted ? 'bg-alabaster/92 text-brand-red' : 'bg-brand-red text-alabaster'
-          }`;
+  const circleColorClass =
+    isLabel || isExternal
+      ? 'bg-brand-red text-alabaster'
+      : inverted
+        ? 'bg-alabaster/92 text-brand-red'
+        : 'bg-brand-red text-alabaster';
 
-  const scaleClass = !active
-    ? 'scale-[0.3] opacity-0'
-    : mode === 'solid-button'
+  const circleScaleClass =
+    !active || mode === 'solid-button' || isInput
       ? 'scale-0 opacity-0'
-      : mode === 'input'
-        ? 'scale-100 opacity-100'
-        : isLabel
+      : isLabel
+        ? pressed
+          ? 'scale-[0.86] opacity-100'
+          : 'scale-100 opacity-100'
+        : isExternal
           ? pressed
-            ? 'scale-[0.86] opacity-100'
-            : 'scale-100 opacity-100'
-          : mode === 'external'
-            ? pressed
-              ? 'scale-[0.58] opacity-100'
-              : 'scale-[0.68] opacity-100'
-            : pressed
-              ? 'scale-[0.22] opacity-100'
-              : idle
-                ? 'scale-[0.26] opacity-55'
-                : 'scale-[0.3] opacity-100';
+            ? 'scale-[0.58] opacity-100'
+            : 'scale-[0.68] opacity-100'
+          : pressed
+            ? 'scale-[0.22] opacity-100'
+            : idle
+              ? 'scale-[0.26] opacity-55'
+              : 'scale-[0.3] opacity-100';
+
+  const caretClass =
+    active && isInput ? 'scale-y-100 opacity-100' : 'scale-y-50 opacity-0';
 
   return createPortal(
     <div
@@ -336,15 +342,35 @@ export function CustomCursor() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-auto top-0 left-0 z-[90] m-0 hidden overflow-visible border-0 bg-transparent p-0 will-change-transform lg:block"
     >
+      {/* Primary Circle Layer (fixed 68px, pure GPU scale/opacity/color morphing) */}
       <div
-        className={`flex -translate-x-1/2 -translate-y-1/2 items-center justify-center whitespace-nowrap font-display text-[11px] font-semibold uppercase tracking-[0.16em] transition-[scale,opacity,background-color,color,width,height] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${shapeClasses} ${scaleClass}`}
+        className={`relative flex h-[68px] w-[68px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full font-display text-[11px] font-semibold uppercase tracking-[0.16em] transition-[scale,opacity,background-color,color] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          pressed ? 'duration-[140ms]' : 'duration-[320ms]'
+        } ${circleColorClass} ${circleScaleClass}`}
       >
-        {mode === 'external' ? (
-          <ArrowUpRight className="h-6 w-6" strokeWidth={1.9} aria-hidden="true" />
-        ) : isLabel ? (
-          label ?? ''
-        ) : null}
+        {/* Label Layer (retains last text during shrink-out) */}
+        <span
+          className={`pointer-events-none absolute whitespace-nowrap transition-[opacity,scale] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isLabel ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
+          }`}
+        >
+          {displayLabel}
+        </span>
+
+        {/* External Link Icon Layer */}
+        <ArrowUpRight
+          className={`pointer-events-none absolute h-6 w-6 transition-[opacity,scale] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isExternal ? 'scale-100 opacity-100' : 'scale-50 opacity-0'
+          }`}
+          strokeWidth={1.9}
+          aria-hidden="true"
+        />
       </div>
+
+      {/* Dedicated Text Input Caret Layer (crossfades smoothly without width/height jump) */}
+      <div
+        className={`pointer-events-none absolute top-0 left-0 h-6 w-[2.5px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-red transition-[scale,opacity] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${caretClass}`}
+      />
     </div>,
     document.body
   );
