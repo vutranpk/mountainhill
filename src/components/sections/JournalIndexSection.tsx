@@ -57,7 +57,11 @@ export function JournalIndexSection({ locale }: JournalIndexSectionProps) {
         <div className="hidden lg:grid lg:grid-cols-12 lg:items-stretch lg:gap-16">
           {/* Left: Featured Story Preview */}
           <article data-parallax-item="" className="flex flex-col lg:col-span-6">
-            <a href={`#/kham-pha/${activeArticle.slug}`} className="group flex h-full flex-col justify-between gap-5">
+            <a
+              href={`#/kham-pha/${activeArticle.slug}`}
+              data-cursor-label={locale === 'vi' ? 'ĐỌC' : 'READ'}
+              className="group flex h-full flex-col justify-between gap-5"
+            >
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-none bg-sand">
                 {homeArticles.map((article) => {
                   const isShown = article.id === activeArticle.id;
@@ -114,6 +118,7 @@ export function JournalIndexSection({ locale }: JournalIndexSectionProps) {
                 <a
                   key={article.id}
                   href={`#/kham-pha/${article.slug}`}
+                  data-cursor-label={locale === 'vi' ? 'ĐỌC' : 'READ'}
                   onMouseEnter={() => setActiveId(article.id)}
                   onFocus={() => setActiveId(article.id)}
                   className={`group flex flex-1 items-center justify-between gap-5 py-5 transition-colors duration-200 lg:py-6 ${

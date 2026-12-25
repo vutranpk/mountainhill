@@ -38,7 +38,11 @@ const PAGE_SIZE = 4;
 function StoryCard({ story, locale }: { story: JournalArticle; locale: Locale }) {
   return (
     <article>
-      <a href={`#/kham-pha/${story.slug}`} className="group block space-y-4">
+      <a
+        href={`#/kham-pha/${story.slug}`}
+        data-cursor-label={locale === 'vi' ? 'ĐỌC' : 'READ'}
+        className="group block space-y-4"
+      >
         <div className="aspect-[16/10] w-full overflow-hidden rounded-none bg-sand">
           <img
             src={story.photo}
@@ -142,6 +146,7 @@ export function ExplorePage({ locale, bookingPrefill, onOpenBooking }: ExplorePa
           <section className="mb-16 lg:mb-24">
             <a
               href={`#/kham-pha/${featured.slug}`}
+              data-cursor-label={locale === 'vi' ? 'ĐỌC' : 'READ'}
               className="group grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14"
             >
               <div className="aspect-[16/10] w-full overflow-hidden rounded-none bg-sand lg:col-span-7">

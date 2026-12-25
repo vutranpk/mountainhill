@@ -306,6 +306,7 @@ export function ArticleDetailPage({
               <a
                 key={item.id}
                 href={`#/kham-pha/${item.slug}`}
+                data-cursor-label={locale === 'vi' ? 'ĐỌC' : 'READ'}
                 className="group block w-[72vw] shrink-0 snap-start space-y-3 sm:w-[46vw] md:w-auto"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden rounded-none bg-sand">

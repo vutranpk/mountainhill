@@ -640,6 +640,7 @@ export function ExperiencesPage({ locale, bookingPrefill, onOpenBooking }: Exper
         {/* Horizontal Peek Track (4:5 sharp 0px resort cards — supports mouse drag + touch swipe) */}
         <div
           ref={carouselRef}
+          data-cursor-type="drag"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerEnd}
