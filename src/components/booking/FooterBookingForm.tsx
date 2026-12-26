@@ -70,30 +70,69 @@ export function FooterBookingForm({ locale, prefill }: FooterBookingFormProps) {
   const zaloHref = `https://zalo.me/0962360489`;
 
   if (submitted) {
+    const emailSubject = encodeURIComponent(
+      locale === 'vi'
+        ? `[Đặt phòng / Tư vấn] ${name} - ${phone}`
+        : `[Booking / Inquiry] ${name} - ${phone}`
+    );
+    const emailBody = encodeURIComponent(
+      [
+        `${locale === 'vi' ? 'Họ tên' : 'Name'}: ${name}`,
+        `${locale === 'vi' ? 'SĐT / Zalo' : 'Phone / WhatsApp'}: ${phone}`,
+        `${locale === 'vi' ? 'Lựa chọn' : 'Selection'}: ${selection}`,
+        checkIn || checkOut
+          ? `${locale === 'vi' ? 'Ngày dự kiến' : 'Dates'}: ${checkIn || '...'} → ${checkOut || '...'}`
+          : null,
+        message ? `${locale === 'vi' ? 'Ghi chú' : 'Notes'}: ${message}` : null,
+      ]
+        .filter(Boolean)
+        .join('\n')
+    );
+
     return (
-      <div className="mx-auto mt-8 flex max-w-xl items-center justify-center gap-3 rounded-xl bg-alabaster/94 px-6 py-4 text-arabica backdrop-blur-md">
-        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-red text-alabaster">
-          <Check className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-        </span>
-        <p className="text-left font-sans text-[13.5px] font-medium leading-[1.45]">
-          {locale === 'vi'
-            ? `Cảm ơn ${name}. Lễ tân sẽ liên hệ số ${phone} sớm nhất.`
-            : `Thank you, ${name}. Our desk will reach out to ${phone} shortly.`}
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setSubmitted(false);
-            setName('');
-            setPhone('');
-            setCheckIn('');
-            setCheckOut('');
-            setMessage('');
-          }}
-          className="ml-auto shrink-0 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-umber underline underline-offset-4 hover:text-arabica cursor-pointer"
-        >
-          {locale === 'vi' ? 'Gửi lại' : 'Reset'}
-        </button>
+      <div className="mx-auto mt-8 flex max-w-xl flex-col gap-3 rounded-xl bg-alabaster/94 px-6 py-4 text-arabica backdrop-blur-md">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-red text-alabaster">
+            <Check className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+          </span>
+          <p className="text-left font-sans text-[13.5px] font-medium leading-[1.45]">
+            {locale === 'vi'
+              ? `Đã ghi nhận yêu cầu của ${name}. Gửi nhanh qua Email hoặc Zalo để lễ tân phản hồi ngay.`
+              : `Request prepared for ${name}. Send via Email or Zalo so our desk can confirm right away.`}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-arabica/10 pt-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={`mailto:${SITE_META.email}?subject=${emailSubject}&body=${emailBody}`}
+              className="inline-flex h-9 items-center rounded-lg bg-brand-red px-3.5 font-sans text-[12px] font-semibold text-alabaster transition-colors hover:bg-brand-red-dark"
+            >
+              {locale === 'vi' ? 'Gửi qua Email' : 'Send via Email'}
+            </a>
+            <a
+              href={zaloHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-9 items-center rounded-lg bg-arabica px-3.5 font-sans text-[12px] font-semibold text-alabaster transition-colors hover:bg-arabica-deep"
+            >
+              {locale === 'vi' ? 'Nhắn Zalo' : 'Open Zalo'}
+            </a>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setSubmitted(false);
+              setName('');
+              setPhone('');
+              setCheckIn('');
+              setCheckOut('');
+              setMessage('');
+            }}
+            className="shrink-0 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-umber underline underline-offset-4 hover:text-arabica cursor-pointer"
+          >
+            {locale === 'vi' ? 'Nhập lại' : 'Reset'}
+          </button>
+        </div>
       </div>
     );
   }

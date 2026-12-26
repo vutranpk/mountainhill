@@ -280,7 +280,7 @@ export const PHOTOS: Record<string, VerifiedPhoto> = {
     src: hotelGardenWalkImg,
     alt: {
       vi: 'Lối dạo sân vườn rợp bóng cây dẫn tới khu kính K Coffee',
-      en: 'Shaded garden stone path leading to the glass-walled K Coffee lounge',
+      en: 'Shaded garden stone path leading to the glass-walled K Coffee Mountain Hill',
     },
     credit: 'Phúc Sinh Mountain Hill',
     sourceUrl: 'https://mountainhill.vn',

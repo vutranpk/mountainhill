@@ -289,7 +289,7 @@ export function StayPage({ locale, bookingPrefill, onOpenBooking }: StayPageProp
                   <td className="py-4 pl-4 pr-4 font-medium">{locale === 'vi' ? 'Khách vãng lai (Walk-in)' : 'Walk-in'}</td>
                   <td className="py-4 px-4 text-umber">WI</td>
                   <td className="py-4 px-4 font-display text-[1.15rem] font-bold tabular-nums">900.000₫</td>
-                  <td className="py-4 pl-4 pr-4 text-umber">—</td>
+                  <td className="py-4 pl-4 pr-4 text-umber">–</td>
                 </tr>
                 <tr className="bg-cherry-tint/55">
                   <td className="py-4 pl-4 pr-4 font-semibold text-arabica">

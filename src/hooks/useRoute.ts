@@ -52,9 +52,14 @@ function parseLocation(): RouteState {
   return parsePath(stripBase(window.location.pathname));
 }
 
-function toFullUrl(appPath: string): string {
-  const normalized = appPath === '/' ? '/' : appPath.replace(/\/+$/, '');
+export function toAppUrl(appPath: string): string {
+  const clean = appPath.startsWith('#/') ? appPath.slice(1) : appPath;
+  const normalized = clean === '/' ? '/' : clean.replace(/\/+$/, '');
   return `${BASE_PATH}${normalized}` || '/';
+}
+
+function toFullUrl(appPath: string): string {
+  return toAppUrl(appPath);
 }
 
 export function useRoute() {

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { BookingPrefill, Locale } from '../../data/types';
+import { toAppUrl } from '../../hooks/useRoute';
 import { TopographicPattern } from '../ui/TopographicPattern';
 import { SiteFooter } from './SiteFooter';
 
@@ -42,7 +43,7 @@ export function PageShell({
           aria-label={locale === 'vi' ? 'Đường dẫn trang' : 'Breadcrumb'}
           className="mb-8 flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-umber"
         >
-          <a href="#/" className="-my-3 inline-flex min-h-11 items-center transition-colors hover:text-arabica">
+          <a href={toAppUrl('/')} className="-my-3 inline-flex min-h-11 items-center transition-colors hover:text-arabica">
             {locale === 'vi' ? 'Trang chủ' : 'Home'}
           </a>
           <span aria-hidden="true" className="text-arabica/30">

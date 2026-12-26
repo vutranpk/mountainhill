@@ -1,6 +1,7 @@
 import { NAV_ITEMS, SITE_META } from '../../data/mountainhill';
 import type { BookingPrefill, Locale } from '../../data/types';
 import { FooterBookingForm } from '../booking/FooterBookingForm';
+import { toAppUrl } from '../../hooks/useRoute';
 import { BrandLogo } from '../ui/BrandLogo';
 import { UnchartedButton } from '../ui/UnchartedButton';
 import footerCloudPhoto from '../../../images/bien-may.webp';
@@ -55,7 +56,7 @@ export function SiteFooter({ locale, prefill }: SiteFooterProps) {
       <div className="relative z-10 mx-auto grid w-full max-w-[1400px] gap-7 px-5 py-8 sm:gap-10 sm:px-8 sm:py-10 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-5">
           <a
-            href="#/"
+            href={toAppUrl('/')}
             className="inline-flex items-center text-alabaster transition-opacity hover:opacity-80"
           >
             <BrandLogo size="footer" />

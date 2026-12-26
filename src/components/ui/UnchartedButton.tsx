@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { toAppUrl } from '../../hooks/useRoute';
 
 type Variant =
   | 'primary'
@@ -98,9 +99,10 @@ export function UnchartedButton(props: ButtonMode | LinkMode) {
     );
 
     if ('href' in props && props.href !== undefined) {
-      const linkRest = rest as AnchorHTMLAttributes<HTMLAnchorElement>;
+      const { href, ...linkRest } = rest as AnchorHTMLAttributes<HTMLAnchorElement>;
+      const resolvedHref = href && href.startsWith('#/') ? toAppUrl(href) : href;
       return (
-        <a className={linkClasses} {...linkRest}>
+        <a href={resolvedHref} className={linkClasses} {...linkRest}>
           {linkInner}
         </a>
       );
@@ -132,9 +134,10 @@ export function UnchartedButton(props: ButtonMode | LinkMode) {
   );
 
   if ('href' in props && props.href !== undefined) {
-    const linkRest = rest as AnchorHTMLAttributes<HTMLAnchorElement>;
+    const { href, ...linkRest } = rest as AnchorHTMLAttributes<HTMLAnchorElement>;
+    const resolvedHref = href && href.startsWith('#/') ? toAppUrl(href) : href;
     return (
-      <a className={classes} {...linkRest}>
+      <a href={resolvedHref} className={classes} {...linkRest}>
         {inner}
       </a>
     );

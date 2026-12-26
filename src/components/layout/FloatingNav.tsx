@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Globe, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, PHOTOS, UI_STRINGS } from '../../data/mountainhill';
 import type { BookingPrefill, Locale } from '../../data/types';
-import type { AppRoute } from '../../hooks/useRoute';
+import { toAppUrl, type AppRoute } from '../../hooks/useRoute';
 import { BrandLogo } from '../ui/BrandLogo';
 import { TOPO_RIDGE_EAST } from '../ui/topoPaths';
 import { UnchartedButton } from '../ui/UnchartedButton';
@@ -215,7 +215,7 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
             </button>
 
             <a
-              href="#/"
+              href={toAppUrl('/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');

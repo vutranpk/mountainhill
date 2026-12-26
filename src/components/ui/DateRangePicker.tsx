@@ -237,7 +237,7 @@ export function DateRangePicker({ checkIn, checkOut, onChange, locale }: DateRan
             <span className={checkIn ? 'font-semibold text-arabica' : 'text-umber/80'}>
               {checkIn ? formatShort(checkIn, locale) : locale === 'vi' ? 'Nhận phòng' : 'Check-in'}
             </span>
-            <span className="text-umber/50" aria-hidden="true">—</span>
+            <span className="text-umber/50" aria-hidden="true">→</span>
             <span className={checkOut ? 'font-semibold text-arabica' : 'text-umber/80'}>
               {checkOut ? formatShort(checkOut, locale) : locale === 'vi' ? 'Trả phòng' : 'Check-out'}
             </span>
