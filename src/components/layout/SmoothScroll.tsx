@@ -30,8 +30,8 @@ export function SmoothScroll({ route = '/' }: SmoothScrollProps) {
 
     lenis.on('scroll', ScrollTrigger.update);
 
-    const onTick = (time: number) => {
-      lenis.raf(time * 1000);
+    const onTick = () => {
+      lenis.raf(performance.now());
     };
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
@@ -45,9 +45,23 @@ export function SmoothScroll({ route = '/' }: SmoothScrollProps) {
       const target = document.querySelector<HTMLElement>(hash);
       if (!target) return;
       e.preventDefault();
+
       // Compute absolute document Y explicitly so sticky wrappers (like #top Hero) never offset the scroll
-      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 24);
-      lenis.scrollTo(top, { duration: 1.05, easing: (t) => 1 - Math.pow(1 - t, 4) });
+      const startY = window.scrollY;
+      const top = Math.max(0, target.getBoundingClientRect().top + startY - 24);
+      lenis.resize();
+      lenis.scrollTo(top, {
+        duration: 1.0,
+        force: true,
+        easing: (t) => 1 - Math.pow(1 - t, 4),
+      });
+
+      // Fallback guarantee: if Lenis doesn't start moving within 120ms, scroll natively
+      window.setTimeout(() => {
+        if (Math.abs(window.scrollY - startY) < 4 && Math.abs(top - startY) > 10) {
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      }, 120);
     };
     document.addEventListener('click', onAnchorClick);
 
