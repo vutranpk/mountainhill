@@ -116,7 +116,7 @@ export function UnchartedButton(props: ButtonMode | LinkMode) {
     );
   }
 
-  const classes = `group inline-flex items-center justify-between rounded-xl font-semibold tracking-[0.005em] whitespace-nowrap transition-[transform,background-color,border-color,color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] cursor-pointer ${OUTER_SIZE[size]} ${OUTER_VARIANT[variant]} ${className}`.trim();
+  const classes = `group inline-flex items-center justify-between rounded-xl font-semibold tracking-[0.005em] whitespace-nowrap transition-[background-color,border-color,color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${OUTER_SIZE[size]} ${OUTER_VARIANT[variant]} ${className}`.trim();
 
   const inner = (
     <>

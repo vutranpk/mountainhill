@@ -1,5 +1,5 @@
 import { useRef, type PointerEvent as ReactPointerEvent } from 'react';
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { KeyRound, Mountain, Star } from 'lucide-react';
 import {
   GUEST_MORE_BADGE,
@@ -88,12 +88,6 @@ export function HeroHotelSection({ locale, introActive = false }: HeroHotelSecti
   const mouseX = useSpring(rawMouseX, { stiffness: 110, damping: 26, mass: 0.4 });
   const mouseY = useSpring(rawMouseY, { stiffness: 110, damping: 26, mass: 0.4 });
 
-  // #6 Subtle 3D Perspective Tilt + counter-depth on the editorial lockup (Desktop only)
-  const copyOffsetX = useTransform(mouseX, [-12, 12], [7, -7]);
-  const copyOffsetY = useTransform(mouseY, [-7, 7], [4, -4]);
-  const copyRotateY = useTransform(mouseX, [-12, 12], [-1.3, 1.3]);
-  const copyRotateX = useTransform(mouseY, [-7, 7], [1.1, -1.1]);
-
   const handlePointerMove = (e: ReactPointerEvent<HTMLElement>) => {
     if (prefersReducedMotion || e.pointerType !== 'mouse') return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -156,20 +150,8 @@ export function HeroHotelSection({ locale, introActive = false }: HeroHotelSecti
       />
 
       {/* Editorial Bottom Row: Left Lockup + Right Highland Plaque (Desktop) */}
-      <div className="relative z-10 mx-auto flex h-full max-w-[1400px] items-end justify-between gap-8 px-5 pb-12 sm:px-8 sm:pb-16 lg:px-10 lg:pb-20 lg:[perspective:1200px]">
-        <motion.div
-          style={
-            prefersReducedMotion
-              ? undefined
-              : {
-                  x: copyOffsetX,
-                  y: copyOffsetY,
-                  rotateX: copyRotateX,
-                  rotateY: copyRotateY,
-                }
-          }
-          className="w-full will-change-transform lg:w-auto lg:[transform-style:preserve-3d]"
-        >
+      <div className="relative z-10 mx-auto flex h-full max-w-[1400px] items-end justify-between gap-8 px-5 pb-12 sm:px-8 sm:pb-16 lg:px-10 lg:pb-20">
+        <div className="w-full lg:w-auto">
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -218,7 +200,7 @@ export function HeroHotelSection({ locale, introActive = false }: HeroHotelSecti
               {locale === 'vi' ? 'Xem hạng phòng' : 'Explore rooms'}
             </UnchartedButton>
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* Right Editorial 2-Column Highland Plaque (Desktop only — symmetric 3-row hierarchy) */}
         <motion.div
