@@ -171,6 +171,8 @@ function MarqueeRow({
   const isHoveredRef = useRef(false);
   const isFocusedRef = useRef(false);
   const isDraggingRef = useRef(false);
+  const isCapturedRef = useRef(false);
+  const startXRef = useRef(0);
   const pauseUntilRef = useRef(0);
   const pointerIdRef = useRef<number | null>(null);
   const lastXRef = useRef(0);
@@ -243,16 +245,22 @@ function MarqueeRow({
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     isDraggingRef.current = true;
+    isCapturedRef.current = false;
     pointerIdRef.current = event.pointerId;
+    startXRef.current = event.clientX;
     lastXRef.current = event.clientX;
     lastTimeRef.current = performance.now();
     velocityRef.current = 0;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    event.currentTarget.dataset.dragging = 'true';
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!isDraggingRef.current || pointerIdRef.current !== event.pointerId) return;
+    if (!isCapturedRef.current) {
+      if (Math.abs(event.clientX - startXRef.current) <= 5) return;
+      isCapturedRef.current = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      event.currentTarget.dataset.dragging = 'true';
+    }
     const now = performance.now();
     const dx = event.clientX - lastXRef.current;
     const dt = Math.max((now - lastTimeRef.current) / 1000, 0.008);
@@ -270,11 +278,15 @@ function MarqueeRow({
 
   const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (pointerIdRef.current !== event.pointerId) return;
+    const didDrag = isCapturedRef.current;
     isDraggingRef.current = false;
+    isCapturedRef.current = false;
     pointerIdRef.current = null;
-    pauseUntilRef.current = performance.now() + 1400;
-    // Clamp release velocity so fast flicks feel crisp without flying out of control
-    velocityRef.current = Math.max(-1400, Math.min(1400, velocityRef.current));
+    if (didDrag) {
+      pauseUntilRef.current = performance.now() + 1400;
+      // Clamp release velocity so fast flicks feel crisp without flying out of control
+      velocityRef.current = Math.max(-1400, Math.min(1400, velocityRef.current));
+    }
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }

@@ -24,15 +24,15 @@ export type ButtonProps = AsButtonProps | AsLinkProps;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-brand-red text-alabaster hover:bg-brand-red-dark active:scale-[0.985] border border-transparent',
+    'bg-brand-red text-alabaster hover:bg-brand-red-dark border border-transparent',
   secondary:
-    'bg-arabica text-parchment hover:bg-arabica-deep active:scale-[0.985] border border-transparent',
+    'bg-arabica text-parchment hover:bg-arabica-deep border border-transparent',
   light:
-    'bg-alabaster text-arabica hover:bg-sand active:scale-[0.985] border border-transparent',
+    'bg-alabaster text-arabica hover:bg-sand border border-transparent',
   outline:
-    'bg-transparent text-arabica border border-arabica/25 hover:border-arabica hover:bg-arabica/5 active:scale-[0.985]',
+    'bg-transparent text-arabica border border-arabica/25 hover:border-arabica hover:bg-arabica/5',
   outlineDark:
-    'bg-transparent text-parchment border border-parchment/30 hover:border-parchment hover:bg-parchment/10 active:scale-[0.985]',
+    'bg-transparent text-parchment border border-parchment/30 hover:border-parchment hover:bg-parchment/10',
   ghost:
     'bg-transparent text-arabica hover:bg-arabica/6 border border-transparent',
 };
