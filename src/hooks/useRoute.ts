@@ -44,11 +44,12 @@ const EN_TO_INTERNAL: Record<string, AppRoute> = {
 const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 
 function stripBase(pathname: string): string {
-  if (BASE_PATH && pathname.startsWith(BASE_PATH)) {
-    const rest = pathname.slice(BASE_PATH.length);
-    return rest.startsWith('/') ? rest : `/${rest}`;
+  let rest = pathname || '/';
+  // Strip BASE_PATH repeatedly so accidentally prefixed paths self-heal cleanly
+  while (BASE_PATH && (rest === BASE_PATH || rest.startsWith(`${BASE_PATH}/`))) {
+    rest = rest.slice(BASE_PATH.length) || '/';
   }
-  return pathname || '/';
+  return rest.startsWith('/') ? rest : `/${rest}`;
 }
 
 function parsePath(raw: string): RouteState {
@@ -72,13 +73,14 @@ function parseLocation(): RouteState {
   if (typeof window === 'undefined') return { route: '/', slug: null };
   // Support legacy `#/...` bookmarks gracefully
   if (window.location.hash.startsWith('#/')) {
-    return parsePath(window.location.hash.slice(1));
+    return parsePath(stripBase(window.location.hash.slice(1)));
   }
   return parsePath(stripBase(window.location.pathname));
 }
 
 export function localizedAppPath(appPath: string, locale: Locale = 'en'): string {
-  const clean = (appPath.startsWith('#/') ? appPath.slice(1) : appPath).replace(/\/+$/, '') || '/';
+  const raw = appPath.startsWith('#/') ? appPath.slice(1) : appPath;
+  const clean = stripBase(raw).replace(/\/+$/, '') || '/';
   if (clean.startsWith('/kham-pha/')) {
     const slug = clean.slice('/kham-pha/'.length);
     return locale === 'en' ? `/explore/${slug}` : `/kham-pha/${slug}`;
@@ -115,9 +117,9 @@ export function useRoute(locale: Locale = 'en') {
 
   const navigate = useCallback(
     (next: AppRoute | string) => {
-      // Internal route link (`#/trai-nghiem`, `/trai-nghiem`, `/experiences`)
+      // Internal route link (`#/trai-nghiem`, `/trai-nghiem`, `/experiences`, `/mountainhill/experiences`)
       if (next.startsWith('#/') || next.startsWith('/')) {
-        const targetPath = next.startsWith('#/') ? next.slice(1) : next;
+        const targetPath = stripBase(next.startsWith('#/') ? next.slice(1) : next);
         const fullUrl = toAppUrl(targetPath, locale);
         if (window.location.pathname !== fullUrl || window.location.hash) {
           window.history.pushState(null, '', fullUrl);
