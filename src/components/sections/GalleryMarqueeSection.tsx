@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { Pause, Play } from 'lucide-react';
 import type { Locale } from '../../data/types';
 import exp27 from '../../../images/web/27.webp';
 import exp28 from '../../../images/web/28.webp';
@@ -155,7 +154,6 @@ function MarqueeRow({
   align,
   locale,
   prefersReducedMotion,
-  isPaused,
 }: {
   items: GalleryMarqueeItem[];
   direction: 'left' | 'right';
@@ -163,7 +161,6 @@ function MarqueeRow({
   align: 'top' | 'bottom';
   locale: Locale;
   prefersReducedMotion: boolean;
-  isPaused: boolean;
 }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -226,7 +223,6 @@ function MarqueeRow({
           applyTransform();
         } else if (
           !prefersReducedMotion &&
-          !isPaused &&
           !isHoveredRef.current &&
           !isFocusedRef.current &&
           now >= pauseUntilRef.current
@@ -242,7 +238,7 @@ function MarqueeRow({
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [applyTransform, dirSign, isPaused, prefersReducedMotion, speedPxPerSec]);
+  }, [applyTransform, dirSign, prefersReducedMotion, speedPxPerSec]);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
@@ -355,7 +351,6 @@ function MarqueeRow({
 export function GalleryMarqueeSection({ locale }: GalleryMarqueeSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion() ?? false;
-  const [isPaused, setIsPaused] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -402,40 +397,7 @@ export function GalleryMarqueeSection({ locale }: GalleryMarqueeSectionProps) {
           align="bottom"
           locale={locale}
           prefersReducedMotion={prefersReducedMotion}
-          isPaused={isPaused}
         />
-
-        {!prefersReducedMotion && (
-          <div className="mx-auto mt-6 flex max-w-[1400px] justify-end px-5 sm:px-8 lg:px-10">
-            <button
-              type="button"
-              onClick={() => setIsPaused((prev) => !prev)}
-              aria-pressed={isPaused}
-              aria-label={
-                isPaused
-                  ? locale === 'vi'
-                    ? 'Tiếp tục chạy thư viện ảnh'
-                    : 'Play gallery marquee'
-                  : locale === 'vi'
-                    ? 'Tạm dừng thư viện ảnh'
-                    : 'Pause gallery marquee'
-              }
-              className="inline-flex h-10 items-center gap-2 rounded-xl border border-arabica/18 bg-parchment/90 px-3.5 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-arabica transition-colors hover:border-arabica hover:bg-arabica hover:text-alabaster cursor-pointer"
-            >
-              {isPaused ? (
-                <>
-                  <Play className="h-3.5 w-3.5" strokeWidth={1.85} aria-hidden="true" />
-                  <span>{locale === 'vi' ? 'Chạy' : 'Play'}</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="h-3.5 w-3.5" strokeWidth={1.85} aria-hidden="true" />
-                  <span>{locale === 'vi' ? 'Dừng' : 'Pause'}</span>
-                </>
-              )}
-            </button>
-          </div>
-        )}
       </div>
     </section>
   );
