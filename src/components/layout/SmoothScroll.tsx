@@ -45,6 +45,9 @@ export function SmoothScroll({ route = '/' }: SmoothScrollProps) {
       const target = document.querySelector<HTMLElement>(hash);
       if (!target) return;
       e.preventDefault();
+      if (window.location.hash !== hash) {
+        window.history.replaceState(null, '', hash);
+      }
 
       // Compute absolute document Y explicitly so sticky wrappers (like #top Hero) never offset the scroll
       const startY = window.scrollY;
