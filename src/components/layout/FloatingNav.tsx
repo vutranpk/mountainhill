@@ -151,21 +151,17 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
     e.preventDefault();
     setMenuOpen(false);
     if (href.startsWith('#/') || href.startsWith('/')) {
-      window.setTimeout(() => {
-        onNavigate(href);
-      }, 220);
+      onNavigate(href);
       return;
     }
     const target = document.querySelector<HTMLElement>(href);
     if (!target) {
-      window.setTimeout(() => {
-        onNavigate(href);
-      }, 220);
+      onNavigate('/');
       return;
     }
     window.setTimeout(() => {
       target.scrollIntoView({ behavior: 'smooth' });
-    }, 240);
+    }, 120);
   };
 
   const isDarkTone = surface === 'hero-top';

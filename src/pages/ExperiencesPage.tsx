@@ -186,8 +186,14 @@ const SHORTER_TOURS: ShorterTour[] = [
 export function ExperiencesPage({ locale, bookingPrefill, onOpenBooking }: ExperiencesPageProps) {
   const [activeDayIdx, setActiveDayIdx] = useState(0);
   const carouselRef = useRef<HTMLDivElement>(null);
-  const dragStateRef = useRef<{ active: boolean; startX: number; startScrollLeft: number }>({
+  const dragStateRef = useRef<{
+    active: boolean;
+    captured: boolean;
+    startX: number;
+    startScrollLeft: number;
+  }>({
     active: false,
+    captured: false,
     startX: 0,
     startScrollLeft: 0,
   });
@@ -202,23 +208,32 @@ export function ExperiencesPage({ locale, bookingPrefill, onOpenBooking }: Exper
     if (!el) return;
     dragStateRef.current = {
       active: true,
+      captured: false,
       startX: e.clientX,
       startScrollLeft: el.scrollLeft,
     };
-    setIsDragging(true);
-    el.setPointerCapture(e.pointerId);
   };
 
   const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!dragStateRef.current.active) return;
     const el = carouselRef.current;
     if (!el) return;
-    el.scrollLeft = dragStateRef.current.startScrollLeft - (e.clientX - dragStateRef.current.startX);
+    const dx = e.clientX - dragStateRef.current.startX;
+    // Only capture pointer after real horizontal drag (> 5px) so plain clicks are never swallowed
+    if (!dragStateRef.current.captured && Math.abs(dx) > 5) {
+      dragStateRef.current.captured = true;
+      setIsDragging(true);
+      el.setPointerCapture(e.pointerId);
+    }
+    if (dragStateRef.current.captured) {
+      el.scrollLeft = dragStateRef.current.startScrollLeft - dx;
+    }
   };
 
   const handlePointerEnd = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!dragStateRef.current.active) return;
     dragStateRef.current.active = false;
+    dragStateRef.current.captured = false;
     setIsDragging(false);
     const el = carouselRef.current;
     if (el && el.hasPointerCapture(e.pointerId)) {
