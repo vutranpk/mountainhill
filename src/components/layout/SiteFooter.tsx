@@ -56,7 +56,7 @@ export function SiteFooter({ locale, prefill }: SiteFooterProps) {
       <div className="relative z-10 mx-auto grid w-full max-w-[1400px] gap-7 px-5 py-8 sm:gap-10 sm:px-8 sm:py-10 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-5">
           <a
-            href={toAppUrl('/')}
+            href={toAppUrl('/', locale)}
             className="inline-flex items-center text-alabaster transition-opacity hover:opacity-80"
           >
             <BrandLogo size="footer" />
@@ -79,7 +79,7 @@ export function SiteFooter({ locale, prefill }: SiteFooterProps) {
             <ul className="mt-1.5 space-y-0 text-[13px] text-alabaster/85 sm:mt-3 sm:space-y-0.5 sm:text-xs">
               {NAV_ITEMS.slice(0, 3).map((item) => (
                 <li key={item.id}>
-                  <a href={item.href} className="inline-flex min-h-8 items-center hover:text-alabaster sm:min-h-9">
+                  <a href={toAppUrl(item.href, locale)} className="inline-flex min-h-8 items-center hover:text-alabaster sm:min-h-9">
                     {item.label[locale]}
                   </a>
                 </li>
@@ -94,7 +94,7 @@ export function SiteFooter({ locale, prefill }: SiteFooterProps) {
             <ul className="mt-1.5 space-y-0 text-[13px] text-alabaster/85 sm:mt-3 sm:space-y-0.5 sm:text-xs">
               {NAV_ITEMS.slice(3).map((item) => (
                 <li key={item.id}>
-                  <a href={item.href} className="inline-flex min-h-8 items-center hover:text-alabaster sm:min-h-9">
+                  <a href={toAppUrl(item.href, locale)} className="inline-flex min-h-8 items-center hover:text-alabaster sm:min-h-9">
                     {item.label[locale]}
                   </a>
                 </li>

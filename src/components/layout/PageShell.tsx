@@ -43,7 +43,7 @@ export function PageShell({
           aria-label={locale === 'vi' ? 'Đường dẫn trang' : 'Breadcrumb'}
           className="mb-8 flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-umber"
         >
-          <a href={toAppUrl('/')} className="-my-3 inline-flex min-h-11 items-center transition-colors hover:text-arabica">
+          <a href={toAppUrl('/', locale)} className="-my-3 inline-flex min-h-11 items-center transition-colors hover:text-arabica">
             {locale === 'vi' ? 'Trang chủ' : 'Home'}
           </a>
           <span aria-hidden="true" className="text-arabica/30">
@@ -75,7 +75,7 @@ export function PageShell({
               {locale === 'vi' ? 'Tiếp theo' : 'Next page'}
             </span>
             <a
-              href={nextPage.href}
+              href={toAppUrl(nextPage.href, locale)}
               className="group inline-flex min-h-11 items-center gap-2 font-display text-[clamp(1.2rem,2.4vw,1.65rem)] font-bold tracking-[-0.015em] text-arabica transition-colors hover:text-brand-red"
             >
               <span>{nextPage.label[locale]}</span>

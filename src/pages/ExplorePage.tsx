@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { toAppUrl } from '../hooks/useRoute';
 import { PageShell } from '../components/layout/PageShell';
 import { UnchartedButton } from '../components/ui/UnchartedButton';
 import { JOURNAL_ARTICLES, type JournalArticle } from '../data/journal';
@@ -36,7 +37,7 @@ function StoryCard({ story, locale }: { story: JournalArticle; locale: Locale })
   return (
     <article>
       <a
-        href={`#/kham-pha/${story.slug}`}
+        href={toAppUrl(`/kham-pha/${story.slug}`, locale)}
         data-cursor-label={locale === 'vi' ? 'ĐỌC' : 'READ'}
         className="group block space-y-4"
       >
@@ -142,7 +143,7 @@ export function ExplorePage({ locale, bookingPrefill, onOpenBooking }: ExplorePa
         {featured && safePage === 1 && (
           <section className="mb-16 lg:mb-24">
             <a
-              href={`#/kham-pha/${featured.slug}`}
+              href={toAppUrl(`/kham-pha/${featured.slug}`, locale)}
               data-cursor-label={locale === 'vi' ? 'ĐỌC' : 'READ'}
               className="group grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14"
             >

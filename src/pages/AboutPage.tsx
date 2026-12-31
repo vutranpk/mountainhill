@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { toAppUrl } from '../hooks/useRoute';
 import { PageShell } from '../components/layout/PageShell';
 import { UnchartedButton } from '../components/ui/UnchartedButton';
 import { PHOTOS } from '../data/mountainhill';
@@ -203,10 +204,10 @@ export function AboutPage({ locale, bookingPrefill, onOpenBooking }: AboutPagePr
                 : 'Whether you arrive for a single quiet night or an immersive Farm-to-Cup journey across Son La’s coffee hills, Mountain Hill keeps the pace unhurried and deeply personal.'}
             </p>
             <div className="flex flex-wrap items-center gap-6 pt-2">
-              <UnchartedButton variant="link" href="#/luu-tru">
+              <UnchartedButton variant="link" href={toAppUrl('/luu-tru', locale)}>
                 {locale === 'vi' ? 'Xem phòng' : 'Rooms'}
               </UnchartedButton>
-              <UnchartedButton variant="link" href="#/trai-nghiem">
+              <UnchartedButton variant="link" href={toAppUrl('/trai-nghiem', locale)}>
                 {locale === 'vi' ? 'Hành trình 3N2Đ' : '3D2N journey'}
               </UnchartedButton>
             </div>

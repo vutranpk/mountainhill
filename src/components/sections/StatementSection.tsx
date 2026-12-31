@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react';
 import type { Locale } from '../../data/types';
+import { toAppUrl } from '../../hooks/useRoute';
 import { SectionEyebrow } from '../ui/SectionEyebrow';
 import { UnchartedButton } from '../ui/UnchartedButton';
 import aboutPhoto from '../../../images/about.webp';
@@ -104,7 +105,7 @@ export function StatementSection({ locale }: StatementSectionProps) {
             })}
           </p>
 
-          <UnchartedButton variant="link" href="#/ve-chung-toi">
+          <UnchartedButton variant="link" href={toAppUrl('/ve-chung-toi', locale)}>
             {locale === 'vi' ? 'Về chúng tôi' : 'About us'}
           </UnchartedButton>
         </div>

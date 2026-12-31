@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { JOURNAL_ARTICLES } from '../data/journal';
 import type { Locale } from '../data/types';
-import type { AppRoute } from './useRoute';
+import { localizedAppPath, type AppRoute } from './useRoute';
 
 const SITE_ORIGIN = 'https://vutranpk.github.io/mountainhill';
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-cover.jpg`;
@@ -141,17 +141,19 @@ export function useSeo(route: AppRoute, slug: string | null, locale: Locale) {
         ? JOURNAL_ARTICLES.find((a) => a.slug === slug)
         : undefined;
 
+    const rawPath = article ? `/kham-pha/${article.slug}` : route;
+    const localized = localizedAppPath(rawPath, locale);
     const meta: SeoMeta = article
       ? {
           title: `${article.title[locale]} | Mountain Hill`,
           description: article.summary[locale],
           type: 'article',
-          path: `/kham-pha/${article.slug}`,
+          path: localized,
         }
       : {
           ...ROUTE_SEO[route][locale],
           type: 'website',
-          path: route === '/' ? '/' : route,
+          path: localized,
         };
 
     const canonicalUrl = `${SITE_ORIGIN}${meta.path === '/' ? '/' : meta.path}`;

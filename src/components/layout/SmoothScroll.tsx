@@ -45,7 +45,9 @@ export function SmoothScroll({ route = '/' }: SmoothScrollProps) {
       const target = document.querySelector<HTMLElement>(hash);
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) });
+      // Compute absolute document Y explicitly so sticky wrappers (like #top Hero) never offset the scroll
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 24);
+      lenis.scrollTo(top, { duration: 1.05, easing: (t) => 1 - Math.pow(1 - t, 4) });
     };
     document.addEventListener('click', onAnchorClick);
 

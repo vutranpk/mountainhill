@@ -2,6 +2,7 @@ import { Plus } from 'lucide-react';
 import { FAQ_ITEMS } from '../../data/mountainhill';
 import type { BookingPrefill, Locale } from '../../data/types';
 import { SiteFooter } from '../layout/SiteFooter';
+import { toAppUrl } from '../../hooks/useRoute';
 import { SectionEyebrow } from '../ui/SectionEyebrow';
 import { TopographicPattern } from '../ui/TopographicPattern';
 import { UnchartedButton } from '../ui/UnchartedButton';
@@ -42,7 +43,7 @@ export function FaqLogisticsSection({ locale, prefill }: FaqLogisticsSectionProp
                 : 'Key details on check-in, getting here, and planning your stay at Mountain Hill.'}
             </p>
             <div className="pt-2">
-              <UnchartedButton variant="link" href="#/lien-he">
+              <UnchartedButton variant="link" href={toAppUrl('/lien-he', locale)}>
                 {locale === 'vi' ? 'Liên hệ lễ tân' : 'Contact desk'}
               </UnchartedButton>
             </div>

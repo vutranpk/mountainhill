@@ -100,13 +100,13 @@ export function ArticleDetailPage({
           aria-label={locale === 'vi' ? 'Đường dẫn trang' : 'Breadcrumb'}
           className="mb-8 flex flex-wrap items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-umber"
         >
-          <a href={toAppUrl('/')} className="transition-colors hover:text-arabica">
+          <a href={toAppUrl('/', locale)} className="transition-colors hover:text-arabica">
             {locale === 'vi' ? 'Trang chủ' : 'Home'}
           </a>
           <span aria-hidden="true" className="text-arabica/30">
             /
           </span>
-          <a href={toAppUrl('/kham-pha')} className="transition-colors hover:text-arabica">
+          <a href={toAppUrl('/kham-pha', locale)} className="transition-colors hover:text-arabica">
             {locale === 'vi' ? 'Khám phá' : 'Explore'}
           </a>
           <span aria-hidden="true" className="text-arabica/30">
@@ -280,7 +280,7 @@ export function ArticleDetailPage({
                 ].map((tag, idx, arr) => (
                   <span key={tag}>
                     <a
-                      href={toAppUrl('/kham-pha')}
+                      href={toAppUrl('/kham-pha', locale)}
                       className="transition-colors hover:text-arabica"
                     >
                       #{tag}
@@ -307,7 +307,7 @@ export function ArticleDetailPage({
             <h2 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold tracking-[-0.02em] text-arabica">
               {locale === 'vi' ? 'Đọc tiếp' : 'More to explore'}
             </h2>
-            <UnchartedButton variant="link" href="#/kham-pha">
+            <UnchartedButton variant="link" href={toAppUrl('/kham-pha', locale)}>
               {locale === 'vi' ? 'Xem tất cả' : 'Explore all'}
             </UnchartedButton>
           </div>
@@ -317,7 +317,7 @@ export function ArticleDetailPage({
             {related.map((item) => (
               <a
                 key={item.id}
-                href={`#/kham-pha/${item.slug}`}
+                href={toAppUrl(`/kham-pha/${item.slug}`, locale)}
                 data-cursor-label={locale === 'vi' ? 'ĐỌC' : 'READ'}
                 className="group block w-[72vw] shrink-0 snap-start space-y-3 sm:w-[46vw] md:w-auto"
               >

@@ -42,8 +42,8 @@ const ContactPage = lazy(() =>
  * → 09 Centered FAQ → Full-Bleed Landscape Footer
  */
 export function App() {
-  const { route, slug, navigate } = useRoute();
   const [locale, setLocale] = useState<Locale>('en');
+  const { route, slug, navigate } = useRoute(locale);
   const [showIntro, setShowIntro] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Check, MessageCircle, Phone } from 'lucide-react';
 import { BOOKING_FORM_PACKAGES, ROOM_TIERS, SITE_META } from '../../data/mountainhill';
 import type { BookingPrefill, Locale } from '../../data/types';
@@ -11,9 +11,10 @@ interface FooterBookingFormProps {
 }
 
 /**
- * Ultra-minimal 3-field callback form embedded directly inside the dawn cloud-sea Footer:
- * - Only collects Name + Phone/WhatsApp + Room/Package interest (auto-prefilled from RoomDetailDialog).
- * - Our Son La desk follows up directly for dates, guests, and preferences.
+ * Accessible callback form embedded inside the dawn Footer:
+ * - Visible persistent `<label htmlFor>` above every field (never relies on placeholder alone).
+ * - Explicit `required`, `aria-required`, `aria-invalid`, `aria-describedby`, and inline `role="alert"` errors.
+ * - Strict phone format validation (9–15 digits) with focus moved to the first invalid field.
  */
 export function FooterBookingForm({ locale, prefill }: FooterBookingFormProps) {
   const [selection, setSelection] = useState<string>('room:mountain-double');
@@ -22,8 +23,12 @@ export function FooterBookingForm({ locale, prefill }: FooterBookingFormProps) {
   const [checkIn, setCheckIn] = useState('');
   const [checkOut, setCheckOut] = useState('');
   const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
+  const [nameError, setNameError] = useState('');
+  const [phoneError, setPhoneError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  const nameRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!prefill) return;
@@ -43,31 +48,50 @@ export function FooterBookingForm({ locale, prefill }: FooterBookingFormProps) {
     const trimmedName = name.trim();
     const trimmedPhone = phone.trim();
     const digitsOnly = trimmedPhone.replace(/\D/g, '');
-    const isValidPhone = /^[\d+\s\-().]+$/.test(trimmedPhone) && digitsOnly.length >= 9 && digitsOnly.length <= 15;
+    const isValidPhone =
+      /^[\d+\s\-().]+$/.test(trimmedPhone) && digitsOnly.length >= 9 && digitsOnly.length <= 15;
 
-    if (!trimmedName || !trimmedPhone) {
-      setError(
-        locale === 'vi'
-          ? 'Vui lòng nhập họ tên và số điện thoại.'
-          : 'Please enter your name and phone number.'
-      );
-      return;
+    let nextNameError = '';
+    let nextPhoneError = '';
+
+    if (!trimmedName) {
+      nextNameError =
+        locale === 'vi' ? 'Vui lòng nhập họ và tên.' : 'Please enter your name.';
     }
-    if (!isValidPhone) {
-      setError(
+
+    if (!trimmedPhone) {
+      nextPhoneError =
+        locale === 'vi'
+          ? 'Vui lòng nhập số điện thoại / Zalo.'
+          : 'Please enter your phone or WhatsApp number.';
+    } else if (!isValidPhone) {
+      nextPhoneError =
         locale === 'vi'
           ? 'Số điện thoại chưa hợp lệ (cần 9–15 chữ số).'
-          : 'Please enter a valid phone number (9–15 digits).'
-      );
+          : 'Please enter a valid phone number (9–15 digits).';
+    }
+
+    setNameError(nextNameError);
+    setPhoneError(nextPhoneError);
+
+    if (nextNameError) {
+      nameRef.current?.focus();
       return;
     }
-    setError('');
+    if (nextPhoneError) {
+      phoneRef.current?.focus();
+      return;
+    }
+
     setSubmitted(true);
   };
 
   const hotlineDisplay = SITE_META.phones[0];
   const hotlineHref = `tel:${hotlineDisplay.replace(/[^+\d]/g, '')}`;
   const zaloHref = `https://zalo.me/0962360489`;
+
+  const labelClass =
+    'mb-1.5 block text-left font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-alabaster/90';
 
   if (submitted) {
     const emailSubject = encodeURIComponent(
@@ -127,6 +151,8 @@ export function FooterBookingForm({ locale, prefill }: FooterBookingFormProps) {
               setCheckIn('');
               setCheckOut('');
               setMessage('');
+              setNameError('');
+              setPhoneError('');
             }}
             className="shrink-0 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-umber underline underline-offset-4 hover:text-arabica cursor-pointer"
           >
@@ -141,82 +167,147 @@ export function FooterBookingForm({ locale, prefill }: FooterBookingFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="mx-auto mt-8 w-full max-w-2xl space-y-3"
+      className="mx-auto mt-8 w-full max-w-2xl space-y-4 text-left"
       aria-label={locale === 'vi' ? 'Để lại thông tin liên hệ' : 'Quick reservation callback'}
     >
       {/* Row 1: Identity */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder={locale === 'vi' ? 'Họ tên *' : 'Your name *'}
-          aria-label={locale === 'vi' ? 'Họ tên' : 'Your name'}
-          className="h-12 w-full rounded-xl border border-alabaster/30 bg-alabaster/92 px-4 font-sans text-[14px] text-arabica placeholder:text-umber/75 backdrop-blur-md outline-none transition-colors focus:border-alabaster focus:bg-alabaster"
-        />
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="booking-name" className={labelClass}>
+            {locale === 'vi' ? 'Họ và tên' : 'Your name'}{' '}
+            <span className="text-brand-red" aria-hidden="true">*</span>
+          </label>
+          <input
+            ref={nameRef}
+            id="booking-name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            required
+            aria-required="true"
+            aria-invalid={Boolean(nameError)}
+            aria-describedby={nameError ? 'booking-name-error' : undefined}
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value);
+              if (nameError) setNameError('');
+            }}
+            placeholder={locale === 'vi' ? 'Nguyễn Văn A' : 'Full name'}
+            className={`h-12 w-full rounded-xl border bg-alabaster/94 px-4 font-sans text-[14px] text-arabica placeholder:text-umber/65 backdrop-blur-md outline-none transition-colors focus:border-alabaster focus:bg-alabaster ${
+              nameError ? 'border-brand-red ring-1 ring-brand-red' : 'border-alabaster/30'
+            }`}
+          />
+          {nameError && (
+            <p
+              id="booking-name-error"
+              role="alert"
+              className="mt-1.5 rounded-md bg-arabica-deep/80 px-2.5 py-1 font-sans text-[12px] font-medium text-alabaster"
+            >
+              {nameError}
+            </p>
+          )}
+        </div>
 
-        <input
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          value={phone}
-          onChange={(e) => {
-            setPhone(e.target.value);
-            if (error) setError('');
-          }}
-          aria-invalid={Boolean(error && phone.trim())}
-          placeholder={locale === 'vi' ? 'SĐT / Zalo *' : 'Phone / WhatsApp *'}
-          aria-label={locale === 'vi' ? 'Số điện thoại' : 'Phone number'}
-          className="h-12 w-full rounded-xl border border-alabaster/30 bg-alabaster/92 px-4 font-sans text-[14px] text-arabica placeholder:text-umber/75 backdrop-blur-md outline-none transition-colors focus:border-alabaster focus:bg-alabaster"
-        />
+        <div>
+          <label htmlFor="booking-phone" className={labelClass}>
+            {locale === 'vi' ? 'SĐT / Zalo' : 'Phone / WhatsApp'}{' '}
+            <span className="text-brand-red" aria-hidden="true">*</span>
+          </label>
+          <input
+            ref={phoneRef}
+            id="booking-phone"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            required
+            aria-required="true"
+            aria-invalid={Boolean(phoneError)}
+            aria-describedby={phoneError ? 'booking-phone-error' : undefined}
+            value={phone}
+            onChange={(e) => {
+              setPhone(e.target.value);
+              if (phoneError) setPhoneError('');
+            }}
+            placeholder={locale === 'vi' ? '096 236 0489' : '+84 96 236 0489'}
+            className={`h-12 w-full rounded-xl border bg-alabaster/94 px-4 font-sans text-[14px] text-arabica placeholder:text-umber/65 backdrop-blur-md outline-none transition-colors focus:border-alabaster focus:bg-alabaster ${
+              phoneError ? 'border-brand-red ring-1 ring-brand-red' : 'border-alabaster/30'
+            }`}
+          />
+          {phoneError && (
+            <p
+              id="booking-phone-error"
+              role="alert"
+              className="mt-1.5 rounded-md bg-arabica-deep/80 px-2.5 py-1 font-sans text-[12px] font-medium text-alabaster"
+            >
+              {phoneError}
+            </p>
+          )}
+        </div>
       </div>
 
       {/* Row 2: Room & Dates */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <CustomSelect
-          value={selection}
-          onChange={setSelection}
-          direction="down"
-          ariaLabel={locale === 'vi' ? 'Hạng phòng quan tâm' : 'Preferred room or package'}
-          options={[
-            ...ROOM_TIERS.map((room) => ({
-              value: `room:${room.id}`,
-              label: room.name[locale],
-            })),
-            ...BOOKING_FORM_PACKAGES.map((pkg) => ({
-              value: `package:${pkg.id}`,
-              label: pkg.label[locale],
-            })),
-          ]}
-        />
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <div>
+          <span className={labelClass}>
+            {locale === 'vi' ? 'Hạng phòng / Gói' : 'Room or package'}
+          </span>
+          <CustomSelect
+            value={selection}
+            onChange={setSelection}
+            direction="down"
+            ariaLabel={locale === 'vi' ? 'Hạng phòng quan tâm' : 'Preferred room or package'}
+            options={[
+              ...ROOM_TIERS.map((room) => ({
+                value: `room:${room.id}`,
+                label: room.name[locale],
+              })),
+              ...BOOKING_FORM_PACKAGES.map((pkg) => ({
+                value: `package:${pkg.id}`,
+                label: pkg.label[locale],
+              })),
+            ]}
+          />
+        </div>
 
-        <DateRangePicker
-          checkIn={checkIn}
-          checkOut={checkOut}
-          locale={locale}
-          onChange={({ checkIn: nextIn, checkOut: nextOut }) => {
-            setCheckIn(nextIn);
-            setCheckOut(nextOut);
-          }}
-        />
+        <div>
+          <span className={labelClass}>
+            {locale === 'vi' ? 'Ngày dự kiến' : 'Preferred dates'}
+          </span>
+          <DateRangePicker
+            checkIn={checkIn}
+            checkOut={checkOut}
+            locale={locale}
+            onChange={({ checkIn: nextIn, checkOut: nextOut }) => {
+              setCheckIn(nextIn);
+              setCheckOut(nextOut);
+            }}
+          />
+        </div>
       </div>
 
       {/* Row 3: 2-line Message Textarea */}
-      <textarea
-        rows={2}
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        placeholder={
-          locale === 'vi'
-            ? 'Lời nhắn (tùy chọn): số khách, đưa đón, yêu cầu riêng...'
-            : 'Message (optional): guests, transfer, special requests...'
-        }
-        aria-label={locale === 'vi' ? 'Lời nhắn thêm' : 'Optional message'}
-        className="w-full resize-none rounded-xl border border-alabaster/30 bg-alabaster/92 px-4 py-3 font-sans text-[14px] leading-[1.5] text-arabica placeholder:text-umber/75 backdrop-blur-md outline-none transition-colors focus:border-alabaster focus:bg-alabaster"
-      />
+      <div>
+        <label htmlFor="booking-message" className={labelClass}>
+          {locale === 'vi' ? 'Lời nhắn (tùy chọn)' : 'Message (optional)'}
+        </label>
+        <textarea
+          id="booking-message"
+          name="message"
+          rows={2}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          placeholder={
+            locale === 'vi'
+              ? 'Số khách, đưa đón, yêu cầu riêng...'
+              : 'Guests, transfer, special requests...'
+          }
+          className="w-full resize-none rounded-xl border border-alabaster/30 bg-alabaster/94 px-4 py-3 font-sans text-[14px] leading-[1.5] text-arabica placeholder:text-umber/65 backdrop-blur-md outline-none transition-colors focus:border-alabaster focus:bg-alabaster"
+        />
+      </div>
 
       {/* Row 4: Primary Submit + Instant Low-Friction Channels */}
-      <div className="flex flex-col items-center gap-3.5 pt-1">
+      <div className="flex flex-col items-center gap-3.5 pt-1 text-center">
         <button
           type="submit"
           className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-brand-red px-10 font-sans text-[12.5px] font-semibold uppercase tracking-[0.12em] text-alabaster transition-colors duration-200 hover:bg-brand-red-dark cursor-pointer whitespace-nowrap sm:w-auto"
@@ -244,15 +335,6 @@ export function FooterBookingForm({ locale, prefill }: FooterBookingFormProps) {
           </a>
         </div>
       </div>
-
-      {error && (
-        <p
-          role="alert"
-          className="mx-auto mt-1 inline-block rounded-lg bg-arabica-deep/78 px-4 py-2 text-center font-sans text-[12.5px] font-medium text-alabaster backdrop-blur-md"
-        >
-          {error}
-        </p>
-      )}
     </form>
   );
 }

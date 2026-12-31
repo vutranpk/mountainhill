@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { JOURNAL_ARTICLES } from '../../data/journal';
 import type { BookingPrefill, Locale } from '../../data/types';
 import { SectionEyebrow } from '../ui/SectionEyebrow';
+import { toAppUrl } from '../../hooks/useRoute';
 import { UnchartedButton } from '../ui/UnchartedButton';
 
 interface JournalIndexSectionProps {
@@ -47,7 +48,7 @@ export function JournalIndexSection({ locale }: JournalIndexSectionProps) {
                 ? 'Tổng hợp thời tiết theo mùa, cung đường di chuyển và những trải nghiệm đáng thử quanh Mountain Hill.'
                 : 'Seasonal highlights, driving notes, and local experiences worth making time for around Mountain Hill.'}
             </p>
-            <UnchartedButton variant="link" href="#/kham-pha">
+            <UnchartedButton variant="link" href={toAppUrl('/kham-pha', locale)}>
               {locale === 'vi' ? 'Xem tất cả' : 'View all'}
             </UnchartedButton>
           </div>
@@ -58,7 +59,7 @@ export function JournalIndexSection({ locale }: JournalIndexSectionProps) {
           {/* Left: Featured Story Preview */}
           <article data-parallax-item="" className="flex flex-col lg:col-span-6">
             <a
-              href={`#/kham-pha/${activeArticle.slug}`}
+              href={toAppUrl(`/kham-pha/${activeArticle.slug}`, locale)}
               data-cursor-label={locale === 'vi' ? 'ĐỌC' : 'READ'}
               className="group flex h-full flex-col justify-between gap-5"
             >
@@ -117,7 +118,7 @@ export function JournalIndexSection({ locale }: JournalIndexSectionProps) {
               return (
                 <a
                   key={article.id}
-                  href={`#/kham-pha/${article.slug}`}
+                  href={toAppUrl(`/kham-pha/${article.slug}`, locale)}
                   data-cursor-label={locale === 'vi' ? 'ĐỌC' : 'READ'}
                   onMouseEnter={() => setActiveId(article.id)}
                   onFocus={() => setActiveId(article.id)}
@@ -172,7 +173,7 @@ export function JournalIndexSection({ locale }: JournalIndexSectionProps) {
         {homeArticles.map((article) => (
           <a
             key={article.id}
-            href={`#/kham-pha/${article.slug}`}
+            href={toAppUrl(`/kham-pha/${article.slug}`, locale)}
             className="group block w-[67vw] max-w-[300px] shrink-0 snap-start space-y-3"
           >
             <div className="aspect-[4/5] w-full overflow-hidden rounded-none bg-sand">

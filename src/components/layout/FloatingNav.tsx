@@ -150,7 +150,7 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMenuOpen(false);
-    if (href.startsWith('#/')) {
+    if (href.startsWith('#/') || href.startsWith('/')) {
       window.setTimeout(() => {
         onNavigate(href);
       }, 220);
@@ -215,7 +215,7 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
             </button>
 
             <a
-              href={toAppUrl('/')}
+              href={toAppUrl('/', locale)}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
@@ -340,10 +340,10 @@ export function FloatingNav({ locale, route, onNavigate, onToggleLocale, onOpenB
             >
               <ul className="group/menu flex flex-col gap-1 sm:gap-1.5">
                 {[
-                  { id: 'home', href: '#/', targetRoute: '/', label: locale === 'vi' ? 'Trang chủ' : 'Home' },
+                  { id: 'home', href: toAppUrl('/', locale), targetRoute: '/', label: locale === 'vi' ? 'Trang chủ' : 'Home' },
                   ...NAV_ITEMS.map((item) => ({
                     id: item.id,
-                    href: item.href,
+                    href: toAppUrl(item.href, locale),
                     targetRoute: item.href.replace(/^#/, ''),
                     label: item.label[locale],
                   })),

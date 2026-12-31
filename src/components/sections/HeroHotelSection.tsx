@@ -214,14 +214,7 @@ export function HeroHotelSection({ locale, introActive = false }: HeroHotelSecti
             transition={{ duration: 0.52, delay: baseDelay + 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="mt-6"
           >
-            <UnchartedButton
-              variant="white"
-              href="#rooms"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector('#rooms')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
+            <UnchartedButton variant="white" href="#rooms">
               {locale === 'vi' ? 'Xem hạng phòng' : 'Explore rooms'}
             </UnchartedButton>
           </motion.div>
@@ -268,9 +261,8 @@ export function HeroHotelSection({ locale, introActive = false }: HeroHotelSecti
 
       {/* Subtle Bottom-Center Scroll Cue (Desktop only) */}
       <div className="pointer-events-none absolute inset-x-0 bottom-7 z-10 hidden justify-center lg:flex">
-        <button
-          type="button"
-          onClick={() => document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' })}
+        <a
+          href="#about"
           aria-label={locale === 'vi' ? 'Cuộn xuống khám phá' : 'Scroll to explore'}
           className="pointer-events-auto group flex flex-col items-center gap-2 text-alabaster/80 transition-opacity duration-200 hover:text-alabaster cursor-pointer"
         >
@@ -287,7 +279,7 @@ export function HeroHotelSection({ locale, introActive = false }: HeroHotelSecti
               className="block h-3.5 w-full bg-alabaster will-change-transform"
             />
           </span>
-        </button>
+        </a>
       </div>
     </section>
   );
